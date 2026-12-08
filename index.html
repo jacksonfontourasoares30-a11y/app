@@ -1878,7 +1878,7 @@ let lidos=new Set();try{lidos=new Set(JSON.parse(localStorage.getItem('avLidos')
 const pubFut=a=>!!(a&&a.publicar_em&&a.publicar_em>new Date().toISOString());
 const pubTxt=a=>{if(!a||!a.publicar_em)return'';const d=new Date(a.publicar_em);
   return cap(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'}))+' às '+pad(d.getHours())+':'+pad(d.getMinutes())};
-const AV_DIAS=7;const avNovo=a=>{if(a.ate||a.fixo)return true;const t=new Date(a.publicar_em||a.criado||0).getTime();return !t||Date.now()-t<AV_DIAS*864e5};
+const AV_DIAS=7;const avNovo=a=>{if(a.ate)return true;const t=new Date(a.publicar_em||a.criado||0).getTime();return !t||Date.now()-t<AV_DIAS*864e5};
 const avVis=()=>S.avisos.filter(a=>a&&a.texto&&!pubFut(a)&&(!a.ate||a.ate>=TODAY)&&avNovo(a)&&inCong(a)).sort((a,b)=>(urgVivo(b)?1:0)-(urgVivo(a)?1:0)||(b.fixo?1:0)-(a.fixo?1:0)||String(b.criado||'').localeCompare(a.criado||''));
 
 const urgVivo=a=>!!(a&&a.urgente&&(a.ate?a.ate>=TODAY:(!a.criado||Date.now()-new Date(a.criado)<48*36e5)));
