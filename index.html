@@ -323,6 +323,13 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .stb.live .rg{background:conic-gradient(#e11d48,#fb7185,#e11d48)}.stb.live .rg i{background:#111;font-size:9.5px;letter-spacing:.04em;animation:pul 1.6s infinite}
 .ftabs{display:flex;gap:20px;margin:8px -16px 0;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;background:var(--bg)}
 .ftabs button{border:0;background:none;font:800 14.5px Manrope,system-ui;color:var(--mut);padding:12px 0 10px;cursor:pointer}.ftabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 #1546b8}
+.cdw{display:flex;align-items:center;gap:16px;width:100%;margin:14px 0;padding:16px 18px;border:0;border-radius:var(--r);text-align:left;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7a1020,#b3261e 55%,#d97706);box-shadow:0 14px 30px -16px #7a1020}
+.cdw .cdn{flex:none;width:78px;height:78px;border-radius:20px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center}.cdw .cdn b{font:800 34px/1 Archivo,system-ui}.cdw .cdn small{font:800 11px Manrope,system-ui;letter-spacing:.06em;margin-top:3px;opacity:.9}
+.cdw .cdt small{display:block;font:800 11px Manrope,system-ui;letter-spacing:.1em;color:#fde68a}.cdw .cdt b{display:block;font:800 19px/1.2 Archivo,system-ui;margin:3px 0}.cdw .cdt span{font:600 13.5px Manrope,system-ui;opacity:.92}
+.cvw{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}.cvw .cvi{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e7f8ee;font-size:22px}.cvw div{flex:1;min-width:0}.cvw b{display:block;font:800 15.5px Archivo,system-ui;color:var(--ink)}.cvw small{font:600 13px Manrope,system-ui;color:var(--mut)}.cvw button{flex:none;border:0;border-radius:12px;padding:11px 14px;background:#16a34a;color:#fff;font:800 14px Manrope,system-ui;cursor:pointer}
+.psw .btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;text-decoration:none}.psw .btn svg{width:20px;height:20px}
+.psw img{display:block;width:100%;border-radius:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);margin:6px 0 14px}
+.hero .acts:has(.btn.live){flex-wrap:wrap}.hero .acts .btn.live{flex:1 1 100%}
 .ares{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 14px 12px;margin:12px 0 4px}.ares small{font:800 11px Manrope,system-ui;letter-spacing:.08em;color:var(--mut)}.ares button{display:flex;align-items:center;gap:6px;text-align:left;border:0;background:light-dark(#f4f6fa,#141c33);border-radius:12px;padding:11px 12px;font:600 14.5px Manrope,system-ui;color:var(--ink);cursor:pointer}.ares button b{font-weight:800}.ares span{font:700 14.5px Manrope,system-ui;color:#0f9d7a}
 .repb{color:#1546b8!important}
 #fabP{position:fixed;right:18px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:29px;border:0;background:#1546b8;color:#fff;box-shadow:0 8px 22px rgba(21,70,184,.45);display:grid;place-items:center;cursor:pointer}#fabP svg{width:28px;height:28px}#fabP[hidden]{display:none}
@@ -727,9 +734,11 @@ button.dep{width:100%;background:none;border-left:0;border-right:0;border-bottom
     <div id="urg"></div>
     <div class="hero" id="hero"></div>
     <div id="palC"></div>
+    <div id="contC"></div>
     <div id="pushC" hidden></div>
     <div id="notifOff" hidden></div>
     <div id="minha"></div>
+    <div id="convC"></div>
     <a class="orc" href="#oracao" hidden><span class="oi"><svg class="ic"><use href="#i-heart"/></svg></span><span class="ot"><b>Precisa de oração?</b><small>Envie seu pedido. O pastor recebe na hora.</small></span><span class="ob">Enviar pedido</span></a>
     <div class="h2" id="destH" hidden>Destaques</div>
     <div class="sto" id="sto" hidden></div>
@@ -848,6 +857,7 @@ button.dep{width:100%;background:none;border-left:0;border-right:0;border-bottom
         <label>Ministério<input name="ministerio" maxlength="40" list="mins" placeholder="Geral"></label>
         <label>Descrição<textarea name="desc" maxlength="1200"></textarea></label>
         <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input name="semanal" type="checkbox" style="width:22px;height:22px"> Repete toda semana (culto fixo)</label>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input name="contagem" type="checkbox" style="width:22px;height:22px"> Mostrar contagem regressiva no Início</label>
         <div id="subF" class="subf" hidden><b>Neste dia já tem culto fixo</b><small>Marque o culto que este evento substitui. Ele não aparece neste dia e volta sozinho na semana seguinte.</small><div id="subL"></div></div>
         <label>Cartaz (imagem, opcional)<input name="img" type="file" accept="image/*"></label>
         <label>Link do vídeo (opcional)<input name="video" type="url" maxlength="300" placeholder="Cole o link do vídeo" inputmode="url"><span class="note" style="margin:0;text-align:left;font-weight:500">Vídeos não são enviados pelo app. Coloque o vídeo no YouTube, Instagram, Facebook ou Google Drive e cole o link aqui.</span></label>
@@ -1680,10 +1690,23 @@ function stvShow(){clearTimeout(stv.t);const G=stGroups[stv.g];if(!G)return stvC
 function stvMove(d){const G=stGroups[stv.g];stv.i+=d;if(stv.i<0){stv.i=0}if(stv.i>=G.itens.length){stv.g++;stv.i=0;if(stv.g>=stGroups.length)return stvClose()}stvShow()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-stg],[data-stx],[data-stp],[data-stwa]');if(!t)return;e.preventDefault();
   if(t.dataset.stg!==undefined)stvOpen(+t.dataset.stg);else if(t.dataset.stx)stvClose();else if(t.dataset.stp)stvMove(+t.dataset.stp);
-  else{const x=stGroups[stv.g].itens[stv.i];const ev=x.evento&&S.eventos.find(e=>e.id===x.evento);compartilhar(ev?`*${ev.titulo}*\n${cap(fmt(ev.data,{weekday:'long',day:'numeric',month:'long'}))}${ev.hora?' às '+ev.hora:''}${ev.local?'\n'+ev.local:''}\n\n${cfg().nome}`:`${x.titulo||'Destaque'}${x.sub?'\n'+x.sub:''}\n\n${cfg().nome}`)}});
+  else{const x=stGroups[stv.g].itens[stv.i];const ev=x.evento&&S.eventos.find(e=>e.id===x.evento);shareSm(x,ev?`*${ev.titulo}*\n${cap(fmt(ev.data,{weekday:'long',day:'numeric',month:'long'}))}${ev.hora?' às '+ev.hora:''}${ev.local?'\n'+ev.local:''}\n\n${cfg().nome}`:`${x.titulo||'Destaque'}${x.sub?'\n'+x.sub:''}\n\n${cfg().nome}`,ev?ev.titulo:(x.titulo||'Destaque'))}});
 document.addEventListener('keydown',e=>{if(!$('#stv.on'))return;if(e.key==='Escape')stvClose();if(e.key==='ArrowRight')stvMove(1);if(e.key==='ArrowLeft')stvMove(-1)});
 
 
+
+/* ===== contagem regressiva para eventos grandes ===== */
+function rCont(){const el=$('#contC');if(!el)return;
+  const l=(S.eventos||[]).filter(e=>e.contagem&&!e.semanal&&e.data>TODAY&&inCong(e)&&!ehCxl(e)).sort((a,b)=>a.data.localeCompare(b.data));const e=l[0];
+  if(!e){el.innerHTML='';return}const n=Math.round((toD(e.data)-toD(TODAY))/864e5);if(n>60){el.innerHTML='';return}
+  el.innerHTML=`<button class="cdw" data-ev="${esc(e.id)}" data-dt="${esc(e.data)}"><span class="cdn"><b>${n}</b><small>${n===1?'DIA':'DIAS'}</small></span><span class="cdt"><small>${n===1?'É AMANHÃ':'FALTAM '+n+' DIAS'}</small><b>${esc(e.titulo)}</b><span>${cap(fmt(e.data,{weekday:'long',day:'numeric',month:'long'}))}${e.hora?' · '+esc(e.hora):''}</span></span></button>`}
+/* ===== convidar um amigo ===== */
+function rConv(){const el=$('#convC');if(!el)return;const nx=futuros().find(e=>!ehCxl(e));
+  el.innerHTML=nx?`<div class="cvw"><span class="cvi">💌</span><div><b>Convide alguém para o culto</b><small>Mande um convite pronto pelo WhatsApp</small></div><button data-conv="1">Convidar</button></div>`:''}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-conv]'))return;e.preventDefault();const nx=futuros().find(x=>!ehCxl(x));if(!nx)return;
+  const dia=nx.data===TODAY?'hoje':cap(fmt(nx.data,{weekday:'long',day:'numeric',month:'long'}));
+  const onde=[nx.cong&&nx.cong!=='Todas'?'Congregação '+nx.cong:'',nx.local].filter(Boolean).join(' – ');
+  compartilhar(`Oi! Quero te convidar para o *${nx.titulo}* ${nx.data===TODAY?'':'na '}${dia}${nx.hora?' às '+nx.hora:''}${onde?', na '+onde:''}. 🙏\n\nVai ser uma bênção ter você lá!\n\nVeja a agenda da igreja: https://adcarlosbarbosa.github.io\n\n${cfg().nome}`)});
 /* ===== botão + (liderança publica direto do Início) ===== */
 function fabUpd(){let f=$('#fabP');const h=(location.hash||'#inicio').split('?')[0];const ok=!!(typeof canEdit!=='undefined'&&canEdit&&papel)&&(h==='#inicio'||h==='#'||h==='');
   if(!f){if(!ok)return;f=document.createElement('button');f.id='fabP';f.setAttribute('aria-label','Publicar');f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';document.body.appendChild(f)}
@@ -1745,10 +1768,10 @@ function rFeed(){const box=$('#feed');if(!box)return;const it=[];
   box.innerHTML=h||`<div class="empty">${feedF==='aviso'?'Nenhum aviso no momento.':feedF==='evento'?'Nenhum evento marcado.':'As novidades da igreja aparecem aqui.'}</div>`;
   $$('#ftabs button').forEach(b=>b.classList.toggle('on',b.dataset.ff===feedF))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ff],[data-fwa],[data-fwb],[data-fwv]');if(!b)return;
-  if(b.dataset.fwv){const a=S.avisos.find(x=>String(x.id)===b.dataset.fwv);if(a)compartilhar(`${a.titulo?'*'+a.titulo+'*\n':''}${a.texto||''}${a.video?'\n'+a.video:''}\n\n${cfg().nome}`);return}
+  if(b.dataset.fwv){const a=S.avisos.find(x=>String(x.id)===b.dataset.fwv);if(a)shareSm(a,`${a.titulo?'*'+a.titulo+'*\n':''}${a.texto||''}${a.video?'\n'+a.video:''}\n\n${cfg().nome}`,a.titulo||'novo aviso');return}
   if(b.dataset.ff){feedF=b.dataset.ff;rFeed();return}
-  if(b.dataset.fwb){const bn=S.banners.find(x=>x.id===b.dataset.fwb);if(bn)compartilhar(`*${bn.titulo||'Cartaz'}*${bn.sub?'\n'+bn.sub:''}\n\n${cfg().nome}`);return}
-  const ev=S.eventos.find(x=>x.id===b.dataset.fwa);if(ev)compartilhar(`*${ev.titulo}*\n${cap(fmt(b.dataset.dt,{weekday:'long',day:'numeric',month:'long'}))}${ev.hora?' às '+ev.hora:''}${ev.local?'\n'+ev.local:''}${ev.desc?'\n\n'+ev.desc:''}\n\n${cfg().nome}`)});
+  if(b.dataset.fwb){const bn=S.banners.find(x=>x.id===b.dataset.fwb);if(bn)shareSm(bn,`*${bn.titulo||'Cartaz'}*${bn.sub?'\n'+bn.sub:''}\n\n${cfg().nome}`,bn.titulo||bn.sub||'novo cartaz');return}
+  const ev=S.eventos.find(x=>x.id===b.dataset.fwa);if(ev)shareSm(ev,`*${ev.titulo}*\n${cap(fmt(b.dataset.dt,{weekday:'long',day:'numeric',month:'long'}))}${ev.hora?' às '+ev.hora:''}${ev.local?'\n'+ev.local:''}${ev.desc?'\n\n'+ev.desc:''}\n\n${cfg().nome}`,ev.titulo)});
 setTimeout(amLoad,1500);setInterval(amLoad,120000);
 /* agenda */
 let agSel=null;
@@ -1772,7 +1795,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-agd],#agp,
   if(b.dataset.agd)agSel=b.dataset.agd;else{const d=toD(agSel||TODAY);d.setDate(d.getDate()+(b.id==='agn'?7:-7));agSel=iso(d)}rAgenda()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;escM=b.dataset.em;rEscalas()});
 function rInicio(){
-  try{rPal()}catch(_){}
+  try{rPal()}catch(_){}try{rCont()}catch(_){}try{rConv()}catch(_){}
   if(!loaded){$('#hero').innerHTML='<div class="sk" style="height:150px;margin:0"></div>';$('#carr').innerHTML='';return}
   const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());
   let nx=futuros().find(e=>e.data>TODAY||!e.hora||e.hora>=nowT||(+e.hora.slice(0,2)+2)*60+ +e.hora.slice(3)>=new Date().getHours()*60+new Date().getMinutes());
@@ -1812,6 +1835,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-minha]');i
 const VERS=[['Alegrei-me quando me disseram: Vamos à casa do Senhor.','Salmos 122:1'],['O Senhor é o meu pastor; nada me faltará.','Salmos 23:1'],['Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.','Salmos 119:105'],['Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.','Salmos 37:5'],['Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.','Salmos 46:1'],['Posso todas as coisas naquele que me fortalece.','Filipenses 4:13'],['Buscai primeiro o Reino de Deus, e a sua justiça.','Mateus 6:33'],['Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.','Mateus 11:28'],['Eu sou o caminho, e a verdade, e a vida.','João 14:6'],['Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito.','João 3:16'],['Não temas, porque eu sou contigo.','Isaías 41:10'],['Os que esperam no Senhor renovarão as suas forças.','Isaías 40:31'],['Confia no Senhor de todo o teu coração.','Provérbios 3:5'],['Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.','Romanos 8:28'],['A alegria do Senhor é a vossa força.','Neemias 8:10'],['Esforça-te, e tem bom ânimo; o Senhor teu Deus é contigo.','Josué 1:9'],['Eu e a minha casa serviremos ao Senhor.','Josué 24:15'],['O amor é paciente, o amor é bondoso.','1 Coríntios 13:4'],['Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.','1 Pedro 5:7'],['Orai sem cessar.','1 Tessalonicenses 5:17'],['Em tudo dai graças.','1 Tessalonicenses 5:18'],['Bem-aventurados os limpos de coração, porque eles verão a Deus.','Mateus 5:8'],['Vós sois a luz do mundo.','Mateus 5:14'],['Onde estiverem dois ou três reunidos em meu nome, aí estou eu no meio deles.','Mateus 18:20'],['A paz vos deixo, a minha paz vos dou.','João 14:27'],['As misericórdias do Senhor se renovam cada manhã.','Lamentações 3:22-23'],['Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.','Salmos 118:24'],['Bendize, ó minha alma, ao Senhor.','Salmos 103:1'],['Sede fortes e corajosos.','Deuteronômio 31:6'],['O Senhor pelejará por vós, e vos calareis.','Êxodo 14:14'],['Grandes coisas fez o Senhor por nós, e por isso estamos alegres.','Salmos 126:3']];
 function rVers(){const box=$('#vers');if(!box)return;const d=new Date(),i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%VERS.length;const [v,rf]=VERS[i];
   box.innerHTML=`<div class="vers"><small>VERSÍCULO DO DIA</small><q>${esc(v)}</q><b>${esc(rf)}</b><button data-vshare="1">${IC('share')}Compartilhar</button></div>`}
+
+/* ===== compartilhar: liderança manda tudo (com imagem); membro manda uma chamada para o app ===== */
+const APPURL='https://adcarlosbarbosa.github.io';
+const ehLid=()=>{try{return !!(canEdit&&(papel==='admin'||papel==='pastor'))}catch(_){return false}};
+const chamada=t=>`Tem novidade na ${cfg().nome}: *${t}* 🙏\nVeja no app da igreja: ${APPURL}`;
+async function shareSm(o,full,t){if(!ehLid())return compartilhar(chamada(t));
+  full=full+'\n'+APPURL;const src=o&&hasMedia(o)&&!/video/.test(String(o.mtype||''))?srcOf(o):'';
+  if(src&&navigator.canShare){try{const r=await fetch(src);const bl=await r.blob();const tp=bl.type||'image/jpeg';const fl=new File([bl],'cartaz.'+(tp.includes('png')?'png':'jpg'),{type:tp});
+    if(navigator.canShare({files:[fl]})){await navigator.share({files:[fl],text:full});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  return compartilhar(full)}
 async function compartilhar(txt){try{if(navigator.share){await navigator.share({text:txt});return}}catch(_){return}open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-vshare],[data-shareapp],[data-wa]');if(!t)return;
   if(t.dataset.vshare){const d=new Date(),i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%VERS.length;compartilhar(`“${VERS[i][0]}” — ${VERS[i][1]}\n\n${cfg().nome}`)}
@@ -2236,7 +2269,7 @@ function openEdPend(col,id,pub){const x=(ALL[col]||[]).find(y=>String(y.id)===St
   const cg=`<label>Congregação<select name="cong">${['Todas',...c.congs].map(n=>`<option${(x.cong||'Todas')===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
   const f=[];
   f.push(`<label>Título<input name="titulo" maxlength="80" value="${esc(x.titulo||'')}"></label>`);
-  if(col==='eventos'){f.push(`<div class="g2"><label>Data<input type="date" name="data" value="${esc(x.data||'')}"></label><label>Horário<input type="time" name="hora" value="${esc(x.hora||'')}"></label></div>`,cg,`<label>Local / endereço<input name="local" maxlength="120" value="${esc(x.local||'')}"></label>`,`<label>Descrição<textarea name="desc" maxlength="600">${esc(x.desc||'')}</textarea></label>`)}
+  if(col==='eventos'){f.push(`<div class="g2"><label>Data<input type="date" name="data" value="${esc(x.data||'')}"></label><label>Horário<input type="time" name="hora" value="${esc(x.hora||'')}"></label></div>`,cg,`<label>Local / endereço<input name="local" maxlength="120" value="${esc(x.local||'')}"></label>`,`<label>Descrição<textarea name="desc" maxlength="600">${esc(x.desc||'')}</textarea></label>`);if(!x.semanal)f.push(`<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="contagem" style="width:22px;height:22px"${x.contagem?' checked':''}> Mostrar contagem regressiva no Início</label>`)}
   else if(col==='avisos'){f.push(`<label>Texto<textarea name="texto" maxlength="600">${esc(x.texto||'')}</textarea></label>`,cg,`<div class="g2"><label>Aparece a partir de<input type="date" name="inicio" value="${esc(x.inicio||'')}"></label><label>Fica no ar até<input type="date" name="ate" value="${esc(x.ate||'')}"></label></div>`)}
   else{f.push(`<label>Texto pequeno<input name="sub" maxlength="80" value="${esc(x.sub||'')}"></label>`,cg,`<div class="g2"><label>Aparece a partir de<input type="date" name="inicio" value="${esc(x.inicio||'')}"></label><label>Fica no ar até<input type="date" name="ate" value="${esc(x.ate||'')}"></label></div>`)}
   if(pub&&col==='eventos'&&!x.semanal&&/^\d{4}-\d{2}-\d{2}$/.test(x.data||'')){
@@ -2249,7 +2282,7 @@ function openEdPend(col,id,pub){const x=(ALL[col]||[]).find(y=>String(y.id)===St
   }
   $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">${pub?'Corrigir publicação':'Corrigir antes de aprovar'}</h2><p class="note" style="text-align:left;margin:0 0 14px">${pub?'A correção aparece na hora para todos. <b>Não envia notificação nova.</b>':'Enviado por '+esc(x.autor||'líder')+'. A correção fica salva, e depois é só tocar em <b>Aprovar e publicar</b>.'}</p><form class="adm edpf" id="fedp">${f.join('')}<button class="btn" type="submit">Salvar correção</button><p class="msg"></p></form></div>`;
   $('#modal').classList.add('on');const fm=$('#fedp');
-  fm.onsubmit=async ev=>{ev.preventDefault();const p={};for(const el of fm.elements){if(!el.name||el.name==='subst')continue;let v=el.value.trim();if(el.name==='cong'&&v==='Todas')v='';if(String(x[el.name]||'')!==v)p[el.name]=v}
+  fm.onsubmit=async ev=>{ev.preventDefault();const p={};for(const el of fm.elements){if(!el.name||el.name==='subst')continue;if(el.name==='contagem'){if(!!x.contagem!==el.checked)p.contagem=el.checked;continue}let v=el.value.trim();if(el.name==='cong'&&v==='Todas')v='';if(String(x[el.name]||'')!==v)p[el.name]=v}
     if(fm.querySelector('[name=subst]')){const sb=[...fm.querySelectorAll('[name=subst]')].filter(i=>i.checked).map(i=>String(i.value));
       if(sb.join(',')!==(x.substitui||[]).map(String).join(','))p.substitui=sb}
     const m=fm.querySelector('.msg'),bt=fm.querySelector('.btn');if(!Object.keys(p).length){closeM();return}
@@ -2344,7 +2377,7 @@ function openEv(id,dt){const b0=S.eventos.find(x=>x.id===id);if(!b0)return;const
   $('#sheet').innerHTML=`<span class="grab"></span>${art(e,hasMedia(e)?'full':'')}<div class="bd">${ehCxl(e)?'<span class="cxt">EVENTO CANCELADO</span>':''}<h2>${esc(e.titulo)}</h2><div class="meta"><div>${IC('cal')}<span>${cap(when)}</span></div>${e.hora?`<div>${IC('clock')}${esc(e.hora)}</div>`:''}${e.local?`<div>${IC('pin')}${esc(e.local)}</div>`:''}${e.cong&&e.cong!=='Todas'?`<div>${IC('church')}${esc(e.cong)}</div>`:''}</div>${e.desc?`<p>${esc(e.desc).replace(/\n/g,'<br>')}</p>`:''}<div class="acts4">${e.video?`<a class="btn live" style="grid-column:1/-1" href="${esc(e.video)}" target="_blank" rel="noopener">${IC('play')}Assistir vídeo</a>`:''}<a class="btn" href="${gcal(e.titulo,e.data,e.hora,e.local,e.desc,e.semanal)}" target="_blank" rel="noopener">${IC('cal')}Pôr na agenda</a><button class="btn wa" id="wa">${IC('chat')}WhatsApp</button>${e.local?`<a class="btn gh" href="${maps(e.local)}" target="_blank" rel="noopener">${IC('pin')}Como chegar</a>`:''}<button class="btn gh" id="cp">${IC('copy')}Copiar convite</button></div><button class="btn gh" id="fx" style="width:100%;margin-top:8px;background:none">Fechar</button><div class="msg" id="cpm" style="text-align:center"></div></div>`;
   $('#modal').classList.add('on');$('#sheet').scrollTop=0;
   $('#fx').onclick=closeM;
-  $('#wa').onclick=()=>compartilhar(`*${e.titulo}*\n${cap(when)}${e.hora?' às '+e.hora:''}${e.local?'\n'+e.local:''}${e.desc?'\n\n'+e.desc:''}\n\n${cfg().nome}`);
+  $('#wa').onclick=()=>shareSm(e,`*${e.titulo}*\n${cap(when)}${e.hora?' às '+e.hora:''}${e.local?'\n'+e.local:''}${e.desc?'\n\n'+e.desc:''}\n\n${cfg().nome}`,e.titulo);
   $('#cp').onclick=async()=>{const t=`*${e.titulo}*\n${when}${e.hora?' às '+e.hora:''}${e.local?'\n'+e.local:''}${e.desc?'\n\n'+e.desc:''}\n\n${cfg().nome}`;try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Convite copiado — cole no WhatsApp.'}catch(_){$('#cpm').textContent='Não foi possível copiar aqui.'}};
 }
 function openCartaz(id){const b=S.banners.find(x=>x.id===id);if(!b)return;
@@ -2353,7 +2386,7 @@ function openCartaz(id){const b=S.banners.find(x=>x.id===id);if(!b)return;
   <div class="row2" style="margin-top:16px"><button class="btn" id="bwa">${IC('chat')}Enviar no WhatsApp</button><button class="btn gh" id="bfx">Fechar</button></div></div>`;
   $('#modal').classList.add('on');$('#sheet').scrollTop=0;
   $('#bfx').onclick=closeM;
-  $('#bwa').onclick=()=>compartilhar(`*${b.titulo||'Cartaz'}*${b.sub?'\n'+b.sub:''}\n\n${cfg().nome}`)}
+  $('#bwa').onclick=()=>shareSm(b,`*${b.titulo||'Cartaz'}*${b.sub?'\n'+b.sub:''}\n\n${cfg().nome}`,b.titulo||b.sub||'novo cartaz')}
 function openCong(){const c=cfg();$('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:6px">Ver a agenda de</h2><p style="color:var(--mut);margin:0 0 16px;font-size:14.5px">Muda só o que aparece na tela (eventos e escalas). Os avisos continuam chegando da <b>sua congregação: ${esc(congAv||'Todas')}</b>.</p>${['',...c.congs].map(x=>`<button class="opt${x===cong?' on':''}" data-cong="${esc(x)}"><span class="on-l"><i class="cdot" style="--cc:${ccol(x)}"></i>${esc(x||'Todas as congregações')}</span>${x===cong?'<svg class="ic"><use href="#i-chev"/></svg>':''}</button>`).join('')}</div>`;$('#modal').classList.add('on')}
 $('#cbtn').onclick=openCong;
 let uid=null;
@@ -2501,7 +2534,7 @@ const ytL=u=>/^https:\/\/[^\s"'<>]+$/.test(u)?u:'';
 document.addEventListener('change',e=>{const i=e.target;if(i.name!=='img'||!i.files||!i.files[0]||!/^video\//.test(i.files[0].type))return;i.value='';const m=i.form&&i.form.querySelector('.msg');if(m)m.textContent='Vídeos não são enviados pelo app. Publique no YouTube e cole o link no campo "Link do vídeo".'});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-vurl]');if(!t)return;e.preventDefault();e.stopPropagation();if(/^https:\/\//.test(t.dataset.vurl))open(t.dataset.vurl,'_blank','noopener')},true);
 {const fe=$('#fev');let touched=false;fe.elements.bannerAte.addEventListener('input',()=>touched=true);fe.elements.data.addEventListener('input',()=>{if(!touched&&!fe.elements.semanal.checked)fe.elements.bannerAte.value=fe.elements.data.value});fe.elements.semanal.addEventListener('change',()=>{if(!touched)fe.elements.bannerAte.value=fe.elements.semanal.checked?'':fe.elements.data.value});fe.addEventListener('reset',()=>touched=false)}
-submit($('#fev'),'eventos',fd=>({titulo:v(fd,'titulo'),data:v(fd,'data'),hora:v(fd,'hora'),cong:v(fd,'cong')||'Todas',local:(v(fd,'local')&&v(fd,'local')===($('#fev').dataset.autoLoc||'').trim())?'':v(fd,'local'),ministerio:v(fd,'ministerio')||'Geral',desc:v(fd,'desc'),semanal:fd.get('semanal')==='on',video:ytL(v(fd,'video')),substitui:fd.get('semanal')==='on'?[]:fd.getAll('subst').map(String).slice(0,10)}),async(o,ref,fd)=>{if(fd.get('comoBanner')!=='on'||!(okMid(o)||okImg(o.img)))return;const bn={titulo:o.titulo,ordem:50,evento:ref.id,status:o.status,autor:o.autor,ate:v(fd,'bannerAte')||(o.semanal?'':o.data),criado:o.criado};if(o.mid){bn.mid=o.mid;bn.mtype=o.mtype}else bn.img=o.img;await db.collection('banners').add(bn)});
+submit($('#fev'),'eventos',fd=>({titulo:v(fd,'titulo'),data:v(fd,'data'),hora:v(fd,'hora'),cong:v(fd,'cong')||'Todas',local:(v(fd,'local')&&v(fd,'local')===($('#fev').dataset.autoLoc||'').trim())?'':v(fd,'local'),ministerio:v(fd,'ministerio')||'Geral',desc:v(fd,'desc'),semanal:fd.get('semanal')==='on',contagem:fd.get('contagem')==='on'&&fd.get('semanal')!=='on',video:ytL(v(fd,'video')),substitui:fd.get('semanal')==='on'?[]:fd.getAll('subst').map(String).slice(0,10)}),async(o,ref,fd)=>{if(fd.get('comoBanner')!=='on'||!(okMid(o)||okImg(o.img)))return;const bn={titulo:o.titulo,ordem:50,evento:ref.id,status:o.status,autor:o.autor,ate:v(fd,'bannerAte')||(o.semanal?'':o.data),criado:o.criado};if(o.mid){bn.mid=o.mid;bn.mtype=o.mtype}else bn.img=o.img;await db.collection('banners').add(bn)});
 submit($('#fav'),'avisos',fd=>({de:v(fd,'de'),cong:v(fd,'cong')||'Todas',titulo:v(fd,'titulo'),texto:v(fd,'texto'),ate:v(fd,'ate'),fixo:fd.get('fixo')==='on',urgente:fd.get('urgente')==='on',video:ytL(v(fd,'video')),publicar_em:pubEm(fd)}));
 submit($('#fba'),'banners',fd=>({titulo:v(fd,'titulo'),sub:v(fd,'sub'),cor:okCol(v(fd,'cor')),inicio:v(fd,'inicio'),ate:v(fd,'ate')}));
 submit($('#fes'),'escalas',fd=>({cong:v(fd,'cong'),data:v(fd,'data'),hora:v(fd,'hora'),culto:v(fd,'culto'),pessoas:v(fd,'pessoas').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,30),grupo:v(fd,'grupo'),destaque:fd.get('destaque')==='on'}));
