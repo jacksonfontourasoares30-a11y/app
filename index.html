@@ -2032,7 +2032,7 @@ var RCF='';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(b)RCF=b.dataset.rcf||''},true);
 
 /* ===== Palavra do Pastor (áudio curto) ===== */
-const PAL_DIAS=7,PAL_APAGA=30,PAL_MAX=180;
+const PAL_DIAS=7,PAL_APAGA=10,PAL_MAX=180;
 const PLAYS='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSES='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 const mmss=t=>{t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+pad(t%60)};
 const palList=()=>[...(S.palavras||[])].filter(x=>x.mid).sort((a,b)=>String(b.criado).localeCompare(String(a.criado)));
