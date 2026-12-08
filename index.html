@@ -836,7 +836,7 @@ button.dep{width:100%;background:none;border-left:0;border-right:0;border-bottom
       <div class="seg" hidden><button class="on" data-ad="av">Aviso</button><button data-ad="ev">Evento</button><button data-ad="ba">Banner</button><button data-ad="es">Escala</button><button data-ad="ap">Para aprovar<i id="apN"></i></button><button data-ad="ig">Igreja</button><button data-ad="eq">Equipe</button><button data-ad="rc">Recebidos</button></div>
       <form class="adm" id="fav" hidden>
         <div class="two"><label>De<input name="de" required maxlength="50" list="remet" placeholder="Pastor Ageu"><span class="note" id="deN" style="margin:0;text-align:left;font-weight:500"></span></label><label>Para<select name="cong" class="selC" data-all="1"></select></label></div>
-        <div class="mdl"><small>Modelos prontos</small><div><button type="button" data-mdl="0">Culto especial</button><button type="button" data-mdl="1">Ao vivo agora</button><button type="button" data-mdl="2">Mudança de horário</button><button type="button" data-mdl="3">Reunião</button></div></div>
+        <div class="mdl"><small>Modelos prontos</small><div><button type="button" data-mdl="0">Culto especial</button><button type="button" data-mdl="1">Culto gravado</button><button type="button" data-mdl="2">Mudança de horário</button><button type="button" data-mdl="3">Reunião</button></div></div>
         <label>Título (opcional)<input name="titulo" maxlength="80" placeholder="Ex.: Reunião de obreiros"></label>
         <label>Mensagem<textarea name="texto" required maxlength="1500" placeholder="Escreva o recado para os irmãos"></textarea></label>
         <label>Imagem (opcional)<input name="img" type="file" accept="image/*"></label>
@@ -1728,16 +1728,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(
     m.textContent='Copiado de "'+String(x.titulo||'aviso').slice(0,50)+'". '+(c==='eventos'?'Escolha a nova data e publique.':'Confira o texto e publique.');if(d)d.focus({preventScroll:true});setTimeout(()=>{f.scrollIntoView({block:'start'});window.scrollBy(0,-90)},60)})});
 /* modelos prontos de aviso */
 const MDL=[{t:'Culto especial',x:'Neste ___ às ___ teremos culto especial na ___. Venha e traga sua família!'},
-  {t:'Estamos ao vivo',x:'O culto já começou! Toque em Assistir vídeo para acompanhar com a gente.',vivo:1},
+  {t:'Culto de ___ no YouTube',x:'O culto de ___ já está no YouTube. Toque em Assistir vídeo e compartilhe!',vid:1},
   {t:'Mudança de horário',x:'Atenção: o culto de ___ será às ___, e não no horário de costume.'},
   {t:'Reunião de ___',x:'Convidamos ___ para reunião no dia ___ às ___, na ___.'}];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mdl]');if(!b)return;e.preventDefault();
   const f=b.closest('form');const m=MDL[+b.dataset.mdl];if(!f||!m)return;
   f.querySelectorAll('[data-mdl]').forEach(x=>x.classList.toggle('on',x===b));
   f.titulo.value=m.t;f.texto.value=m.x;
-  if(m.vivo&&f.ate){const d=new Date(Date.now()+864e5);f.ate.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  const v=f.querySelector('[name=video]');
-  if(m.vivo&&v){v.focus();return}
+    const v=f.querySelector('[name=video]');
+  if(m.vid&&v){v.focus();v.scrollIntoView({block:'center'});return}
   const k=f.texto.value.indexOf('___');const alvo=f.titulo.value.includes('___')?f.titulo:f.texto;const p=alvo.value.indexOf('___');
   alvo.focus();if(p>=0)alvo.setSelectionRange(p,p+3)});
 /* feed */
