@@ -330,6 +330,11 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .psw .btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;text-decoration:none}.psw .btn svg{width:20px;height:20px}
 .psw img{display:block;width:100%;border-radius:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);margin:6px 0 14px}
 .hero .acts:has(.btn.live){flex-wrap:wrap}.hero .acts .btn.live{flex:1 1 100%}
+.agsr{margin:12px 0 4px}.agsr input{width:100%}
+.agr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:12px;margin-bottom:10px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.agr .agdt{flex:none;width:54px;height:58px;border-radius:14px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.agr .agdt b{font:800 22px/1 Archivo,system-ui}.agr .agdt small{font:800 11px Manrope,system-ui;text-transform:uppercase;margin-top:2px}
+.agr div{flex:1;min-width:0}.agr div b{display:block;font:800 15.5px Archivo,system-ui}.agr div small{font:600 13px Manrope,system-ui;color:var(--mut)}.agr em{font-style:normal;font:800 11px Manrope,system-ui;color:#1546b8;background:light-dark(#e8eefc,#16244d);border-radius:8px;padding:3px 7px;margin-left:6px}
+.agrv{font:700 14px Manrope,system-ui;color:var(--mut);text-align:center;padding:18px 8px}
 .ares{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 14px 12px;margin:12px 0 4px}.ares small{font:800 11px Manrope,system-ui;letter-spacing:.08em;color:var(--mut)}.ares button{display:flex;align-items:center;gap:6px;text-align:left;border:0;background:light-dark(#f4f6fa,#141c33);border-radius:12px;padding:11px 12px;font:600 14.5px Manrope,system-ui;color:var(--ink);cursor:pointer}.ares button b{font-weight:800}.ares span{font:700 14.5px Manrope,system-ui;color:#0f9d7a}
 .repb{color:#1546b8!important}
 #fabP{position:fixed;right:18px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:29px;border:0;background:#1546b8;color:#fff;box-shadow:0 8px 22px rgba(21,70,184,.45);display:grid;place-items:center;cursor:pointer}#fabP svg{width:28px;height:28px}#fabP[hidden]{display:none}
@@ -768,6 +773,8 @@ button.dep{width:100%;background:none;border-left:0;border-right:0;border-bottom
     <div class="agh"><h2>Agenda</h2><button class="ib" data-go="calendario" aria-label="Calendário do mês"><svg class="ic"><use href="#i-cal"/></svg></button></div>
     <div class="agm"><button class="ib" id="agp" aria-label="Semana anterior"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button><b id="agT"></b><button class="ib" id="agn" aria-label="Próxima semana"><svg class="ic"><use href="#i-chev"/></svg></button></div>
     <div class="agd" id="agD"></div>
+    <div class="srch agsr"><svg class="ic"><use href="#i-search"/></svg><input id="agQ" type="search" autocomplete="off" placeholder="Buscar evento: Santa Ceia, Natal…"></div>
+    <div id="agR" hidden></div>
     <div id="agL"></div>
   </section>
   <section id="escalas">
@@ -1835,6 +1842,16 @@ const VERS=[['Alegrei-me quando me disseram: Vamos à casa do Senhor.','Salmos 1
 function rVers(){const box=$('#vers');if(!box)return;const d=new Date(),i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%VERS.length;const [v,rf]=VERS[i];
   box.innerHTML=`<div class="vers"><small>VERSÍCULO DO DIA</small><q>${esc(v)}</q><b>${esc(rf)}</b><button data-vshare="1">${IC('share')}Compartilhar</button></div>`}
 
+
+/* ===== busca na agenda ===== */
+function rAgBusca(){const q=ncg(($('#agQ')||{}).value||''),R=$('#agR');if(!R)return;const on=q.length>=2;
+  ['#agL'].forEach(x=>{const el=$('#agenda '+x);if(el)el.hidden=on});R.hidden=!on;if(!on){R.innerHTML='';return}
+  const vis=new Set(),out=[];
+  for(const e of sorted()){if(e.data<TODAY||ehCxl(e))continue;const k=String(e.base||e.id)+'@'+(e.cong||'');if(vis.has(k))continue;
+    if(!ncg([e.titulo,e.local,e.cong,e.ministerio,e.desc].join(' ')).includes(q))continue;vis.add(k);out.push(e);if(out.length>=20)break}
+  R.innerHTML=out.length?out.map(e=>{const d=toD(e.data),c=cCor(e.cong)||'#1546b8';return `<button class="agr" style="--c:${c}" data-ev="${esc(e.base||e.id)}" data-dt="${esc(e.data)}"><span class="agdt"><b>${d.getDate()}</b><small>${MES[d.getMonth()].slice(0,3)}</small></span><div><b>${esc(e.titulo)}${e.semanal?'<em>toda semana</em>':''}</b><small>${e.data===TODAY?'Hoje':cap(DN[d.getDay()])}${e.hora?' · '+esc(e.hora):''} · ${esc(e.cong&&e.cong!=='Todas'?e.cong:'Todas as congregações')}</small></div></button>`}).join('')
+    :`<div class="agrv">Nada encontrado para “${esc(($('#agQ')||{}).value||'')}”.<br>Tente outra palavra.</div>`}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='agQ')rAgBusca()});
 /* ===== compartilhar: liderança manda tudo (com imagem); membro manda uma chamada para o app ===== */
 const APPURL='https://adcarlosbarbosa.github.io';
 const ehLid=()=>{try{return !!(canEdit&&(papel==='admin'||papel==='pastor'))}catch(_){return false}};
