@@ -1623,13 +1623,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
+const APPV='61';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
   try{const r=await fetch('index.html?v='+ag,{method:'HEAD',cache:'no-store'});if(!r.ok)return;
     const t=r.headers.get('etag')||r.headers.get('last-modified');if(!t)return;
     if(!verTag){verTag=t;return}
-    if(t!==verTag){verAviso=true;verBarra()}}catch(_){}}
+    if(t===verTag)return;verTag=t;
+    // a etiqueta mudou: confere o número da versão de verdade antes de avisar
+    const g=await fetch('index.html',{cache:'no-store'});if(!g.ok)return;const m=/const APPV='([^']+)'/.exec(await g.text());
+    if(m&&m[1]!==APPV){verAviso=true;verBarra()}}catch(_){}}
 function verBarra(){if($('#verb'))return;const el=document.createElement('div');el.id='verb';
   el.innerHTML='<div><b>Atualização disponível</b><small>Uma versão nova do app já está pronta.</small></div><button class="btn" data-verup="1">Atualizar</button>';
   document.body.append(el)}
