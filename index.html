@@ -1094,7 +1094,7 @@ const sorted=()=>[...expand()].sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b
 const futuros=()=>sorted().filter(e=>e.data>=TODAY&&inCong(e));
 const art=(e,cls='')=>{const c=mcol(e.ministerio);return `<div class="art ${cls}" style="background:linear-gradient(150deg,${c},${c}cc 60%,#1a0a12)">${hasMedia(e)?media(e,e.titulo):cross+`<div class="sm">${esc(e.ministerio||'Geral')}</div>`}${hasMedia(e)?'':`<div><div class="big">${esc(e.titulo)}</div><div class="sm" style="margin-top:8px">${fmt(e.data,{day:'numeric',month:'long'})}${e.hora?' · '+esc(e.hora):''}</div></div>`}</div>`};
 
-const CC={'Sede':'#2f6bff','CEAD':'#c48a12','Arco Verde':'#b8432f','Vitória':'#7b8494'};
+const CC={'Sede':'#2f6bff','CEAD':'#c48a12','Arco Verde':'#b8432f','Vitória':'#8b5a2b'};
 const ncg=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const CCN=Object.fromEntries(Object.entries(CC).map(([k,v])=>[ncg(k),v]));
 const cCor=c=>(!c||c==='Todas')?'':(CC[c]||CCN[ncg(c)]||'');
@@ -1623,7 +1623,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='61';
+const APPV='62';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2527,7 +2527,7 @@ const R={agenda:rAgenda,avisos:rAvisos,inicio:rInicio,eventos:rEventos,calendari
 const VIEWS=Object.keys(R);
 function cur(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 
-const CDK={'Sede':'10,30,90','CEAD':'74,48,4','Arco Verde':'70,16,10','Vitória':'34,38,46'};
+const CDK={'Sede':'10,30,90','CEAD':'74,48,4','Arco Verde':'70,16,10','Vitória':'58,34,16'};
 const CDKN=Object.fromEntries(Object.entries(CDK).map(([k,v])=>[ncg(k),v]));
 let capaAt=null;
 function setCapa(){const w=$('.hwrap');if(!w)return;const c=cfg(),inf=infoK(c.info,cong)||{};const key=cong?cong+'|'+(inf.foto||''):'';if(key===capaAt)return;capaAt=key;
