@@ -707,13 +707,27 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 .home .gc .cbar .cbtn,.cbar .cbtn{margin:0;min-height:0;max-width:none;border:0;background:none;backdrop-filter:none;padding:7px 10px;font:600 13px Manrope,system-ui,sans-serif;gap:5px;opacity:.9;white-space:nowrap}
 .home .gc .cbar .cbtn.vendo,.cbar .cbtn.vendo{background:#ffd23f;color:#3a2a00;opacity:1;font-weight:700;border-radius:99px}
 .cbar .cbtn b{font-weight:800}.cbar .cbx{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgb(0 0 0/.12);font-size:11px;margin-left:2px}
-.duo .st{display:none}.duo.two .st{display:inline}.duo.two .lg{display:none}
+.duo .duoS{display:none}.duo.two .duoS{display:inline}.duo.two .duoL{display:none}
 .duo.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .duo.two .cvw,.duo.two .orc{margin:0;height:100%;box-sizing:border-box;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;cursor:pointer}
 .duo.two #convC{display:contents}
 .duo.two .cvw button,.duo.two .orc .ob{display:none}
 .duo.two .cvw b,.duo.two .orc b{font-size:15px}.duo.two .cvw small,.duo.two .orc small{font-size:12.5px}
 .cvw{cursor:pointer}
+
+/* novo70: fotos no pedido de cartaz */
+.pcfo{margin:4px 0 14px}.pcfo>b{display:block;font:700 14px Manrope,system-ui;margin-bottom:6px}
+.pcfg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pcfg>div,.pcfg>a{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:light-dark(#eef2f9,#1b2440)}
+.pcfg img{width:100%;height:100%;object-fit:cover;display:block}
+.pcfg i{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#000a;color:#fff;font:700 12px/24px Manrope,system-ui;text-align:center;font-style:normal;cursor:pointer}
+.pcfg .add{display:grid;place-items:center;border:2px dashed #9fb3d9;background:light-dark(#f5f8ff,#16224a);color:#1546b8;font:800 12px Manrope,system-ui;text-align:center;line-height:1.2;cursor:pointer}
+.pcfg .add span{font-size:24px;display:block}
+.pcfo small{display:block;color:#64748b;font:500 12.5px/1.4 Manrope,system-ui;margin-top:6px}
+.pcdl{display:flex;gap:8px;margin-top:10px}.pcdl button{flex:1;border:0;border-radius:12px;padding:11px;font:800 13.5px Manrope,system-ui;background:#1546b8;color:#fff;cursor:pointer}.pcdl button.gh{background:light-dark(#e8efff,#16224a);color:light-dark(#1546b8,#9db6ff)}
+.pcav{margin-top:8px;padding:9px 12px;border-radius:12px;background:light-dark(#fff7e0,#3a2c08);color:light-dark(#7a5200,#f5d27a);font:600 12.5px/1.4 Manrope,system-ui}
+.pcgal{position:fixed;inset:0;z-index:9999;background:#000e;overflow:auto;padding:56px 12px 24px;display:grid;gap:12px;align-content:start}
+.pcgal img{width:100%;border-radius:12px}.pcgal button{position:fixed;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font:800 18px Manrope;cursor:pointer}
 </style>
 </head>
 <body>
@@ -775,7 +789,7 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
     <div id="notifOff" hidden></div>
     <div id="minha"></div>
     <div class="duo" id="duo"><div id="convC"></div>
-    <a class="orc" href="#oracao" hidden><span class="oi"><svg class="ic"><use href="#i-heart"/></svg></span><span class="ot"><b><span class="lg">Precisa de oração?</span><span class="st">Pedir oração</span></b><small><span class="lg">Envie seu pedido. O pastor recebe na hora.</span><span class="st">O pastor recebe na hora</span></small></span><span class="ob">Enviar pedido</span></a></div>
+    <a class="orc" href="#oracao" hidden><span class="oi"><svg class="ic"><use href="#i-heart"/></svg></span><span class="ot"><b><span class="duoL">Precisa de oração?</span><span class="duoS">Pedir oração</span></b><small><span class="duoL">Envie seu pedido. O pastor recebe na hora.</span><span class="duoS">O pastor recebe na hora</span></small></span><span class="ob">Enviar pedido</span></a></div>
     <div class="h2" id="destH" hidden>Destaques</div>
     <div class="sto" id="sto" hidden></div>
     <div class="ftabs" id="ftabs"><button class="on" data-ff="all">Para você</button><button data-ff="aviso">Avisos</button><button data-ff="evento">Eventos</button></div>
@@ -1649,7 +1663,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='69';
+const APPV='70';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -1777,7 +1791,7 @@ function rCont(){const el=$('#contC');if(!el)return;
   el.innerHTML=`<button class="cdw" data-ev="${esc(e.id)}" data-dt="${esc(e.data)}"><span class="cdn"><b>${n}</b><small>${n===1?'DIA':'DIAS'}</small></span><span class="cdt"><small>${n===1?'É AMANHÃ':'FALTAM '+n+' DIAS'}</small><b>${esc(e.titulo)}</b><span>${cap(fmt(e.data,{weekday:'long',day:'numeric',month:'long'}))}${e.hora?' · '+esc(e.hora):''}</span></span></button>`}
 /* ===== convidar um amigo ===== */
 function rConv(){try{rConh()}catch(_){}const el=$('#convC');if(!el)return;const nx=futuros().find(e=>!ehCxl(e));
-  el.innerHTML=nx?`<div class="cvw" data-conv="1" role="button"><span class="cvi">💌</span><div><b><span class="lg">Convide alguém para o culto</span><span class="st">Convidar alguém</span></b><small><span class="lg">Mande um convite pronto pelo WhatsApp</span><span class="st">Pelo WhatsApp</span></small></div><button data-conv="1">Convidar</button></div>`:'';duoUpd()}
+  el.innerHTML=nx?`<div class="cvw" data-conv="1" role="button"><span class="cvi">💌</span><div><b><span class="duoL">Convide alguém para o culto</span><span class="duoS">Convidar alguém</span></b><small><span class="duoL">Mande um convite pronto pelo WhatsApp</span><span class="duoS">Pelo WhatsApp</span></small></div><button data-conv="1">Convidar</button></div>`:'';duoUpd()}
 function duoUpd(){const d=$('#duo');if(!d)return;const o=$('.orc'),c=$('#convC');d.classList.toggle('two',!!(o&&!o.hidden&&c&&c.innerHTML))}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-conv]'))return;e.preventDefault();const nx=futuros().find(x=>!ehCxl(x));if(!nx)return;
   const dia=nx.data===TODAY?'hoje':cap(fmt(nx.data,{weekday:'long',day:'numeric',month:'long'}));
@@ -2379,7 +2393,8 @@ document.addEventListener('change',async e=>{const s=e.target.closest('select[da
 /* ===== pedido de cartaz à Mídia ===== */
 let PC=[],pcCar=0;
 const pcEu=()=>String((eu&&eu.email)||'').toLowerCase();
-async function pcLoad(){if(typeof SB==='undefined'||!SB||!eu||!eu.papel)return;try{const r=await SB.from('pedidos_cartaz').select('*').order('criado',{ascending:false}).limit(60);if(!r.error)PC=r.data||[]}catch(_){}}
+async function pcLoad(){if(typeof SB==='undefined'||!SB||!eu||!eu.papel)return;try{const r=await SB.from('pedidos_cartaz').select('*').order('criado',{ascending:false}).limit(60);if(!r.error)PC=r.data||[]}catch(_){}if(!pcLimpo){pcLimpo=1;pcFotosVelhas()}}
+let pcLimpo=0;
 function pcMaybe(){if(!eu||!eu.papel||Date.now()-pcCar<60000)return;pcCar=Date.now();pcLoad().then(()=>{try{maisBadge()}catch(_){}try{if(!$('#admHome').hidden)rAdmHome()}catch(_){}})}
 const pcD=d=>{try{return fmt(d,{weekday:'short',day:'2-digit',month:'2-digit'})}catch(_){return d||''}};
 const pcDM=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?m[3]+'/'+m[2]:''};
@@ -2392,6 +2407,26 @@ function pcMeus(){const m=PC.filter(x=>String(x.autor_email).toLowerCase()===pcE
   if(!m.length)return'';return m.map(x=>{const [c,t]=PCST[x.status]||PCST.novo;const d=x.dados||{};
     const sub=x.status==='pronto'?'Toque para ver e publicar':x.status==='fazendo'?'A Mídia está fazendo':x.status==='ajuste'?'Você pediu ajuste':x.status==='publicado'?'Já está nos destaques':'Para '+pcD(d.data)+' · a Mídia já recebeu';
     return `<div class="lit"${x.status==='pronto'?` data-pcv="${esc(x.id)}" style="cursor:pointer"`:''}><div class="lth">${x.mid?media0({mid:x.mid,mtype:'image'},''):''}</div><div><b>${esc(d.titulo||'Cartaz')}</b><span>${sub}</span></div><em class="${c}">${t}</em></div>`}).join('')}
+let pcFt=[];
+function pcFtR(){const g=$('#pcfg');if(!g)return;g.innerHTML=pcFt.map((x,i)=>`<div><img src="${x.u}" alt=""><i data-pcfx="${i}" role="button" aria-label="Tirar foto">✕</i></div>`).join('')+(pcFt.length<5?'<div class="add" data-pcfa="1" role="button"><div><span>＋</span>Adicionar</div></div>':'')}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-pcfx]');if(x){e.preventDefault();const i=+x.dataset.pcfx;const r=pcFt.splice(i,1)[0];if(r)URL.revokeObjectURL(r.u);return pcFtR()}
+  if(e.target.closest('[data-pcfa]')){e.preventDefault();const i=$('#pcfi');if(i)i.click()}});
+document.addEventListener('change',async e=>{if(!e.target||e.target.id!=='pcfi')return;const fs=[...(e.target.files||[])].slice(0,5-pcFt.length);e.target.value='';
+  for(const f of fs){try{const b=await shrinkBlob(f,1600);pcFt.push({b,u:URL.createObjectURL(b)})}catch(_){}}pcFtR()});
+/* fotos do pedido: ver, baixar e apagar */
+const pcFotos=x=>((x&&x.dados&&x.dados.fotos)||[]).filter(Boolean);
+async function pcFotosUrls(ps){const r=await SB.storage.from('pedidos').createSignedUrls(ps,3600);return (r.data||[]).map(y=>y.signedUrl).filter(Boolean)}
+async function pcFotosApagar(x){const ps=pcFotos(x);if(!ps.length)return;try{const r=await SB.storage.from('pedidos').remove(ps);if(!r.error)await SB.rpc('cartaz_fotos_limpar',{p_id:x.id})}catch(_){}}
+async function pcFotosVelhas(){if(papel!=='admin')return;const lim=new Date(Date.now()-30*864e5).toISOString();
+  for(const x of PC){if(pcFotos(x).length&&(x.status==='publicado'||String(x.criado)<lim))await pcFotosApagar(x)}}
+async function pcFotosFill(){for(const el of document.querySelectorAll('[data-pcfg]')){const x=PC.find(y=>String(y.id)===el.dataset.pcfg);if(!x)continue;
+  try{const us=await pcFotosUrls(pcFotos(x));el.innerHTML=us.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt=""></a>`).join('')||'<small>Não deu para abrir as fotos.</small>'}catch(_){}}}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-pcdl],[data-pcgv]');if(!t)return;e.preventDefault();const x=PC.find(y=>String(y.id)===(t.dataset.pcdl||t.dataset.pcgv));if(!x)return;
+  try{const us=await pcFotosUrls(pcFotos(x));
+    if(t.dataset.pcgv){const g=document.createElement('div');g.className='pcgal';g.innerHTML='<button aria-label="Fechar">✕</button>'+us.map(u=>`<img src="${esc(u)}" alt="">`).join('');g.onclick=ev=>{if(ev.target.tagName==='BUTTON'||ev.target===g)g.remove()};document.body.append(g);return}
+    t.disabled=true;t.textContent='Baixando…';const nome=((x.dados||{}).titulo||'cartaz').replace(/[^\wÀ-ú -]/g,'').trim().replace(/\s+/g,'-').slice(0,30)||'cartaz';
+    for(let i=0;i<us.length;i++){const bl=await fetch(us[i]).then(r=>r.blob());const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`${nome}-${i+1}.${(bl.type||'').includes('webp')?'webp':'jpg'}`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);await new Promise(r=>setTimeout(r,500))}
+    t.textContent='Baixadas ✓'}catch(_){t.disabled=false;t.textContent='Tente de novo'}});
 function pcForm(){const cs=cfg().congs||[];const gl=(typeof grLista==='function'?grLista():[]);
   $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Pedir cartaz à Mídia</h2><p class="note" style="text-align:left;margin:0 0 12px">A Mídia recebe na hora e avisa você quando ficar pronto.</p>
   <form class="adm" id="fpc"><div class="pcseg"><button type="button" class="on" data-pct="culto">Culto</button><button type="button" data-pct="evento">Evento</button></div>
@@ -2402,28 +2437,33 @@ function pcForm(){const cs=cfg().congs||[];const gl=(typeof grLista==='function'
   <label style="margin-bottom:0">Louvor</label><div class="pcch">${gl.map(g=>`<button type="button" data-pcg="${esc(g.nome)}">${esc(g.nome)}</button>`).join('')}</div>
   <input name="louvor2" maxlength="60" placeholder="Outro louvor (opcional)" class="pcou">
   <label>Precisa estar pronto até<input name="prazo" type="date" required min="${TODAY}"><span class="note" style="margin:0;text-align:left;font-weight:500">Peça com pelo menos 5 dias de antecedência.</span></label>
+  <div class="pcfo"><b>Fotos para o cartaz (opcional)</b><div class="pcfg" id="pcfg"></div><input type="file" accept="image/*" multiple hidden id="pcfi"><small>Até 5 fotos. Só a Mídia vê. Elas são apagadas sozinhas quando o cartaz for publicado.</small></div>
   <label>Observação (opcional)<textarea name="obs" rows="2" maxlength="300" placeholder="Ex.: usar as cores do Natal"></textarea></label>
   <button class="btn">Enviar pedido</button><div class="msg"></div></form></div>`;
-  $('#modal').classList.add('on');
+  $('#modal').classList.add('on');pcFt=[];pcFtR();
   const f=$('#fpc');f.elements.data.addEventListener('change',()=>{const d=f.elements.data.value;if(!d||f.elements.prazo.dataset.mexeu)return;const t=new Date(d+'T12:00');t.setDate(t.getDate()-5);let p=t.toISOString().slice(0,10);if(p<TODAY)p=TODAY;f.elements.prazo.value=p});
   f.elements.prazo.addEventListener('input',()=>{f.elements.prazo.dataset.mexeu='1'});
   f.addEventListener('submit',async e=>{e.preventDefault();const m=f.querySelector('.msg'),b=f.querySelector('.btn');
     const lv=[...f.querySelectorAll('[data-pcg].on')].map(x=>x.dataset.pcg);const o2=f.elements.louvor2.value.trim();if(o2)lv.push(o2);
     if(f.elements.prazo.value>f.elements.data.value){m.textContent='O prazo precisa ser antes da data do culto ou evento.';return}
     const p={tipo:(f.querySelector('[data-pct].on')||{}).dataset?.pct||'culto',titulo:f.elements.titulo.value,data:f.elements.data.value,hora:f.elements.hora.value,cong:f.elements.cong.value,prega:f.elements.prega.value,louvor:lv.join(', '),prazo:f.elements.prazo.value,obs:f.elements.obs.value};
-    b.disabled=true;m.textContent='Enviando…';
-    try{const r=await SB.rpc('pedir_cartaz',{p});if(r.error)throw r.error;m.textContent='Pedido enviado! A Mídia já foi avisada. ✓';await pcLoad();try{rAdmHome()}catch(_){}setTimeout(closeM,1300)}
-    catch(err){m.textContent=/muitos/.test(err&&err.message||'')?'Você já tem 10 pedidos abertos. Espere a Mídia terminar algum.':'Não deu certo. Tente de novo.';b.disabled=false}})}
+    b.disabled=true;m.textContent=pcFt.length?'Enviando as fotos…':'Enviando…';let subiu=[];
+    try{if(pcFt.length){const uid=((await SB.auth.getUser()).data.user||{}).id;if(!uid)throw{};
+        for(const x of pcFt){const ext=(x.b.type||'').includes('webp')?'webp':'jpg';const path=uid+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+          const u=await SB.storage.from('pedidos').upload(path,x.b,{contentType:x.b.type||'image/jpeg',upsert:false});if(u.error)throw u.error;subiu.push(path)}
+        p.fotos=subiu;m.textContent='Enviando…'}
+      const r=await SB.rpc('pedir_cartaz',{p});if(r.error)throw r.error;subiu=[];pcFt.forEach(x=>URL.revokeObjectURL(x.u));pcFt=[];m.textContent='Pedido enviado! A Mídia já foi avisada. ✓';await pcLoad();try{rAdmHome()}catch(_){}setTimeout(closeM,1300)}
+    catch(err){if(subiu.length)try{await SB.storage.from('pedidos').remove(subiu)}catch(_){}m.textContent=/muitos/.test(err&&err.message||'')?'Você já tem 10 pedidos abertos. Espere a Mídia terminar algum.':'Não deu certo. Tente de novo.';b.disabled=false}})}
 function pcLista(){const adm=papel==='admin';const ab=PC.filter(x=>['novo','fazendo','ajuste','pronto'].includes(x.status)).sort((a,b)=>String((a.dados||{}).prazo).localeCompare(String((b.dados||{}).prazo)));
   const pr=PC.filter(x=>x.status==='publicado').slice(0,5);
   const it=x=>{const d=x.dados||{};const meu=String(x.autor_email).toLowerCase()===pcEu();
     const bt=x.status==='pronto'?`<div class="pcbt">${meu||adm?`<button class="p" data-pcpub="${esc(x.id)}">Publicar agora</button>`:''}${adm?`<button class="s" data-pcenv="${esc(x.id)}">Trocar imagem</button>`:''}</div><p class="pcok">✓ Pronto · esperando ${meu?'você':'quem pediu'} conferir</p>`
       :adm?`<div class="pcbt">${x.status!=='fazendo'?`<button class="s" data-pcfaz="${esc(x.id)}">Estou fazendo</button>`:''}<button class="p" data-pcenv="${esc(x.id)}">Enviar cartaz</button></div>`:`<p class="pcok">${x.status==='fazendo'?'A Mídia está fazendo':'Esperando a Mídia'}</p>`;
-    return `<div class="pcit">${pcPrazo(d.prazo)}<div class="pct">${esc(d.titulo||'Cartaz')}</div><div class="pcm">${pcInfo(x)}<br>Pedido por <b>${esc(x.autor_nome||'')}</b>${x.departamento?' · '+esc(x.departamento):''}</div>${x.status==='ajuste'?`<p class="pcaj">✏️ Ajuste pedido: ${esc(x.ajuste||'—')}</p>`:''}${pcImg(x)}${bt}<input type="file" accept="image/*" data-pcf="${esc(x.id)}" hidden></div>`};
+    return `<div class="pcit">${pcPrazo(d.prazo)}<div class="pct">${esc(d.titulo||'Cartaz')}</div><div class="pcm">${pcInfo(x)}<br>Pedido por <b>${esc(x.autor_nome||'')}</b>${x.departamento?' · '+esc(x.departamento):''}</div>${x.status==='ajuste'?`<p class="pcaj">✏️ Ajuste pedido: ${esc(x.ajuste||'—')}</p>`:''}${pcImg(x)}${pcFotos(x).length&&adm?`<div class="pcfo"><b>📷 ${pcFotos(x).length} foto${pcFotos(x).length>1?'s':''} enviada${pcFotos(x).length>1?'s':''}</b><div class="pcfg" data-pcfg="${esc(x.id)}">${pcFotos(x).map(()=>'<div></div>').join('')}</div><div class="pcdl"><button type="button" data-pcdl="${esc(x.id)}">Baixar todas</button><button type="button" class="gh" data-pcgv="${esc(x.id)}">Ver em tela cheia</button></div><div class="pcav">As fotos ficam guardadas até o cartaz ser publicado. Depois disso, são apagadas sozinhas.</div></div>`:''}${bt}<input type="file" accept="image/*" data-pcf="${esc(x.id)}" hidden></div>`};
   $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Pedidos de cartaz</h2><p class="note" style="text-align:left;margin:0 0 6px">Do mais urgente para o menos urgente.</p><div class="pcmsg note" style="text-align:left;margin:0;color:#1546b8;font-weight:700"></div>
   ${ab.length?ab.map(it).join(''):'<p class="lvz">Nenhum pedido aberto. 🎉</p>'}
   ${pr.length?`<h3 style="font:800 15px Manrope,system-ui;margin:18px 0 6px;color:var(--ink)">Publicados</h3>${pr.map(x=>`<p class="pcm" style="margin:4px 0"><span class="pz g">✓</span> ${esc((x.dados||{}).titulo||'')} · ${esc(x.autor_nome||'')}</p>`).join('')}`:''}</div>`;
-  $('#modal').classList.add('on')}
+  setTimeout(pcFotosFill,0);$('#modal').classList.add('on')}
 function pcVer(id){const x=PC.find(y=>String(y.id)===String(id));if(!x)return;const d=x.dados||{};
   $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:21px;margin-bottom:2px">Seu pedido de cartaz</h2><p class="note" style="text-align:left;margin:0 0 10px">${esc(d.titulo||'')} · feito pela Mídia</p>${pcImg(x)}
   <div id="pcAc"><div class="pcbt"><button class="s" data-pcaj="${esc(x.id)}">Pedir ajuste</button><button class="p" data-pcpub="${esc(x.id)}">Está ótimo — publicar</button></div><p class="note" style="text-align:left;margin:8px 0 0">Ao publicar, o cartaz aparece nos destaques do app até ${esc(pcDM(d.data))}.</p></div><div class="pcmsg note" style="text-align:left;margin:8px 0 0;font-weight:700;color:#1546b8"></div></div>`;
@@ -2441,7 +2481,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pcn]
   try{let r;
     if(t.dataset.pcfaz){r=await SB.rpc('cartaz_status',{p_id:t.dataset.pcfaz,p_status:'fazendo'});if(r.error)throw r.error;await pcLoad();pcLista();pcMsg('Quem pediu foi avisado que você está fazendo.');return}
     if(t.dataset.pcajok){const tx=($('#pcAjT')||{}).value||'';if(!tx.trim()){t.disabled=false;return}r=await SB.rpc('cartaz_ajuste',{p_id:t.dataset.pcajok,p_texto:tx});if(r.error||!r.data)throw r.error||{};$('#pcAc').innerHTML='';pcMsg('Pedido de ajuste enviado para a Mídia. ✓');await pcLoad();try{rAdmHome()}catch(_){}return}
-    if(t.dataset.pcpub){pcMsg('Publicando…');r=await SB.rpc('cartaz_publicar',{p_id:t.dataset.pcpub});if(r.error||!r.data)throw r.error||{};const a=$('#pcAc');if(a)a.innerHTML='';pcMsg('Publicado! O cartaz já está nos destaques. 🎉');await pcLoad();try{rAdmHome()}catch(_){}if(papel==='admin'&&!$('#pcAc'))pcLista();return}
+    if(t.dataset.pcpub){pcMsg('Publicando…');r=await SB.rpc('cartaz_publicar',{p_id:t.dataset.pcpub});if(r.error||!r.data)throw r.error||{};await pcFotosApagar(PC.find(y=>String(y.id)===t.dataset.pcpub));const a=$('#pcAc');if(a)a.innerHTML='';pcMsg('Publicado! O cartaz já está nos destaques. 🎉');await pcLoad();try{rAdmHome()}catch(_){}if(papel==='admin'&&!$('#pcAc'))pcLista();return}
   }catch(err){pcMsg('Não deu certo. Tente de novo.');t.disabled=false}});
 document.addEventListener('change',async e=>{const i=e.target.closest('input[data-pcf]');if(!i||!i.files||!i.files[0])return;const f=i.files[0];
   pcMsg('Enviando o cartaz…');try{if(!assets)throw{};const up=await assets.upload(await shrinkBlob(f,1600));const r=await SB.rpc('cartaz_status',{p_id:i.dataset.pcf,p_status:'pronto',p_mid:up.id});if(r.error||!r.data)throw r.error||{};
