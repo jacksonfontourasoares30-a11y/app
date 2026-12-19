@@ -887,6 +887,7 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
       <p class="note" style="margin:0" id="orNote">Seu pedido chega só aos pastores e à intercessão.</p>
     </form>
     <div id="orOk"></div>
+    <div id="minhasOr"></div>
   </section>
   <section id="admin">
     <a class="back" href="#mais"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg>Mais</a>
@@ -2785,6 +2786,15 @@ $('#for').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.ta
     orcMarcar();f.elements.texto.value='';m.textContent='';$('#orOk').innerHTML=`<div class="okmsg">${IC('heart')}<b>Pedido recebido!</b><div style="color:var(--mut);font-weight:600">${pDir?'O dirigente da sua congregação vai orar por você.':'Os pastores vão orar por você.'} Deus abençoe.</div></div>`;setTimeout(()=>{const o=$('#orOk');if(o)o.innerHTML=''},12000)}
   catch(err){m.textContent=err&&(err.code==='invalid_argument'||err.code==='nouser')?'Seu acesso não permite enviar por aqui.':'Não deu certo. Tente de novo.'}
   b.disabled=false});
+
+/* ===== minhas orações: respostas guardadas para quem pediu ===== */
+async function minhasOrLoad(){const el=$('#minhasOr');if(!el)return;const d=meuDisp();if(!d||typeof SB==='undefined'){el.innerHTML='';return}
+  try{const r=await SB.rpc('minhas_oracoes',{p_disp:d});if(r.error||!Array.isArray(r.data)||!r.data.length){el.innerHTML='';return}
+    el.innerHTML='<div class="card" style="margin-top:14px"><h3>🙏 Minhas orações</h3>'+r.data.map(x=>`<div class="rec">${esc(x.texto||'')}<small>${x.quando?new Date(x.quando).toLocaleString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</small>${x.resposta?`<div class="rsp">💬 Resposta${x.resposta.por?' de '+esc(x.resposta.por):''}: “${esc(x.resposta.texto||'')}”</div>`:'<div class="rsn">Ainda sem resposta. Estamos orando por você.</div>'}</div>`).join('')+'</div>'}
+  catch(_){el.innerHTML=''}}
+addEventListener('hashchange',()=>{if(location.hash==='#oracao')minhasOrLoad()});
+if(location.hash==='#oracao')minhasOrLoad();
+
 function closeM(){$('#modal').classList.remove('on')}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
