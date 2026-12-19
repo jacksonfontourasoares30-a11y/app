@@ -754,6 +754,16 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 .hero .acts .btn{min-height:50px;font-size:15.5px;border-radius:16px}
 .feed{gap:16px}
 .post{border-radius:22px}
+
+/* ===== tela Mais: respiro e legibilidade (prévia aprovada) ===== */
+#mais .tiles{gap:12px}
+#mais .tiles a{padding:18px 6px 15px;border-radius:20px;font-size:13.5px;gap:9px}
+#mais .tiles a span{width:50px;height:50px;border-radius:16px}
+#mais .tiles a span .ic{width:26px;height:26px}
+#mais .lid{margin-top:14px;padding:17px;border-radius:20px}
+#mais .shr{margin-top:12px;padding:16px;border-radius:20px}
+#mais .shr b{font-size:15.5px}
+#mais .shr small{font-size:13px}
 </style>
 </head>
 <body>
@@ -1691,7 +1701,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='75';
+const APPV='76';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
