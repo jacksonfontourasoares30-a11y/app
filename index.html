@@ -745,6 +745,15 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 .atl b{font-size:16.5px}.atl em{font-size:12.5px}
 .ahs{margin:24px 2px 12px}
 .ares{border-radius:20px;padding:16px}
+
+/* ===== tela inicial: respiro e legibilidade (prévia aprovada) ===== */
+.hero{padding:20px;gap:13px;border-radius:24px}
+.hero h3{font-size:24px;line-height:1.15}
+.hero .lb{font-size:12.5px}
+.hero .meta{font-size:14.5px}
+.hero .acts .btn{min-height:50px;font-size:15.5px;border-radius:16px}
+.feed{gap:16px}
+.post{border-radius:22px}
 </style>
 </head>
 <body>
@@ -1682,7 +1691,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='74';
+const APPV='75';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
