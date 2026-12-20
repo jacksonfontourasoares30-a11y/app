@@ -886,6 +886,7 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
       <a href="#oracao"><span><svg class="ic"><use href="#i-heart"/></svg></span>Oração</a>
       <a href="#calendario"><span><svg class="ic"><use href="#i-cal"/></svg></span>Calendário</a>
       <a href="#mais" id="pushM" data-push="1" hidden><span><svg class="ic"><use href="#i-bell"/></svg></span>Notificações<small id="pushMs" style="display:none">…</small></a>
+      <a href="#mais" data-vol="1"><span style="background:#0f766e">🤝</span>Voluntários</a>
     </div>
     <a class="lid" href="#admin"><svg class="ic"><use href="#i-shield"/></svg><div><b>Área da liderança</b><small>Publicar avisos, eventos e escalas</small></div></a>
     <a class="shr tmr" href="#mais" id="temaM"><span class="tmi"><svg class="ic"><use href="#i-sun"/></svg></span><div><b>Tema da tela</b><small id="temaMs">Claro</small></div></a>
@@ -1709,7 +1710,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='78';
+const APPV='79';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -1861,7 +1862,7 @@ function maisConta(){let p='';try{p=(eu&&eu.papel)||''}catch(_){}if(!p)return 0;
     if(p==='admin')n+=PC.filter(x=>['novo','ajuste'].includes(x.status)).length;
     n+=minhasProntas}catch(_){}
   return n}
-function maisBadge(){const b=document.getElementById('maisBdg');if(!b)return;try{pcMaybe();sgMaybe()}catch(_){}const n=maisConta();b.hidden=!n;b.textContent=n>9?'9+':String(n)}
+function maisBadge(){const b=document.getElementById('maisBdg');if(!b)return;try{pcMaybe();sgMaybe();volMaybe()}catch(_){}const n=maisConta();b.hidden=!n;b.textContent=n>9?'9+':String(n)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pcCar=0;sgCar=0;setTimeout(maisBadge,300)}});
 
 /* ===== fase de teste: código de acesso ===== */
@@ -1918,6 +1919,38 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-sug]
   if(t.dataset.sgc){t.parentNode.querySelectorAll('[data-sgc]').forEach(b=>b.classList.toggle('on',b===t));return}
   if(t.dataset.sgl){await sgLoad();return sgLista()}
   if(t.dataset.sgdel){t.disabled=true;try{const r=await SB.from('recebidos').delete().eq('id',t.dataset.sgdel);if(r.error)throw r.error;SG=SG.filter(x=>String(x.id)!==t.dataset.sgdel);sgLista('Arquivada. ✓');try{rAdmHome()}catch(_){}}catch(_){t.disabled=false;t.textContent='Tente de novo'}}});
+
+
+/* ===== voluntários: mídia e diaconal ===== */
+let VOL=[],volCar=0;
+async function volLoad(){if(typeof SB==='undefined'||!SB||!eu||!['admin','pastor'].includes(eu.papel))return;try{const r=await SB.from('recebidos').select('*').eq('tipo','voluntario').order('criado',{ascending:false}).limit(100);if(!r.error)VOL=r.data||[]}catch(_){}}
+function volMaybe(){if(!eu||!['admin','pastor'].includes(eu.papel)||Date.now()-volCar<60000)return;volCar=Date.now();volLoad().then(()=>{try{maisBadge()}catch(_){}try{if(!$('#admHome').hidden)rAdmHome()}catch(_){}})}
+function volForm(){let nm='';try{nm=localStorage.getItem('meuNome')||''}catch(_){}
+  $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Voluntários</h2><p class="note" style="text-align:left;margin:0 0 12px">Sirva com alegria. Escolha uma área; a liderança recebe teu nome.</p>
+  <form class="adm" id="fvol"><label style="margin-bottom:0">Área</label><div class="pcseg volcat"><button type="button" data-volc="midia" class="on">🎥 Mídia</button><button type="button" data-volc="diaconal">🤝 Diaconal</button></div>
+  <p class="note" style="text-align:left;margin:6px 0">Mídia: foto, vídeo, som e transmissão.<br>Diaconal: recepção, ordem e apoio no culto.</p>
+  <label>Seu nome<input name="nome" maxlength="60" required value="${esc(nm)}" placeholder="Nome e sobrenome"></label>
+  <label>WhatsApp (opcional)<input name="fone" maxlength="20" inputmode="tel" placeholder="(54) 9 9999-9999"></label>
+  <label>Recado (opcional)<textarea name="texto" rows="3" maxlength="300" placeholder="Ex.: posso servir aos domingos"></textarea></label>
+  <button class="btn">Quero ser voluntário</button><div class="msg"></div></form></div>`;
+  $('#modal').classList.add('on');
+  $('#fvol').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg'),b=f.querySelector('.btn');
+    const nome=f.elements.nome.value.trim();if(nome.length<3){m.textContent='Escreva seu nome.';return}
+    const area=(f.querySelector('[data-volc].on')||{}).dataset?.volc||'midia';
+    const d={area,nome:nome.slice(0,60),fone:f.elements.fone.value.trim().slice(0,20),texto:f.elements.texto.value.trim().slice(0,300)};
+    b.disabled=true;m.textContent='Enviando…';
+    try{const r=await SB.from('recebidos').insert({tipo:'voluntario',dados:d});if(r.error)throw r.error;
+      $('#sheet').innerHTML=`<div class="bd" style="padding-top:30px;text-align:center"><div style="font-size:46px">🙏</div><h2 style="font-size:21px;margin:8px 0 6px">Obrigado por se oferecer!</h2><p class="note" style="margin:0 0 18px">A liderança já recebeu teu nome para a área de ${area==='midia'?'Mídia':'Diaconal'}.</p><div class="pcbt"><button class="p" data-sgfim="1">Fechar</button></div></div>`}
+    catch(err){m.textContent='Não deu certo. Confira a internet e tente de novo.';b.disabled=false}})}
+function volLista(msg){const it=x=>{const d=x.dados||{};let q='';try{q=new Date(x.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(_){}
+    return `<div class="sgit"><span class="sgt">${d.area==='diaconal'?'🤝 Diaconal':'🎥 Mídia'}</span><button type="button" class="sgar" data-voldel="${esc(x.id)}">Arquivar</button><p><b>${esc(d.nome||'')}</b>${d.fone?' · '+esc(d.fone):''}${d.texto?'<br>'+esc(d.texto):''}</p><small>${esc(q)}</small></div>`};
+  $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Voluntários</h2><p class="note" style="text-align:left;margin:0 0 6px">Quem se ofereceu para Mídia ou Diaconal. Arquive depois de falar com a pessoa.</p>${msg?`<p class="pcok" style="margin:0 0 6px">${msg}</p>`:''}
+  ${VOL.length?VOL.map(it).join(''):'<p class="lvz">Nenhum voluntário por enquanto.</p>'}</div>`;$('#modal').classList.add('on')}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-vol],[data-volc],[data-voll],[data-voldel]');if(!t)return;e.preventDefault();
+  if(t.dataset.vol)return volForm();
+  if(t.dataset.volc){t.parentNode.querySelectorAll('[data-volc]').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.dataset.voll){await volLoad();return volLista()}
+  if(t.dataset.voldel){t.disabled=true;try{const r=await SB.from('recebidos').delete().eq('id',t.dataset.voldel);if(r.error)throw r.error;VOL=VOL.filter(x=>String(x.id)!==t.dataset.voldel);volLista('Arquivado. ✓');try{rAdmHome()}catch(_){}}catch(_){t.disabled=false;t.textContent='Tente de novo'}}});
 
 /* ===== Conheça o app ===== */
 function rConh(){const el=$('#conhC');if(!el)return;let f=false;try{f=localStorage.getItem('conhOk')==='1'}catch(_){}
@@ -2573,7 +2606,7 @@ function rAdmHome(){if(papel==='lider')return rLiderHome();pcMaybe();sgMaybe();c
   const oPend=orPend().length,nFal=(S.ausencias||[]).filter(d=>(d.itens||[]).some(i=>!i.data||i.data>=TODAY)).length;
   const rb=(k,rcf,ic,cor,ti,su,em,n)=>T.includes(k)?`<button data-ad="${k}"${rcf?` data-rcf="${rcf}"`:''} style="--t:${cor}"${n?' class="tem"':''}><span>${IC(ic)}${n?`<i class="bdg">${n}</i>`:''}</span><b>${ti}</b><small>${su}</small><em>${em}</em></button>`:'';
   const rec=rb('ap','','check','#7c3aed','Para aprovar','Cartazes e eventos dos líderes',np?np+' esperando':'Nada esperando',np)+rb('rc','oracao','heart','#e11d48','Orações','Pedidos dos irmãos',oPend?oPend+' sem resposta':'Tudo respondido',oPend)+rb('rc','falta','users','#0f766e','Faltas','Quem não poderá ir',nFal?nFal+(nFal>1?' próximas':' próxima'):'Nenhuma',0)+((papel==='admin'||papel==='pastor')?`<button data-sgl="1" style="--t:#c98a1c"${SG.length?' class="tem"':''}><span>${IC('chat')}${SG.length?`<i class="bdg">${SG.length}</i>`:''}</span><b>Sugestões</b><small>Ideias dos irmãos para o app</small><em>${SG.length?SG.length+(SG.length>1?' para ler':' para ler'):'Nenhuma'}</em></button>`:'');
-  $('#admHome').innerHTML=`<div class="ahd"><small>${esc(nm.toUpperCase())}</small><b>O que vamos publicar?</b><span>${papel==='lider'?'O que você enviar passa pela aprovação do pastor.':'Chega na hora no celular dos membros.'}</span><br><i class="selo">${esc((PAPEIS[papel]||{}).nome||papel)}</i></div>${(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste'].includes(x.status)).length,pcP=PC.filter(x=>x.status==='pronto'&&String(x.autor_email).toLowerCase()===pcEu()).length;if(papel==='admin'&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return `<div class="ares"><small>HOJE</small>${p.length?p.join(''):'<span>✓ Tudo em dia. Nada esperando por você.</span>'}</div>`})()}
+  $('#admHome').innerHTML=`<div class="ahd"><small>${esc(nm.toUpperCase())}</small><b>O que vamos publicar?</b><span>${papel==='lider'?'O que você enviar passa pela aprovação do pastor.':'Chega na hora no celular dos membros.'}</span><br><i class="selo">${esc((PAPEIS[papel]||{}).nome||papel)}</i></div>${(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste'].includes(x.status)).length,pcP=PC.filter(x=>x.status==='pronto'&&String(x.autor_email).toLowerCase()===pcEu()).length;if(papel==='admin'&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if((papel==='admin'||papel==='pastor')&&VOL.length)p.push(`<button data-voll="1">🤝 <b>${VOL.length}</b> ${VOL.length>1?'voluntários':'voluntário'}</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return `<div class="ares"><small>HOJE</small>${p.length?p.join(''):'<span>✓ Tudo em dia. Nada esperando por você.</span>'}</div>`})()}
   <div class="ahs">Publicar</div><div class="atl">${t('av','mega','#1546b8','Novo aviso','Recado para os membros',nAv?nAv+' no ar':'Nenhum no ar')}${t('ev','cal','#c48a12','Novo evento','Culto, congresso, festa',nEv?nEv+' próximos':'Nenhum marcado')}${t('es','users','#0f9d7a','Escala','Importar Word, Excel ou PDF',nEs?nEs+' cultos escalados':'Nenhuma publicada')}${t('ba','poster','#b8432f','Banner','Cartaz nos destaques',nBa?nBa+' no ar':'Nenhum no ar')}${t('pa','mic','#c98a1c','Palavra do Pastor','Meditação em áudio (até 3 min)',(()=>{const u=palUlt();return u?'Última: '+palQuando(u.criado):'Nenhuma ainda'})())}${papel==='pastor'?(()=>{const m=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pr=m.filter(x=>x.status==='pronto').length;return `<button data-pcn="1" style="--t:#7c3aed;grid-column:1/-1"><span>${IC('poster')}</span><b>Pedir cartaz</b><small>A Mídia faz e avisa quando ficar pronto</small><em>${pr?pr+(pr>1?' prontos para ver':' pronto para ver'):m.length?m.length+(m.length>1?' pedidos em andamento':' pedido em andamento'):'Nenhum pedido'}</em></button>`})():''}</div>
   ${rec?`<div class="ahs">Recebidos</div><div class="atl">${rec}</div>`:''}
   ${ls?`<div class="ahs">Configurações</div>`:''}${ls?`<div class="alst">${ls}</div>`:''}`}
