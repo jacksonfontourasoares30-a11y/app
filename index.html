@@ -1101,6 +1101,7 @@ setInterval(()=>{if(!document.hidden)refAuto()},180000);
 function colRef(c){return{
   onSnapshot(ok,err){(subs[c]=subs[c]||[]).push({ok,err});{const cx=CXC.includes(c)?cxLer(c):null;if(cx)try{ok(snapOf(cx.list))}catch(_){}}refresh(c);return()=>{}},
   async add(o){
+    if(c==='eventos'&&o&&o.data&&!o._conflitoOk){const conf=(ALL.eventos||[]).filter(e=>e&&e.data===o.data&&(!o.hora||!e.hora||String(e.hora).slice(0,5)===String(o.hora).slice(0,5))&&String(e.cong||'')!==String(o.cong||''));if(conf.length){const lista=conf.map(e=>'• '+(e.titulo||'Evento')+' — '+(e.cong||'outra congregação')+(e.hora?', '+e.hora:'')).join('\n');if(!confirm('⚠ Atenção: data ocupada\n\nJá tem evento nesse dia:\n'+lista+'\n\nQuer manter mesmo assim? Toque OK para manter ou Cancelar para escolher outra data.'))throw new Error('Escolha outra data para não chocar com outra congregação.');o={...o,_conflitoOk:1}}}
     if(c==='equipe'){const r=await SB.from('equipe').insert({email:String(o.email).toLowerCase(),nome:o.nome,papel:o.papel,departamento:o.departamento||''});if(r.error)throw mapErr(r.error);refresh(c);return{id:o.email}}
     const {status='publicado',autor_email,id,...dados}=o;
     const r=await SB.from('conteudo').insert({tipo:c,dados,status,autor_email:eu.email}).select('id').single();
@@ -1725,7 +1726,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='93';
+const APPV='94';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
