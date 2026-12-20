@@ -772,6 +772,15 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 /* ===== faixa do topo azul-marinho escuro (correção) ===== */
 .hwrap,.home .hwrap,.app:not(.home) .hwrap{background:linear-gradient(180deg,#081a4d 0%,#0b2160 55%,#123a8f 100%)!important}
 #mais .ph,#agenda .agh,#escalas .ph{background:linear-gradient(180deg,#081a4d 0%,#0b2160 55%,#123a8f 100%)!important}
+
+/* cartão da congregação */
+#congCard:empty{display:none}
+.ccard{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;box-shadow:var(--sh),inset 5px 0 0 var(--cc);padding:14px;margin:-38px 0 14px;position:relative;z-index:2}
+.ccard img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none}
+.ccard .ci{width:58px;height:58px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font:800 20px Manrope;flex:none}
+.ccard b{display:block;font:800 16.5px Manrope;color:var(--ink)}
+.ccard small{display:block;font:600 12.5px/1.45 Manrope;color:var(--mut)}
+.ccard a{margin-left:auto;flex:none;background:var(--cc);color:#fff;text-decoration:none;font:800 12.5px Manrope;padding:9px 12px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -824,7 +833,7 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 <p class="gsm">Ainda não tem o código?<br>Fale com a Mídia da igreja.</p><a href="#admin" class="glid">Sou da liderança · entrar com Google</a></div></div>
 <main>
   <section id="inicio">
-    <div id="urg"></div>
+    <div id="congCard"></div><div id="urg"></div>
     <div class="hero" id="hero"></div>
     <div id="conhC"></div>
     <div id="palC"></div>
@@ -1710,7 +1719,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='83';
+const APPV='84';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2783,7 +2792,13 @@ function setCapa(){const w=$('.hwrap');if(!w)return;const c=cfg(),inf=infoK(c.in
     d.style.setProperty('--ov',inf.foto?`linear-gradient(170deg,rgba(${dk},.9) 0%,rgba(${dk},.7) 38%,rgba(${rgb},.5) 100%)`:`radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(160deg,rgb(${dk}) 0%,rgba(${rgb},1) 135%)`);d.style.setProperty('--img',inf.foto?`url("${inf.foto}")`:'none');
     w.prepend(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')))}
   old.forEach(o=>{o.classList.remove('on');setTimeout(()=>o.remove(),800)})}
-function rHead(){const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
+
+function rCongCard(){const box=document.getElementById('congCard');if(!box)return;const nome=cong||congAv;if(!nome){box.innerHTML='';return}
+  const c=cfg(),inf=infoK(c.info,nome)||{},F=c.fotos||{};let foto='';
+  try{foto=(typeof fotoK==='function'&&fotoK(F,nome))?fotoSrc(fotoK(F,nome)):(nome===c.congs[0]&&F.pastor?fotoSrc(F.pastor):'')}catch(_){}
+  const resp=inf.resp?('Dirigentes: '+inf.resp):'';const end=inf.end||'';
+  box.innerHTML=`<div class="ccard" style="--cc:${ccol(nome)}">${foto?`<img src="${esc(foto)}" alt="">`:`<span class="ci">${esc(inic(nome))}</span>`}<div><b>Congregação ${esc(nome)}</b>${resp?`<small>${esc(resp)}</small>`:''}${end?`<small>${esc(end)}</small>`:''}</div>${end?`<a href="${maps(end)}" target="_blank" rel="noopener">Como chegar</a>`:''}</div>`}
+function rHead(){try{rCongCard()}catch(_){}const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
   if(cong&&loaded&&S.config&&Array.isArray(S.config.congs)&&S.config.congs.length){
     const m=c.congs.find(x=>ncg(x)===ncg(cong));
     if(m){if(m!==cong){cong=m;try{localStorage.setItem('minhaCong',cong)}catch(_){}}}
@@ -2810,7 +2825,7 @@ function openCartaz(id){const b=S.banners.find(x=>x.id===id);if(!b)return;
   $('#modal').classList.add('on');$('#sheet').scrollTop=0;
   $('#bfx').onclick=closeM;
   $('#bwa').onclick=()=>shareSm(b,`*${b.titulo||'Cartaz'}*${b.sub?'\n'+b.sub:''}\n\n${cfg().nome}`,b.titulo||b.sub||'novo cartaz')}
-function openCong(){const c=cfg();$('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:6px">Ver a agenda de</h2><p style="color:var(--mut);margin:0 0 16px;font-size:14.5px">Muda só o que aparece na tela (eventos e escalas). Os avisos continuam chegando da <b>sua congregação: ${esc(congAv||'Todas')}</b>.</p>${['',...c.congs].map(x=>`<button class="opt${x===cong?' on':''}" data-cong="${esc(x)}"><span class="on-l"><i class="cdot" style="--cc:${ccol(x)}"></i>${esc(x||'Todas as congregações')}</span>${x===cong?'<svg class="ic"><use href="#i-chev"/></svg>':''}</button>`).join('')}</div>`;$('#modal').classList.add('on')}
+function openCong(){const c=cfg();$('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:6px">Ver a agenda de</h2><p style="color:var(--mut);margin:0 0 16px;font-size:14.5px">Muda só o que aparece na tela (eventos e escalas). Os avisos continuam chegando da <b>sua congregação: ${esc(congAv||'Todas')}</b>.</p>${c.congs.map(x=>`<button class="opt${x===cong?' on':''}" data-cong="${esc(x)}"><span class="on-l"><i class="cdot" style="--cc:${ccol(x)}"></i>${esc(x||'Todas as congregações')}</span>${x===cong?'<svg class="ic"><use href="#i-chev"/></svg>':''}</button>`).join('')}</div>`;$('#modal').classList.add('on')}
 $('#cbtn').onclick=e=>{if(e.target.closest('[data-cong]'))return;openCong()};
 let uid=null;
 function meuDisp(){try{if(FCM)return {t:String(FCM)};const ps=(typeof pushSub!=='undefined')&&pushSub;const ep=ps&&(ps.endpoint||(ps.toJSON&&ps.toJSON().endpoint));if(ep)return {e:String(ep)}}catch(_){}return null}
