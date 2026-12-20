@@ -1710,7 +1710,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='82';
+const APPV='83';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -1768,7 +1768,7 @@ let devId='';try{devId=localStorage.getItem('devId')||'';if(!devId){devId=(windo
 let nomeBloq=false;try{nomeBloq=!!me&&localStorage.getItem('nomeBloq')===me}catch(_){}
 function setBloq(v){nomeBloq=!!v;try{v?localStorage.setItem('nomeBloq',me):localStorage.removeItem('nomeBloq')}catch(_){}}
 async function reivNome(nome,grupos){try{if(typeof SB==='undefined')return 'erro';const r=await SB.rpc('reivindicar_nome',{p_nome:nome,p_dev:devId,p_grupos:grupos||[]});if(r.error)return 'erro';return r.data||'erro'}catch(_){return 'erro'}}
-async function pedirLib(nome){try{const r=await SB.rpc('pedir_liberacao',{p_nome:nome,p_dev:devId});return !r.error}catch(_){return false}}
+async function pedirLib(nome){try{const r=await SB.rpc('pedir_liberacao',{p_nome:nome,p_dev:devId});if(!r.error&&r.data)return true;const i=await SB.from('recebidos').insert({tipo:'liberar',dados:{nome:nome,dev:devId,quando:new Date().toISOString()}});return !i.error}catch(_){return false}}
 async function nomeConfere(){if(!me.trim())return;const r=await reivNome(me,grKeys());if(r==='ok')setBloq(false);else if(r==='ocupado')setBloq(true);if(r!=='erro'){try{nomeSub()}catch(_){}render()}return r}
 setTimeout(()=>{try{nomeConfere()}catch(_){}},3500);
 const grChips=(sel,attr)=>`<div class="grc">${grLista().map(g=>`<button type="button" class="${sel.includes(g.nome)?'on':''}" ${attr}="${esc(g.nome)}">${esc(g.nome)}</button>`).join('')}</div>`;
