@@ -1724,7 +1724,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='88';
+const APPV='89';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2801,7 +2801,7 @@ function setCapa(){const w=$('.hwrap');if(!w)return;const c=cfg(),inf=infoK(c.in
 function rCongCard(){const box=document.getElementById('congCard');if(!box)return;const nome=cong||congAv;if(!nome){box.innerHTML='';return}
   const c=cfg(),inf=infoK(c.info,nome)||{},F=c.fotos||{};let foto='';
   try{foto=(typeof fotoK==='function'&&fotoK(F,nome))?fotoSrc(fotoK(F,nome)):(nome===c.congs[0]&&F.pastor?fotoSrc(F.pastor):'')}catch(_){}
-  const resp=inf.resp?('Dirigentes: '+inf.resp):'';const end=inf.end||'';
+  const resp=inf.resp?((c==='Sede'?'Pastores Presidentes: ':'Dirigentes: ')+inf.resp.replace(/^(Dirigentes|Pastores presidentes)\s*:\s*/i,'').replace(/^(Dirigentes|Pastores presidentes)\s*:\s*/i,'')):'';const end=inf.end||'';
   box.innerHTML=`<div class="ccard" style="--cc:${ccol(nome)}">${foto?`<img src="${esc(foto)}" alt="">`:`<span class="ci">${esc(inic(nome))}</span>`}<div><b>Congregação ${esc(nome)}</b>${resp?`<small>${esc(resp)}</small>`:''}${end?`<small>${esc(end)}</small>`:''}</div>${end?`<a href="${maps(end)}" target="_blank" rel="noopener">Como chegar</a>`:''}</div>`}
 function rHead(){try{rCongCard()}catch(_){}const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
   if(cong&&loaded&&S.config&&Array.isArray(S.config.congs)&&S.config.congs.length){
