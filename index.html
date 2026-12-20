@@ -39,7 +39,7 @@ main section.on{display:block}
 .h2{font:800 18px/1.2 Archivo,system-ui;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center}
 .h2 a{font:700 14px Manrope,system-ui,sans-serif;color:var(--wine);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:2px;min-height:36px}
 .note{font-size:13px;color:var(--mut);margin:14px 0 0;text-align:center}
-.hero{position:relative;margin:-60px 0 0;background:var(--card);border-radius:22px;box-shadow:0 12px 32px -14px rgb(11 33 96/.45);padding:18px;display:grid;gap:12px;z-index:1;overflow:hidden}
+.hero{position:relative;margin:0;background:var(--card);border-radius:22px;box-shadow:0 12px 32px -14px rgb(11 33 96/.45);padding:18px;display:grid;gap:12px;z-index:1;overflow:hidden}
 .hero.cg{box-shadow:0 12px 32px -14px rgb(11 33 96/.45),inset 5px 0 0 var(--cc)}
 .hero .lb{display:inline-flex;align-items:center;gap:7px;font:800 12px Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--wine)}
 .hero .lb i{width:8px;height:8px;border-radius:9px;background:var(--acc);box-shadow:0 0 0 4px #d9a52b33}
@@ -775,7 +775,7 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 
 /* cartão da congregação */
 #congCard:empty{display:none}
-.ccard{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;box-shadow:var(--sh),inset 5px 0 0 var(--cc);padding:14px;margin:-38px 0 14px;position:relative;z-index:2}
+.ccard{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;box-shadow:var(--sh),inset 5px 0 0 var(--cc);padding:14px;margin:-46px 0 14px;position:relative;z-index:2}
 .ccard img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none}
 .ccard .ci{width:58px;height:58px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font:800 20px Manrope;flex:none}
 .ccard b{display:block;font:800 16.5px Manrope;color:var(--ink)}
@@ -1719,7 +1719,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='84';
+const APPV='85';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
