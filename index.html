@@ -1638,7 +1638,7 @@ function onbFim(){me=onbN||me;setGr(onbG);setBloq(onbBloqF);cong=onbC;congAv=onb
   render();if(FCM)fcmSalvar().then(()=>{if(eu&&eu.email)SB.rpc('fcm_email',{p_token:FCM}).then(()=>{},()=>{})});else if(typeof pushSub!=='undefined'&&pushSub)pushSalvar().catch(()=>{});const el=$('#onb');if(el){el.classList.add('out');setTimeout(()=>el.remove(),450)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-convmembro],[data-convdepois]');if(!b)return;try{localStorage.setItem('conviteMembroVisto','1');if(b.dataset.convmembro){localStorage.removeItem('visitante');localStorage.removeItem('onbOk');location.reload()}else{const el=document.getElementById('convMembro');if(el)el.remove()}}catch(_){}});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-onb],[data-onbc],[data-onbpush],[data-onbfim],[data-onbm],[data-onbg],[data-onblib],[data-onbtroca],[data-onbseg]');if(!t||!t.closest('#onb'))return;e.preventDefault();
-  if(t.dataset.onbm){const m=t.dataset.onbm;if(m==='v'){onbM='v';onbN='';onbG=[];onbP=1;onbR();return}if(m==='m'){if(onbM==='nl'){try{await SB.auth.signOut()}catch(_){}if(location.hash==='#admin')location.hash='';}onbM='m';onbP=0;onbR();return}
+  if(t.dataset.onbm){const m=t.dataset.onbm;if(m==='v'){onbM='v';onbN='';onbG=[];onbC='';onbP=2;onbR();return}if(m==='m'){if(onbM==='nl'){try{await SB.auth.signOut()}catch(_){}if(location.hash==='#admin')location.hash='';}onbM='m';onbP=0;onbR();return}
     t.disabled=true;if(m==='l2'){try{await SB.auth.signOut()}catch(_){}}onbGoogle();return}
   if(t.dataset.onbc!==undefined){onbC=t.dataset.onbc;$$('#onb .cgo').forEach(x=>x.classList.toggle('on',x===t));return}
   if(t.dataset.pula){onbN='';onbP++;onbR();return}
@@ -1725,7 +1725,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='91';
+const APPV='92';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
