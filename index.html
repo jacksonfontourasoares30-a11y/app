@@ -781,6 +781,11 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 .ccard b{display:block;font:800 16.5px Manrope;color:var(--ink)}
 .ccard small{display:block;font:600 12.5px/1.45 Manrope;color:var(--mut)}
 .ccard a{margin-left:auto;flex:none;background:var(--cc);color:#fff;text-decoration:none;font:800 12.5px Manrope;padding:9px 12px;border-radius:12px}
+
+/* menos vazio entre cartão da congregação e próximo culto */
+.ccard{margin-bottom:10px;padding:12px 14px}
+.hero{padding:16px 18px;gap:10px}
+.hero.temcapa{background-size:auto,52% auto;background-position:right top}
 </style>
 </head>
 <body>
@@ -1719,7 +1724,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='85';
+const APPV='86';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
