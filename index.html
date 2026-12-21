@@ -793,6 +793,10 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 .hero.temcapa{background-size:auto,52% auto;background-position:right top}
 
 html body nav a.on svg{background:var(--navc,#d9a52b)!important;box-shadow:0 10px 18px -6px rgb(0 0 0/.45),0 0 0 5px light-dark(#fff,#111a31)!important}
+
+#escalas .card,#escalas .li{padding:16px!important;margin-bottom:14px!important;border-radius:20px!important}
+#escalas{font-size:16.5px}
+#escalas b{font-size:17px}
 </style>
 </head>
 <body>
@@ -1734,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='106';
+const APPV='107';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
