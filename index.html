@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='119';
+const APPV='120';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2711,7 +2711,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ag]'
   const [col,id]=b.dataset.ag.split('/');const x=(ALL[col]||[]).find(y=>String(y.id)===String(id));if(!x)return;
   b.disabled=true;b.textContent='Salvando…';
   try{const novo=!x.aguardando;await upd(col,id,{aguardando:novo});
-    if(novo&&confirm('Pedir cartaz para a Mídia '+(x.cong||'')+'? Toque OK para pedir agora, ou Cancelar para só aguardando.')){try{const r=await SB.rpc('pedir_cartaz',{p:{tipo:'culto',titulo:x.titulo||'Cartaz',data:x.data||TODAY,hora:x.hora||'',cong:x.cong||'',prazo:TODAY,obs:'Pedido para a Mídia '+(x.cong||'')}});if(r.error)throw r.error;alert('Pedido enviado para a Mídia '+(x.cong||''))}catch(_){alert('Não deu certo enviar o pedido.')}}
+    if(novo&&confirm('Pedir cartaz\nCongregação: '+(x.cong||'')+'\nEnviar para: Mídia '+(x.cong||'')+'\nPrazo: 2 dias\n\nOK para enviar o pedido, Cancelar para só aguardando.')){try{const r=await SB.rpc('pedir_cartaz',{p:{tipo:'culto',titulo:x.titulo||'Cartaz',data:x.data||TODAY,hora:x.hora||'',cong:x.cong||'',prazo:TODAY,obs:'Pedido para a Mídia '+(x.cong||'')}});if(r.error)throw r.error;alert('Pedido enviado para a Mídia '+(x.cong||''))}catch(_){alert('Não deu certo enviar o pedido.')}}
     if(col==='eventos')for(const bn of (ALL.banners||[]).filter(y=>String(y.evento||'')===String(id)))await upd('banners',bn.id,{aguardando:novo});
     render()}catch(_){b.disabled=false;b.textContent='Não deu certo'}});
 /* ===== app v8: notificações desligadas no Android → passo a passo ===== */
