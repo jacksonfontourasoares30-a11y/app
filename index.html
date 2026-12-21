@@ -786,6 +786,8 @@ nav a[data-v=mais]{position:relative}.mbdg{position:absolute;top:2px;left:50%;ma
 .ccard{margin-bottom:10px;padding:12px 14px}
 .hero{padding:16px 18px;gap:10px}
 .hero.temcapa{background-size:auto,52% auto;background-position:right top}
+
+nav a.on svg{background:var(--navc,#d9a52b)!important}
 </style>
 </head>
 <body>
@@ -1726,7 +1728,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='94';
+const APPV='95';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2806,7 +2808,7 @@ function rCongCard(){const box=document.getElementById('congCard');if(!box)retur
   const resp=inf.resp?((nome==='Sede'?'Pastores Presidentes: ':'Dirigentes: ')+inf.resp.replace(/^(Dirigentes|Pastores presidentes)\s*:\s*/i,'').replace(/^(Dirigentes|Pastores presidentes)\s*:\s*/i,'')):'';const end=inf.end||'';
   box.innerHTML=`<div class="ccard" style="--cc:${ccol(nome)}">${foto?`<img src="${esc(foto)}" alt="">`:`<span class="ci">${esc(inic(nome))}</span>`}<div><b>Congregação ${esc(nome)}</b>${resp?`<small>${esc(resp)}</small>`:''}${end?`<small>${esc(end)}</small>`:''}</div>${end?`<a href="${maps(end)}" target="_blank" rel="noopener">Como chegar</a>`:''}</div>`}
 function visConvite(){try{if(localStorage.getItem('visitante')!=='1')return;const desde=+localStorage.getItem('visitanteDesde')||0;if(Date.now()-desde<10*864e5)return;if(localStorage.getItem('conviteMembroVisto'))return;const box=document.getElementById('congCard');if(!box||document.getElementById('convMembro'))return;box.insertAdjacentHTML('beforeend',`<div id="convMembro" class="ccard" style="--cc:#d9a52b;margin-top:10px"><div><b>Que bom ter você com a gente! 🙏</b><small>Se você já faz parte da igreja, cadastre-se como membro para ver suas escalas.</small></div><button data-convmembro="1" style="background:#d9a52b;color:#0b2160;border:0;border-radius:12px;padding:10px 14px;font-weight:800">Sou membro</button><button data-convdepois="1" style="background:none;border:0;color:#888;font-weight:700">Depois</button></div>`)}catch(_){}}
-function rHead(){try{rCongCard();visConvite()}catch(_){}const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
+function rHead(){try{rCongCard();visConvite();document.documentElement.style.setProperty('--navc',ccol(cong||congAv||'Sede'))}catch(_){}const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
   if(cong&&loaded&&S.config&&Array.isArray(S.config.congs)&&S.config.congs.length){
     const m=c.congs.find(x=>ncg(x)===ncg(cong));
     if(m){if(m!==cong){cong=m;try{localStorage.setItem('minhaCong',cong)}catch(_){}}}
