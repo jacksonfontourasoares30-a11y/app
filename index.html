@@ -685,7 +685,7 @@ button.dep{width:100%;background:none;border-left:0;border-right:0;border-bottom
 .agb{position:relative;overflow:hidden;width:100%;height:100%}.agb>img,.agb>video{display:block;width:100%;height:100%;object-fit:inherit;filter:blur(6px) brightness(.55)}
 .agtx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;z-index:2;pointer-events:none}.agtx b{font:900 clamp(22px,8vw,54px)/1.05 Archivo,system-ui}.agtx i{width:70px;height:3px;background:#d9a52b;margin:10px 0}.agtx small{font:700 clamp(12px,3.5vw,20px) Manrope,system-ui;color:#f3c65a}
 .lbt .agbb{border:1.5px solid #b07d0e!important;color:#b07d0e!important;background:#fff!important}.lbt .agbb.on{background:#d9a52b!important;color:#0b2160!important}
-.hero .agbadge{position:absolute;top:34px;right:12px;z-index:3;background:#0b2160;color:#fff;font:800 12px Manrope,system-ui;padding:7px 12px;border-radius:999px;box-shadow:0 6px 16px rgb(0 0 0/.35)}.hero .agbadge b{color:#f3c65a}
+.hero .agbadge{position:absolute;top:auto;bottom:14px;right:12px;z-index:3;background:#0b2160;color:#fff;font:800 11px Manrope,system-ui;padding:6px 10px;white-space:nowrap;border-radius:999px;box-shadow:0 6px 16px rgb(0 0 0/.35)}.hero .agbadge b{color:#f3c65a}
 .hero{position:relative}.hero.agcapa{background:linear-gradient(90deg,var(--card) 55%,color-mix(in srgb,var(--card) 82%,transparent) 70%,color-mix(in srgb,#0b2160 55%,transparent) 100%),var(--capa) right top/52% auto no-repeat,var(--card)}
 .lbt .cxlb{border:1.5px solid #dc2626!important;color:#dc2626!important;background:#fff!important}.lbt .cxlb.on{background:#dc2626!important;color:#fff!important}
 .rspb{display:inline-flex;align-items:center;gap:7px;margin-top:10px;border:0;background:var(--blue,#1546b8);color:#fff;font:800 13.5px Manrope,system-ui;padding:9px 14px;border-radius:12px;cursor:pointer}.rspb .ic{width:16px;height:16px}
@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='107';
+const APPV='108';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2824,7 +2824,7 @@ function rCongCard(){const box=document.getElementById('congCard');if(!box)retur
   const resp=inf.resp?((nome==='Sede'?'Pastores Presidentes: ':'Dirigentes: ')+inf.resp.replace(/^(Dirigentes|Pastores presidentes)\s*:\s*/i,'').replace(/^(Dirigentes|Pastores presidentes)\s*:\s*/i,'')):'';const end=inf.end||'';
   box.innerHTML=`<div class="ccard" style="--cc:${ccol(nome)}">${foto?`<img src="${esc(foto)}" alt="">`:`<span class="ci">${esc(inic(nome))}</span>`}<div><b>Congregação ${esc(nome)}</b>${resp?`<small>${esc(resp)}</small>`:''}${end?`<small>${esc(end)}</small>`:''}</div>${end?`<a href="${maps(end)}" target="_blank" rel="noopener">Como chegar</a>`:''}</div>`}
 function visConvite(){try{if(localStorage.getItem('visitante')!=='1')return;const desde=+localStorage.getItem('visitanteDesde')||0;if(Date.now()-desde<10*864e5)return;if(localStorage.getItem('conviteMembroVisto'))return;const box=document.getElementById('congCard');if(!box||document.getElementById('convMembro'))return;box.insertAdjacentHTML('beforeend',`<div id="convMembro" class="ccard" style="--cc:#d9a52b;margin-top:10px"><div><b>Que bom ter você com a gente! 🙏</b><small>Se você já faz parte da igreja, cadastre-se como membro para ver suas escalas.</small></div><button data-convmembro="1" style="background:#d9a52b;color:#0b2160;border:0;border-radius:12px;padding:10px 14px;font-weight:800">Sou membro</button><button data-convdepois="1" style="background:none;border:0;color:#888;font-weight:700">Depois</button></div>`)}catch(_){}}
-function rHead(){try{rCongCard();visConvite();{const he=document.getElementById('hero');if(he){const old=he.querySelector('.agbadge');if(old)old.remove();if(he.dataset.ag==='1')he.insertAdjacentHTML('beforeend','<span class="agbadge">Em breve · <b>Novo cartaz</b></span>')}}document.documentElement.style.setProperty('--navc',ccol(cong||congAv||'Sede'))}catch(_){}const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
+function rHead(){try{rCongCard();visConvite();{const he=document.getElementById('hero');if(he){const old=he.querySelector('.agbadge');if(he.dataset.ag!=='1'&&old)old.remove();if(he.dataset.ag==='1'&&!old)he.insertAdjacentHTML('beforeend','<span class="agbadge">Em breve · <b>Novo cartaz</b></span>')}}document.documentElement.style.setProperty('--navc',ccol(cong||congAv||'Sede'))}catch(_){}const c=cfg();$('#nome').textContent=c.nome;document.title=c.nome;
   if(cong&&loaded&&S.config&&Array.isArray(S.config.congs)&&S.config.congs.length){
     const m=c.congs.find(x=>ncg(x)===ncg(cong));
     if(m){if(m!==cong){cong=m;try{localStorage.setItem('minhaCong',cong)}catch(_){}}}
