@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='122';
+const APPV='123';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2612,6 +2612,7 @@ function rLiderHome(){pcMaybe();try{TABS.lider=(eu&&eu.dirige)?['ba','rc']:['ba'
   const dirOr=(eu&&eu.dirige)?(()=>{const n=orPend().length;return `<div class="lcard"><div class="lrow"><div class="lbig">🙏</div><div><b>Pedidos de oração · ${esc(eu.dirige)}</b><span>${n?n+(n>1?' pedidos sem resposta':' pedido sem resposta'):'Tudo respondido'} · só você vê</span></div></div><button class="lgo" data-ad="rc" data-rcf="oracao">Ver pedidos</button></div>`})():'';
   $('#admHome').innerHTML=`<div class="lhd"><div class="lic">${depIc(dep)}</div><div><small>${eu&&eu.dirige?'DIRIGENTE · '+esc(eu.dirige.toUpperCase()):'LIDERANÇA'}</small><b>${esc(dep||'Meu departamento')}</b><span>Líder: ${esc(nm)}</span></div></div>
   ${dirOr}
+  ${/^Mídia/.test(dep)?(()=>{const cong=dep.replace(/^Mídia\s+/,'');const pend=PC.filter(x=>['novo','ajuste'].includes(x.status)&&String((x.dados||{}).cong||'')===cong);return `<div class="lcard"><div class="lrow"><div class="lbig">🎨</div><div><b>Pedidos de cartaz para você</b><span>${pend.length?pend.length+' pendente(s) · '+esc(dep):'Nenhum pendente'}</span></div></div>${pend.map(x=>`<div class="lit"><div><b>${esc((x.dados||{}).titulo||'Cartaz')}</b><span>Pedido por ${esc(x.autor_nome||'')} · prazo ${esc(pcDM((x.dados||{}).prazo))}</span></div><button class="lgo" data-pcenv="${esc(x.id)}">Enviar cartaz</button><input type="file" accept="image/*" data-pcf="${esc(x.id)}" hidden></div>`).join('')}</div>`})():''}
   <div class="lcard"><div class="lrow"><div class="lbig">🎨</div><div><b>Pedir cartaz à Mídia</b><span>A Mídia faz o cartaz e avisa quando ficar pronto</span></div></div><button class="lgo" data-pcn="1">+ Pedir cartaz</button>${(()=>{const h=pcMeus();return h?`<div style="margin-top:10px">${h}</div>`:''})()}</div>
   <div class="lcard"><div class="lrow"><div class="lbig">🖼️</div><div><b>Enviar cartaz</b><span>O pastor confere e publica para toda a igreja</span></div></div><button class="lgo" data-ad="ba">+ Novo cartaz</button></div>
   <div class="lcard"><h4>Meus cartazes</h4>${meus.length?`<div class="lst"><div class="am"><b>${nP}</b><span>Esperando o pastor</span></div><div class="gr"><b>${nA}</b><span>No ar</span></div><div class="rd"><b>${nR}</b><span>Recusado${nR===1?'':'s'}</span></div></div>
