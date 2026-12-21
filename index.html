@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='117';
+const APPV='118';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2711,6 +2711,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ag]'
   const [col,id]=b.dataset.ag.split('/');const x=(ALL[col]||[]).find(y=>String(y.id)===String(id));if(!x)return;
   b.disabled=true;b.textContent='Salvando…';
   try{const novo=!x.aguardando;await upd(col,id,{aguardando:novo});
+    if(novo&&confirm('Pedir cartaz para a Mídia '+(x.cong||'')+'? Toque OK para pedir agora, ou Cancelar para só aguardando.')){try{await SB.from('pedidos_cartaz').insert({autor_email:pcEu(),autor_nome:eu.nome||'',departamento:'Mídia '+(x.cong||''),status:'novo',dados:{titulo:x.titulo||'Cartaz',cong:x.cong||'',data:x.data||'',hora:x.hora||''}})}catch(_){}}
     if(col==='eventos')for(const bn of (ALL.banners||[]).filter(y=>String(y.evento||'')===String(id)))await upd('banners',bn.id,{aguardando:novo});
     render()}catch(_){b.disabled=false;b.textContent='Não deu certo'}});
 /* ===== app v8: notificações desligadas no Android → passo a passo ===== */
