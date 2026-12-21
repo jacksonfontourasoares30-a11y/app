@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='112';
+const APPV='113';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2496,7 +2496,7 @@ document.addEventListener('change',async e=>{const s=e.target.closest('select[da
   if(v==='remover'){if(!confirm('Tirar esta pessoa da equipe? Ela não vai mais conseguir entrar na área da liderança.')){s.value=old;return}
     try{if(db)await db.doc('equipe/'+em).delete();rEquipe()}catch(_){s.value=old}return}
   s.disabled=true;try{EQD='';if(old==='dirigente'){const r1=await SB.rpc('definir_dirigente',{p_email:em,p_cong:''});if(r1.error)throw r1.error;dircLoad()}
-    const r=await SB.rpc('mudar_papel',{p_email:em,p_papel:v});if(r.error)throw r.error;S.equipe=(S.equipe||[]).map(x=>x.id===em?{...x,papel:v,dirige:''}:x);rEquipe();const n=document.querySelector('select[data-eqp="'+CSS.escape(em)+'"]');if(n){n.classList.add('eqdone');setTimeout(()=>n.classList.remove('eqdone'),2500)}}
+    const r=await SB.rpc('mudar_papel',{p_email:em,p_papel:v==='midia'?'lider':v});if(r.error)throw r.error;S.equipe=(S.equipe||[]).map(x=>x.id===em?{...x,papel:v,dirige:''}:x);rEquipe();const n=document.querySelector('select[data-eqp="'+CSS.escape(em)+'"]');if(n){n.classList.add('eqdone');setTimeout(()=>n.classList.remove('eqdone'),2500)}}
   catch(err){s.disabled=false;s.value=old;alert(/ultimo/.test(String(err&&err.message))?'Precisa ficar pelo menos um administrador na equipe.':'Não deu certo. Tente de novo.')}});
 
 /* ===== pedido de cartaz à Mídia ===== */
