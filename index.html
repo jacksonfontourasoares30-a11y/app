@@ -902,7 +902,7 @@ html body nav a.on svg{background:var(--navc,#d9a52b)!important;box-shadow:0 10p
       <a href="#oracao"><span><svg class="ic"><use href="#i-heart"/></svg></span>Oração</a>
       <a href="#calendario"><span><svg class="ic"><use href="#i-cal"/></svg></span>Calendário</a>
       <a href="#mais" id="pushM" data-push="1" hidden><span><svg class="ic"><use href="#i-bell"/></svg></span>Notificações<small id="pushMs" style="display:none">…</small></a>
-      <a href="#mais" data-vol="1" style="background:linear-gradient(135deg,#fff7e0,#ffe9a8);box-shadow:0 10px 24px -12px #d9a52b,inset 0 0 0 2px #f5a700"><span style="background:linear-gradient(135deg,#f5a700,#ffb21e)"><svg class="ic"><use href="#i-users"/></svg></span>Quero servir<small style="color:#b07d0e;font-weight:800">Mídia · Diaconal</small></a>
+      <a href="#mais" data-vol="1" style="color:#7a5200;background:linear-gradient(135deg,#fff7e0,#ffe9a8);box-shadow:0 10px 24px -12px #d9a52b,inset 0 0 0 2px #f5a700"><span style="background:linear-gradient(135deg,#f5a700,#ffb21e)"><svg class="ic"><use href="#i-users"/></svg></span>Quero servir<small style="color:#b07d0e;font-weight:800">Mídia · Diaconal</small></a>
     </div>
     <a class="lid" href="#admin"><svg class="ic"><use href="#i-shield"/></svg><div><b>Área da liderança</b><small>Publicar avisos, eventos e escalas</small></div></a>
     <a class="shr tmr" href="#mais" id="temaM"><span class="tmi"><svg class="ic"><use href="#i-sun"/></svg></span><div><b>Tema da tela</b><small id="temaMs">Claro</small></div></a>
@@ -1728,7 +1728,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='99';
+const APPV='100';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
