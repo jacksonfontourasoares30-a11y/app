@@ -1728,7 +1728,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='97';
+const APPV='98';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2905,7 +2905,7 @@ document.addEventListener('click',async e=>{
   else if(d.aus){openAus(d.aus)}
   else if(d.gom){ey=+d.gom.slice(0,4);emo=+d.gom.slice(5)-1;rEscalas()}
   else if(d.cong!==undefined){cong=d.cong;try{localStorage.setItem('minhaCong',cong)}catch(_){}closeM();render()}
-  else if(d.congav!==undefined){congAv=d.congav;try{localStorage.setItem('congAvisos',congAv)}catch(_){}closeM();render();if(FCM)fcmSalvar();else if(pushSub)pushSalvar().catch(()=>{})}
+  else if(d.congav!==undefined){congAv=d.congav;try{localStorage.setItem('congAvisos',congAv);if(congAv)localStorage.removeItem('visitante')}catch(_){}closeM();render();if(FCM)fcmSalvar();else if(pushSub)pushSalvar().catch(()=>{})}
   else if(d.mcong){openMinhaCong()}
   else if(d.ev)openEv(d.ev,d.dt);
   else if(d.go)location.hash=d.go;
