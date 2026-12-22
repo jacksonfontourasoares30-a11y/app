@@ -844,6 +844,7 @@ html body nav a.on svg{background:var(--navc,#d9a52b)!important;box-shadow:0 10p
 <div class="gc"><div class="greet"><h2 id="hi">Olá!</h2><p id="hoje"></p><div class="cbar"><button class="mcg" data-mcong="1" id="mcg"></button><button class="cbtn" id="cbtn" aria-label="Ver a agenda de outra congregação"></button></div></div>
 <button hidden aria-hidden="true" class="cbold"><svg class="ic pinf" viewBox="0 0 24 24"><path d="M12 22s-7.5-6.5-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.5 12 22 12 22zm0-9.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill-rule="evenodd"/></svg><span class="ct"><small>Ver agenda</small><span id="cnome">Todas</span></span><svg class="ic chev"><use href="#i-down"/></svg></button></div>
 </div>
+<div id="splash" role="status" aria-label="Carregando"><canvas id="spcv"></canvas></div>
 <div id="gate" hidden><div class="gw"><img src="icon-192.png" alt="" class="gl"><span class="gtag">FASE DE TESTE</span><h2>App da AD Carlos Barbosa</h2><p>Por enquanto o app está em teste só com a liderança. Digite o código de acesso que você recebeu.</p>
 <form id="fgate" autocomplete="off"><input id="gIn" maxlength="30" placeholder="Código de acesso" autocapitalize="characters" spellcheck="false"><button class="gbt">Entrar</button><div class="gerr" id="gErr" hidden></div></form>
 <p class="gsm">Ainda não tem o código?<br>Fale com a Mídia da igreja.</p><a href="#admin" class="glid">Sou da liderança · entrar com Google</a></div></div>
@@ -1738,7 +1739,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='133';
+const APPV='134';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
