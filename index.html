@@ -1739,7 +1739,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='138';
+const APPV='139';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2599,7 +2599,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pcn]
     if(t.dataset.pcfaz){r=await SB.rpc('cartaz_status',{p_id:t.dataset.pcfaz,p_status:'fazendo'});if(r.error)throw r.error;await pcLoad();pcLista();pcMsg('Quem pediu foi avisado que você está fazendo.');return}
     if(t.dataset.pcajok){const tx=($('#pcAjT')||{}).value||'';if(!tx.trim()){t.disabled=false;return}r=await SB.rpc('cartaz_ajuste',{p_id:t.dataset.pcajok,p_texto:tx});if(r.error||!r.data)throw r.error||{};$('#pcAc').innerHTML='';pcMsg('Pedido de ajuste enviado para a Mídia. ✓');await pcLoad();try{rAdmHome()}catch(_){}return}
     if(t.dataset.pcpub){pcMsg('Publicando…');const px=PC.find(y=>String(y.id)===t.dataset.pcpub);const pd=(px&&px.dados)||{};
-      if(pd.origem_col&&pd.origem_id&&px.mid){await upd(pd.origem_col,pd.origem_id,{mid:px.mid,mtype:'image',aguardando:false,...(pd.publicar_para?{cong:pd.publicar_para}:{})});try{await SB.rpc('cartaz_status',{p_id:t.dataset.pcpub,p_status:'publicado'})}catch(_){}await pcFotosApagar(px);const a2=$('#pcAc');if(a2)a2.innerHTML='';pcMsg('Publicado no lugar do culto solicitado! 🎉');await pcLoad();try{rAdmHome()}catch(_){}try{render()}catch(_){}if(papel==='admin'&&!$('#pcAc'))pcLista();return}
+      let oc=pd.origem_col,oi=pd.origem_id;
+      if((!oc||!oi)&&px&&px.mid){const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const cand=[...(ALL.eventos||[]).map(x=>({c:'eventos',x})),...(ALL.banners||[]).map(x=>({c:'banners',x}))].filter(({x})=>norm(x.titulo)===norm(pd.titulo)&&(!pd.cong||!x.cong||norm(x.cong)===norm(pd.cong)||x.cong==='Todas')).sort((a,b)=>((b.x.aguardando?1:0)-(a.x.aguardando?1:0))||String(a.x.data||'').localeCompare(String(b.x.data||'')));const ach=cand.find(({x})=>x.aguardando)||cand[0];if(ach){oc=ach.c;oi=ach.x.id}}
+      if(oc&&oi&&px.mid){const patch={mid:px.mid,mtype:'image',aguardando:false,...(pd.publicar_para?{cong:pd.publicar_para}:pd.cong?{cong:pd.cong}:{})};await upd(oc,oi,patch);
+        try{const orig=(ALL[oc]||[]).find(x=>String(x.id)===String(oi));const evId=oc==='eventos'?oi:(orig&&orig.evento);if(evId){for(const b of (ALL.banners||[]).filter(x=>String(x.evento||'')===String(evId)))await upd('banners',b.id,patch);if(oc!=='eventos')await upd('eventos',evId,patch)}}catch(_){}
+        try{await SB.rpc('cartaz_status',{p_id:t.dataset.pcpub,p_status:'publicado'})}catch(_){}await pcFotosApagar(px);const a2=$('#pcAc');if(a2)a2.innerHTML='';pcMsg('Publicado no lugar do próximo culto! 🎉');await pcLoad();try{rAdmHome()}catch(_){}try{render()}catch(_){}if(papel==='admin'&&!$('#pcAc'))pcLista();return}
       r=await SB.rpc('cartaz_publicar',{p_id:t.dataset.pcpub});if(r.error||!r.data)throw r.error||{};await pcFotosApagar(PC.find(y=>String(y.id)===t.dataset.pcpub));const a=$('#pcAc');if(a)a.innerHTML='';pcMsg('Publicado! O cartaz já está nos destaques. 🎉');await pcLoad();try{rAdmHome()}catch(_){}if(papel==='admin'&&!$('#pcAc'))pcLista();return}
   }catch(err){pcMsg('Não deu certo. Tente de novo.');t.disabled=false}});
 document.addEventListener('change',async e=>{const i=e.target.closest('input[data-pcf]');if(!i||!i.files||!i.files[0])return;const f=i.files[0];
