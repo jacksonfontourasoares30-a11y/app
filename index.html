@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='127';
+const APPV='128';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2573,7 +2573,7 @@ function pcLista(){const adm=papel==='admin';const ab=PC.filter(x=>['novo','faze
   const pr=PC.filter(x=>x.status==='publicado').slice(0,5);
   const it=x=>{const d=x.dados||{};const meu=String(x.autor_email).toLowerCase()===pcEu();
     const bt=x.status==='pronto'?`<div class="pcbt">${meu||adm?`<button class="p" data-pcpub="${esc(x.id)}">Publicar agora</button>`:''}${adm?`<button class="s" data-pcenv="${esc(x.id)}">Trocar imagem</button>`:''}</div><p class="pcok">✓ Pronto · esperando ${meu?'você':'quem pediu'} conferir</p>`
-      :adm?`<div class="pcbt">${x.status!=='fazendo'?`<button class="s" data-pcfaz="${esc(x.id)}">Estou fazendo</button>`:''}<button class="p" data-pcenv="${esc(x.id)}">Enviar cartaz</button></div>`:`<p class="pcok">${x.status==='fazendo'?'A Mídia está fazendo':'Esperando a Mídia'}</p>`;
+      :adm?`<p class="pcok">${x.status==='fazendo'?'A Mídia está fazendo':'Esperando a Mídia enviar'}</p><div class="pcbt"><button class="s" style="color:#c81e1e" data-pcdel="${esc(x.id)}">Recusar / apagar</button></div>`:`<p class="pcok">${x.status==='fazendo'?'A Mídia está fazendo':'Esperando a Mídia'}</p>`;
     return `<div class="pcit">${pcPrazo(d.prazo)}<div class="pct">${esc(d.titulo||'Cartaz')}</div><div class="pcm">${pcInfo(x)}<br>Pedido por <b>${esc(x.autor_nome||'')}</b>${x.departamento?' · '+esc(x.departamento):''}</div>${x.status==='ajuste'?`<p class="pcaj">✏️ Ajuste pedido: ${esc(x.ajuste||'—')}</p>`:''}${pcImg(x)}${pcFotos(x).length&&adm?`<div class="pcfo"><b>📷 ${pcFotos(x).length} foto${pcFotos(x).length>1?'s':''} enviada${pcFotos(x).length>1?'s':''}</b><div class="pcfg" data-pcfg="${esc(x.id)}">${pcFotos(x).map(()=>'<div></div>').join('')}</div><div class="pcdl"><button type="button" data-pcdl="${esc(x.id)}">Baixar todas</button><button type="button" class="gh" data-pcgv="${esc(x.id)}">Ver em tela cheia</button></div><div class="pcav">As fotos ficam guardadas até o cartaz ser publicado. Depois disso, são apagadas sozinhas.</div></div>`:''}${bt}<input type="file" accept="image/*" data-pcf="${esc(x.id)}" hidden></div>`};
   $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Pedidos de cartaz</h2><p class="note" style="text-align:left;margin:0 0 6px">Do mais urgente para o menos urgente.</p><div class="pcmsg note" style="text-align:left;margin:0;color:#1546b8;font-weight:700"></div>
   ${ab.length?ab.map(it).join(''):'<p class="lvz">Nenhum pedido aberto. 🎉</p>'}
@@ -2584,12 +2584,13 @@ function pcVer(id){const x=PC.find(y=>String(y.id)===String(id));if(!x)return;co
   <div id="pcAc"><div class="pcbt"><button class="s" data-pcaj="${esc(x.id)}">Pedir ajuste</button><button class="p" data-pcpub="${esc(x.id)}">Está ótimo — publicar</button></div><p class="note" style="text-align:left;margin:8px 0 0">Ao publicar, o cartaz aparece nos destaques do app até ${esc(pcDM(d.data))}.</p></div><div class="pcmsg note" style="text-align:left;margin:8px 0 0;font-weight:700;color:#1546b8"></div></div>`;
   $('#modal').classList.add('on')}
 const pcMsg=t=>{const m=$('#sheet .pcmsg');if(m)m.textContent=t};
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-pcn],[data-pcl],[data-pct],[data-pcg],[data-pcv],[data-pcfaz],[data-pcenv],[data-pcaj],[data-pcajok],[data-pcpub]');if(!t)return;e.preventDefault();
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-pcn],[data-pcl],[data-pct],[data-pcg],[data-pcv],[data-pcfaz],[data-pcenv],[data-pcaj],[data-pcajok],[data-pcpub],[data-pcdel]');if(!t)return;e.preventDefault();
   if(t.dataset.pcn)return pcForm();
   if(t.dataset.pcl){await pcLoad();return pcLista()}
   if(t.dataset.pct){t.parentNode.querySelectorAll('[data-pct]').forEach(b=>b.classList.toggle('on',b===t));return}
   if(t.dataset.pcg){t.classList.toggle('on');return}
   if(t.dataset.pcv)return pcVer(t.dataset.pcv);
+  if(t.dataset.pcdel){if(confirm('Apagar este pedido?')){await SB.rpc('apagar_pedido_cartaz',{p_id:t.dataset.pcdel});await pcLoad();pcLista()}return}
   if(t.dataset.pcenv){const i=document.querySelector('input[data-pcf="'+t.dataset.pcenv+'"]');if(i)i.click();return}
   if(t.dataset.pcaj){$('#pcAc').innerHTML=`<label style="display:block;font:700 13px Manrope,system-ui;margin:6px 0">O que precisa mudar?<textarea id="pcAjT" rows="3" maxlength="300" style="width:100%;margin-top:6px" placeholder="Ex.: trocar o horário para 19h30"></textarea></label><div class="pcbt"><button class="p" data-pcajok="${esc(t.dataset.pcaj)}">Enviar pedido de ajuste</button></div>`;return}
   t.disabled=true;
