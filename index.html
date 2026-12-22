@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='125';
+const APPV='126';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2510,7 +2510,7 @@ let PC=[],pcCar=0;
 const pcEu=()=>String((eu&&eu.email)||'').toLowerCase();
 async function pcLoad(){if(typeof SB==='undefined'||!SB||!eu||!eu.papel)return;try{const r=await SB.from('pedidos_cartaz').select('*').order('criado',{ascending:false}).limit(60);if(!r.error)PC=r.data||[]}catch(_){}if(!pcLimpo){pcLimpo=1;pcFotosVelhas()}}
 let pcLimpo=0;
-function pcMaybe(){if(!eu||!eu.papel||Date.now()-pcCar<60000)return;pcCar=Date.now();pcLoad().then(()=>{try{maisBadge()}catch(_){}try{if(!$('#admHome').hidden)rAdmHome()}catch(_){}})}
+function pcMaybe(){if(!eu||!eu.papel||Date.now()-pcCar<5000)return;pcCar=Date.now();pcLoad().then(()=>{try{maisBadge()}catch(_){}try{if(!$('#admHome').hidden)rAdmHome()}catch(_){}})}
 const pcD=d=>{try{return fmt(d,{weekday:'short',day:'2-digit',month:'2-digit'})}catch(_){return d||''}};
 const pcDM=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?m[3]+'/'+m[2]:''};
 function pcPrazo(p){if(!p)return'';const n=Math.round((toD(p)-toD(TODAY))/864e5);
