@@ -1739,7 +1739,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='135';
+const APPV='136';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -1771,7 +1771,7 @@ $('#splash').addEventListener('click',()=>{spMin=0;if(spDone)hideNow()})})();
 let spMin=matchMedia('(prefers-reduced-motion: reduce)').matches?900:spRap?900:2300;
 function hideNow(){const el=$('#splash');if(!el||el.classList.contains('out'))return;if(spFx&&spRun){if(spFx.st.exitAt==null)spFx.st.exitAt=spT;return}el.classList.add('out');setTimeout(()=>{spRun=false;document.body.classList.remove('spfly');el.remove()},600)}
 function hideSplash(){if(spDone)return;spDone=true;const w=Math.max(0,spMin-(Date.now()-spT0));setTimeout(hideNow,w)}
-setTimeout(()=>{spDone=true;spFx=null;spRun=false;hideNow();setTimeout(()=>{if($('#splash'))spEnd()},600)},3000);
+setTimeout(()=>{spDone=true;hideNow();setTimeout(()=>{if($('#splash'))spEnd()},1500)},7000);
 const evRow=e=>`<button class="ev" data-ev="${esc(e.base||e.id)}" data-dt="${esc(e.data)}"${cCor(e.cong)?` style="--cc:${cCor(e.cong)}"`:''}><div class="dt"><b>${toD(e.data).getDate()}</b><span>${MES[toD(e.data).getMonth()].slice(0,3)}</span></div><div><h3>${esc(e.titulo)}</h3><p>${e.semanal?todosOs(toD(e.data).getDay()):fmt(e.data,{weekday:'long'})}${e.hora?' · '+esc(e.hora):''}${e.local?' · '+esc(e.local):''}</p>${!cong?cpill(e.cong):''}</div>${IC('chev')}</button>`;
 const gr=s=>{const g=s.grupo||(s.itens?s.ministerio:'');return String(g||'').split(/\s*[,;]\s*|\s+e\s+/i).map(x=>x.trim()).filter(Boolean)};
 const ppl=s=>Array.isArray(s.pessoas)?s.pessoas.map(String):Array.isArray(s.itens)?s.itens.map(i=>(i.f?i.f+': ':'')+i.n):[];
@@ -2591,7 +2591,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pcn]
   if(t.dataset.pct){t.parentNode.querySelectorAll('[data-pct]').forEach(b=>b.classList.toggle('on',b===t));return}
   if(t.dataset.pcg){t.classList.toggle('on');return}
   if(t.dataset.pcv)return pcVer(t.dataset.pcv);
-  if(t.dataset.pcdel){await SB.rpc('apagar_pedido_cartaz',{p_id:t.dataset.pcdel});await pcLoad();pcLista()return}
+  if(t.dataset.pcdel){await SB.rpc('apagar_pedido_cartaz',{p_id:t.dataset.pcdel});await pcLoad();pcLista();return}
   if(t.dataset.pcenv){const i=document.querySelector('input[data-pcf="'+t.dataset.pcenv+'"]');if(i)i.click();return}
   if(t.dataset.pcaj){$('#pcAc').innerHTML=`<label style="display:block;font:700 13px Manrope,system-ui;margin:6px 0">O que precisa mudar?<textarea id="pcAjT" rows="3" maxlength="300" style="width:100%;margin-top:6px" placeholder="Ex.: trocar o horário para 19h30"></textarea></label><div class="pcbt"><button class="p" data-pcajok="${esc(t.dataset.pcaj)}">Enviar pedido de ajuste</button></div>`;return}
   t.disabled=true;
