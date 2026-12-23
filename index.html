@@ -821,7 +821,7 @@ html body nav div{background:light-dark(#ffffff,#111a31)!important;border:1.5px 
 html body nav a{color:light-dark(#122a6e,#cdd9ff)!important;font-weight:800!important}
 html body nav a svg{stroke:light-dark(#122a6e,#cdd9ff)!important;stroke-width:2.4!important;background:none!important;box-shadow:none!important;transform:none!important}
 html body nav a.on{color:light-dark(#122a6e,#ffffff)!important;background:none!important}
-html body nav a.on svg{background:var(--navc,#d9a52b)!important;stroke:#ffffff!important;width:62px!important;height:40px!important;padding:7px 17px!important;box-sizing:border-box!important;border-radius:999px!important;box-shadow:0 8px 16px -8px rgb(0 0 0/.45)!important;transform:none!important;margin-bottom:0!important}
+html body nav a.on svg{background:linear-gradient(135deg,color-mix(in srgb,var(--navc,#d9a52b) 55%,#ffffff) 0%,var(--navc,#d9a52b) 45%,color-mix(in srgb,var(--navc,#d9a52b) 78%,#000000) 100%)!important;stroke:#ffffff!important;width:62px!important;height:40px!important;padding:7px 17px!important;box-sizing:border-box!important;border-radius:999px!important;box-shadow:0 8px 16px -8px rgb(0 0 0/.45),inset 0 1px 2px rgb(255 255 255/.75),inset 0 -6px 10px rgb(0 0 0/.18)!important;transform:none!important;margin-bottom:0!important}
 </style>
 </head>
 <body>
@@ -1764,7 +1764,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='165';
+const APPV='166';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
