@@ -798,6 +798,23 @@ html body nav a.on svg{background:var(--navc,#d9a52b)!important;box-shadow:0 10p
 #escalas .card,#escalas .li{padding:16px!important;margin-bottom:14px!important;border-radius:20px!important}
 #escalas{font-size:16.5px}
 #escalas b{font-size:17px}
+
+/* v164 layout aprovado: congregação compacta, ações numa fileira, menu maior */
+.ccard{padding:10px 12px!important;gap:10px!important;margin-bottom:10px!important;border-radius:18px!important}
+.ccard img,.ccard .ci{width:44px!important;height:44px!important;font-size:16px!important}
+.ccard b{font-size:15.5px!important}
+.ccard small{font-size:12px!important;line-height:1.35!important}
+.ccard a{padding:8px 11px!important}
+.duo.two{gap:10px!important;margin:12px 0!important}
+.duo.two .cvw,.duo.two .orc{flex-direction:row!important;align-items:center!important;gap:9px!important;padding:11px 12px!important;min-height:56px!important}
+.duo.two .cvw small,.duo.two .orc small{display:none!important}
+.duo.two .cvw b,.duo.two .orc b{font-size:14.5px!important;line-height:1.2!important}
+.duo.two .orc .oi{width:36px!important;height:36px!important;border-radius:11px!important}
+.duo.two .orc .oi .ic{width:20px!important;height:20px!important}
+nav a{min-height:68px!important;font-size:12.5px!important;gap:3px!important}
+nav svg{width:28px!important;height:28px!important}
+html body nav a.on svg{width:58px!important;height:38px!important;padding:6px 14px!important}
+.app{padding-bottom:122px!important}
 </style>
 </head>
 <body>
@@ -1740,7 +1757,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='163';
+const APPV='164';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
