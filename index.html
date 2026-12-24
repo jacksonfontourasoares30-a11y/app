@@ -627,6 +627,19 @@ html[data-theme=dark] .pc .prg::-webkit-slider-runnable-track{background:linear-
 .pc .pg{position:absolute;left:0;bottom:0;height:3px;background:#f6c453;transition:width .25s linear}
 html[data-theme=dark] .pc small{color:#f6c453}
 .atl button[data-ad=pa]{grid-column:1/-1}
+.vidc{margin:12px 0 2px;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh);border:1px solid #1546b833}
+.vidc .vcap{position:relative;display:block;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(140deg,#0b2160,#1546b8);aspect-ratio:16/9}
+.vidc .vcap img{width:100%;height:100%;object-fit:cover;display:block}
+.vidc .vcap .vph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffffcc}.vidc .vcap .vph .ic{width:54px;height:54px}
+.vidc .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:#f6c453;color:#0b2160;display:grid;place-items:center;box-shadow:0 8px 24px #0007}.vidc .vplay svg{width:26px;height:26px;margin-left:3px}
+.vidc .vdur{position:absolute;right:10px;bottom:10px;background:#000b;color:#fff;font:800 12px Manrope,system-ui;border-radius:8px;padding:3px 8px}
+.vidc video{width:100%;display:block;background:#000;max-height:70vh}
+.vidc .vtx{padding:12px 14px 14px}.vidc small{display:block;font:800 10.5px Manrope,system-ui;letter-spacing:1.2px;color:#1546b8}html[data-theme=dark] .vidc small{color:#8fb0ff}
+.vidc b{display:block;font:800 16px Archivo,system-ui;color:var(--ink);margin-top:2px}
+.vidc .vsub{font:600 13px Manrope,system-ui;color:var(--mut);margin-top:2px}
+.vidc .vbtn{margin-top:10px;width:100%;border:0;border-radius:14px;padding:13px;background:#1546b8;color:#fff;font:800 15px Manrope,system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}.vidc .vbtn .ic{width:18px;height:18px}
+.vprog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:10px}.vprog i{display:block;height:100%;background:#1546b8;border-radius:6px;transition:width .2s}
+.vprev{width:100%;border-radius:16px;background:#000;display:block;margin-top:6px;max-height:320px}
 .prec{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:20px 18px;text-align:center;margin-top:6px}
 .prec>p{margin:0 0 14px;color:var(--mut);font:600 14px/1.45 Manrope,system-ui}
 .mic{width:108px;height:108px;border-radius:50%;margin:6px auto 12px;display:grid;place-items:center;background:linear-gradient(135deg,#1d4fd0,#0b2160);box-shadow:0 0 0 10px #1546b81a,0 12px 26px #0b216055;border:0;cursor:pointer;color:#fff}
@@ -879,6 +892,7 @@ html body nav a.on svg{background:linear-gradient(135deg,color-mix(in srgb,var(-
     <div class="hero" id="hero"></div>
     <div id="conhC"></div>
     <div id="palC"></div>
+    <div id="vidC"></div>
     <div id="contC"></div>
     <div id="pushC" hidden></div>
     <div id="notifOff" hidden></div>
@@ -1064,7 +1078,7 @@ html body nav a.on svg{background:linear-gradient(135deg,color-mix(in srgb,var(-
         <button class="btn">Salvar</button><div class="msg"></div>
       </form>
       <datalist id="mins"></datalist>
-      <div id="rcL" hidden></div><div id="apL" hidden></div><div id="eqL" hidden></div><div id="dvL" hidden></div><div id="paL" hidden></div>
+      <div id="rcL" hidden></div><div id="apL" hidden></div><div id="eqL" hidden></div><div id="dvL" hidden></div><div id="paL" hidden></div><div id="viL" hidden></div>
       <div class="h2">Publicados</div>
       <div id="admL"></div><input type="file" accept="image/*" id="fotoTroca" hidden>
     </div>
@@ -1086,7 +1100,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const SB_URL='https://ospxutgttdefnodvmcis.supabase.co';
 const SB=window.supabase.createClient(SB_URL,'sb_publishable_ilYg80GeUVYzzWEO4f0YuQ_EmxvXWX8',{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const MIDIA=SB_URL+'/storage/v1/object/public/midia/';
-const CT=['banners','eventos','escalas','avisos','meses','palavras'];
+const CT=['banners','eventos','escalas','avisos','meses','palavras','videos'];
 const PRIV=['oracoes','ausencias','equipe','liberacoes'];
 const subs={};
 let eu={email:null,nome:'',papel:null},escValid=false;
@@ -1110,7 +1124,7 @@ async function fetchCol(c){
   return[];
 }
 /* ===== guardar no celular: abre sem internet e não baixa de novo o que não mudou ===== */
-const CXC=['banners','eventos','escalas','avisos','meses','config','palavras'];
+const CXC=['banners','eventos','escalas','avisos','meses','config','palavras','videos'];
 const cxK=c=>'cx1:'+((typeof eu!=='undefined'&&eu&&eu.papel)||'m')+':'+c+(c==='escalas'?':'+(typeof escValid!=='undefined'&&escValid?1:0):'');
 function cxLer(c){try{return JSON.parse(localStorage.getItem(cxK(c))||'null')}catch(_){return null}}
 function cxSalvar(c,list,v){try{localStorage.setItem(cxK(c),JSON.stringify({v,t:Date.now(),list}))}catch(_){}}
@@ -1176,13 +1190,13 @@ function rLock(){const L=$('#lock');
 
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const PAL=['#1546b8','#c2410c','#0f766e','#7c3aed','#b45309','#be185d','#0b2160','#4d7c0f'];
-const S={banners:[],eventos:[],escalas:[],meses:[],avisos:[],equipe:[],config:null,palavras:[]};
+const S={banners:[],eventos:[],escalas:[],meses:[],avisos:[],equipe:[],config:null,palavras:[],videos:[]};
 const ALL={banners:[],eventos:[],escalas:[],avisos:[]};
 const pub=x=>!x.status||x.status==='publicado';
 function setCol(c,arr){if(c in ALL){ALL[c]=arr;S[c]=arr.filter(x=>pub(x)&&!(c==='banners'&&x.inicio&&x.inicio>TODAY))}else S[c]=arr}
 let papel='admin';
 const PAPEIS={admin:{nome:'Administrador',autor:'Administrador (Mídia)',info:'Você cuida do app: publica direto, aprova, cadastra a equipe e configura a igreja.'},pastor:{nome:'Pastor',autor:'Pastor Ageu Ozório',info:'O pastor publica direto e aprova ou recusa o que os líderes enviam.'},midia:{nome:'Mídia da congregação',autor:'Mídia',info:'A mídia da congregação recebe pedidos de cartaz e envia o cartaz para aprovação.'},lider:{nome:'Líder de departamento',autor:'Líder do Asafe',info:'O líder envia avisos, eventos, banners e escalas. Nada aparece para os membros até o pastor aprovar.'}};
-const TABS={admin:['av','ev','ba','es','pa','ap','ig','eq','dv','rc'],pastor:['av','ev','ba','es','pa','ap','rc'],lider:['ba']};
+const TABS={admin:['av','ev','ba','es','pa','vi','ap','ig','eq','dv','rc'],pastor:['av','ev','ba','es','pa','vi','ap','rc'],lider:['ba']};
 const DEFCFG={nome:'AD Carlos Barbosa',congs:['Sede','Congregação 1','Congregação 2','Congregação 3']};
 const DN=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const cfg=()=>({...DEFCFG,...(S.config||{}),congs:(S.config&&Array.isArray(S.config.congs)&&S.config.congs.length)?S.config.congs:DEFCFG.congs});
@@ -1764,7 +1778,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='169';
+const APPV='170';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2029,7 +2043,7 @@ window.addEventListener('hashchange',fabUpd);setInterval(fabUpd,1500);
 function irAdm(k,depois){location.hash='#admin';setTimeout(()=>{const b=document.querySelector('.seg [data-ad="'+k+'"]')||document.querySelector('[data-ad="'+k+'"]');if(b)b.click();if(depois)setTimeout(depois,700);window.scrollTo(0,0)},350)}
 document.addEventListener('click',e=>{if(e.target.closest('#fabP')){e.preventDefault();const T=TABS[papel]||[];
   const op=(k,ic,cor,ti,su)=>T.includes(k)?`<button data-fabk="${k}"><span style="background:${cor}">${IC(ic)}</span><div><b>${ti}</b><small>${su}</small></div></button>`:'';
-  $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Publicar</h2><p class="note" style="text-align:left;margin:0 0 10px">O que você quer enviar agora?</p><div class="fabl">${op('av','mega','#1546b8','Aviso','Recado para os membros')}${op('pa','mic','#c98a1c','Palavra do Pastor','Áudio de até 3 minutos')}${op('ba','poster','#b8432f',papel==='lider'?'Cartaz':'Cartaz / banner','Imagem nos destaques')}${(papel==='lider'||papel==='pastor'||papel==='admin')?`<button data-pcn="1"><span style="background:#7c3aed">${IC('poster')}</span><div><b>Pedir cartaz à Mídia</b><small>A Mídia faz e avisa quando ficar pronto</small></div></button>`:''}</div></div>`;
+  $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:4px">Publicar</h2><p class="note" style="text-align:left;margin:0 0 10px">O que você quer enviar agora?</p><div class="fabl">${op('av','mega','#1546b8','Aviso','Recado para os membros')}${op('pa','mic','#c98a1c','Palavra do Pastor','Áudio de até 3 minutos')}${op('vi','play','#1546b8','Enviar vídeo','Vídeo curto para os membros')}${op('ba','poster','#b8432f',papel==='lider'?'Cartaz':'Cartaz / banner','Imagem nos destaques')}${(papel==='lider'||papel==='pastor'||papel==='admin')?`<button data-pcn="1"><span style="background:#7c3aed">${IC('poster')}</span><div><b>Pedir cartaz à Mídia</b><small>A Mídia faz e avisa quando ficar pronto</small></div></button>`:''}</div></div>`;
   $('#modal').classList.add('on');fabUpd();return}
   const k=e.target.closest('[data-fabk]');if(k){e.preventDefault();try{closeM()}catch(_){$('#modal').classList.remove('on')}irAdm(k.dataset.fabk)}});
 /* ===== Repetir aviso ou evento: abre o formulário já preenchido ===== */
@@ -2108,7 +2122,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-agd],#agp,
   if(b.dataset.agd)agSel=b.dataset.agd;else{const d=toD(agSel||TODAY);d.setDate(d.getDate()+(b.id==='agn'?7:-7));agSel=iso(d)}rAgenda()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;escM=b.dataset.em;rEscalas()});
 function rInicio(){
-  try{rPal()}catch(_){}try{rCont()}catch(_){}try{rConv()}catch(_){}
+  try{rPal()}catch(_){}try{rVid()}catch(_){}try{rCont()}catch(_){}try{rConv()}catch(_){}
   if(!loaded){$('#hero').innerHTML='<div class="sk" style="height:150px;margin:0"></div>';$('#carr').innerHTML='';return}
   const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());
   let nx=futuros().find(e=>e.data>TODAY||!e.hora||e.hora>=nowT||(+e.hora.slice(0,2)+2)*60+ +e.hora.slice(3)>=new Date().getHours()*60+new Date().getMinutes());
@@ -2452,6 +2466,87 @@ document.addEventListener('click',e=>{const t=e.target;
   else if(t.closest('[data-pdel]')){e.preventDefault();const id=t.closest('[data-pdel]').dataset.pdel;if(t.closest('[data-pdel]').dataset.ok){palApagar(id).then(()=>rPalAdm()).catch(()=>{})}else{const b=t.closest('[data-pdel]');b.dataset.ok='1';b.classList.add('cf');b.innerHTML='Apagar?'}}});
 document.addEventListener('change',e=>{if(e.target.id==='paF'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];if(f.size>25*1048576){PR.err='Arquivo muito grande.';rPalAdm();return}palPreparar(f)}});
 
+/* ===== Vídeo curto (administrador e pastor) — arquivo no R2, capinha leve na inicial ===== */
+const VID_UP='https://videos-igreja-upload.jacksonfontourasoares30.workers.dev/upload';
+const VID_DIAS=60,VID_MAXMB=300,VID_MAXSEG=600;
+const okVidUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
+const vidList=()=>[...(S.videos||[])].filter(x=>okVidUrl(x.url)).sort((a,b)=>String(b.criado).localeCompare(String(a.criado)));
+const vidUlt=()=>vidList().find(x=>(Date.now()-new Date(x.criado).getTime())/864e5<=VID_DIAS)||null;
+const VID={play:''};
+function rVid(){const el=$('#vidC');if(!el)return;const x=vidUlt();
+  if(!x){el.innerHTML='';el.dataset.vid='';VID.play='';return}
+  const chave=String(x.id)+'|'+String(x.criado||'');
+  if(el.dataset.vid===chave)return; /* não recarrega capinha nem interrompe quem está assistindo */
+  el.dataset.vid=chave;VID.play='';
+  const capa=okImg(x.capa)?`<img src="${x.capa}" alt="" loading="lazy">`:`<span class="vph">${IC('play')}</span>`;
+  el.innerHTML=`<div class="vidc"><button class="vcap" data-vplay="${esc(x.id)}" aria-label="Assistir: ${esc(x.titulo||'Vídeo')}">${capa}<span class="vplay">${PLAYS}</span>${x.dur?`<span class="vdur">${mmss(x.dur)}</span>`:''}</button><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b><div class="vsub">Toque para assistir${x.dur?' · '+mmss(x.dur):''}</div><button class="vbtn" data-vplay="${esc(x.id)}">${IC('play')}Assistir</button></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vplay]');if(!b)return;e.preventDefault();
+  const x=vidList().find(v=>String(v.id)===b.dataset.vplay);if(!x)return;
+  const el=$('#vidC');if(!el)return;VID.play=String(x.id);
+  el.innerHTML=`<div class="vidc"><video controls autoplay playsinline preload="none" ${okImg(x.capa)?`poster="${x.capa}"`:''} src="${esc(x.url)}"></video><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b></div></div>`;
+  const vd=el.querySelector('video');if(vd)vd.play().catch(()=>{})});
+/* liderança */
+const VR={file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:'',msg:''};
+function vidLimpar(){if(VR.url)URL.revokeObjectURL(VR.url);Object.assign(VR,{file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:''})}
+function vidMeta(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const vd=document.createElement('video');
+  vd.muted=true;vd.playsInline=true;vd.preload='metadata';vd.src=u;
+  const fim=v=>{try{vd.removeAttribute('src');vd.load()}catch(_){}URL.revokeObjectURL(u);ok(v)};
+  vd.onerror=()=>fim({dur:0,capa:''});
+  vd.onloadedmetadata=()=>{const dur=isFinite(vd.duration)?vd.duration:0;
+    const alvo=Math.min(1,Math.max(0,dur/10));
+    vd.onseeked=()=>{try{const w=Math.min(640,vd.videoWidth||640),h=Math.round(w*(vd.videoHeight||360)/(vd.videoWidth||640));
+      const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(vd,0,0,w,h);
+      fim({dur,capa:c.toDataURL('image/jpeg',.72)})}catch(_){fim({dur,capa:''})}};
+    try{vd.currentTime=alvo}catch(_){fim({dur,capa:''})}};
+  setTimeout(()=>fim({dur:0,capa:''}),15000)})}
+async function vidEscolher(file){vidLimpar();VR.msg='';
+  if(!/^video\//.test(file.type||'')&&!/\.(mp4|mov|webm|m4v)$/i.test(file.name||'')){VR.err='Escolha um arquivo de vídeo.';rVidAdm();return}
+  if(file.size>VID_MAXMB*1048576){VR.err='Vídeo grande demais (máximo '+VID_MAXMB+' MB). Grave mais curto ou com menos qualidade.';rVidAdm();return}
+  VR.st='prep';rVidAdm();
+  const m=await vidMeta(file);
+  if(m.dur>VID_MAXSEG){VR.st='idle';VR.err='Este vídeo tem '+mmss(m.dur)+'. O máximo é '+mmss(VID_MAXSEG)+'.';rVidAdm();return}
+  VR.file=file;VR.url=URL.createObjectURL(file);VR.capa=m.capa;VR.dur=m.dur;VR.st='ok';rVidAdm()}
+function rVidAdm(){const box=$('#viL');if(!box)return;const L=vidList();
+  const ti=(box.querySelector('[name=vti]')||{}).value;const av=box.querySelector('[name=vav]');const avOn=av?av.checked:true;
+  let top='';
+  if(VR.st==='prep')top=`<div class="lim" style="font-size:15px">Preparando o vídeo e a capinha…</div>`;
+  else if(VR.st==='ok'||VR.st==='env')top=`<video class="vprev" controls playsinline preload="metadata" ${VR.capa?`poster="${VR.capa}"`:''} src="${VR.url}"></video><div class="lim">Pronto: ${VR.dur?mmss(VR.dur)+' · ':''}${(VR.file.size/1048576).toFixed(1).replace('.',',')} MB</div>${VR.st==='env'?`<div class="vprog"><i style="width:${VR.prog}%"></i></div><div class="lim">Enviando… ${VR.prog}%</div>`:`<button class="btn gh" data-vnovo="1" style="margin-top:8px">Escolher outro vídeo</button>`}`;
+  else top=`<div class="lim" style="font-size:15px">Escolha um vídeo curto da galeria. Ele aparece na tela inicial com capinha leve e só carrega no celular de quem tocar em Assistir.</div>`;
+  const lst=L.length?L.map(x=>`<div class="prw">${okImg(x.capa)?`<img src="${x.capa}" alt="" style="width:64px;height:36px;object-fit:cover;border-radius:8px;flex:none">`:`<span class="pb2">${PLAYS}</span>`}<div><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${x.dur?mmss(x.dur)+' · ':''}${esc(palQuando(x.criado))} · fica na inicial por ${VID_DIAS} dias</small></div><button class="pdl" data-vdel="${esc(x.id)}" aria-label="Apagar">${IC('del')}</button></div>`).join(''):'<div class="lim" style="text-align:center">Nenhum vídeo enviado ainda.</div>';
+  box.innerHTML=`<div class="prec"><p>Só o administrador e o pastor enviam vídeo. Fica na tela inicial por ${VID_DIAS} dias.</p>${top}
+  ${VR.err?`<div class="perr">${esc(VR.err)}</div>`:''}
+  ${VR.st==='idle'?`<label class="fb" style="margin-top:14px">${IC('upl')}Escolher vídeo do celular<input type="file" accept="video/*" id="viF" hidden></label>`:''}
+  <div class="pf"><label>Título<input type="text" name="vti" maxlength="70" placeholder="Ex.: Convite do pastor" value="${esc(ti||'')}"></label>
+  <label class="ck"><input type="checkbox" name="vav" ${avOn?'checked':''}> Avisar os membros com notificação</label>
+  <button class="pbtn${VR.st==='ok'?'':' off'}" data-venv="1" ${VR.st==='ok'?'':'disabled'}>${VR.st==='env'?'Enviando…':'Publicar vídeo'}</button><div class="msg" id="viM">${VR.msg?esc(VR.msg):''}</div></div></div>
+  <div class="h2" style="margin-top:18px">Enviados</div><div class="card pls">${lst}</div>`}
+function vidUpload(file){return new Promise((ok,no)=>{const fd=new FormData();fd.append('file',file);
+  const xhr=new XMLHttpRequest();xhr.open('POST',VID_UP);
+  xhr.upload.onprogress=e=>{if(e.lengthComputable){VR.prog=Math.round(e.loaded/e.total*100);const bar=document.querySelector('#viL .vprog i');if(bar)bar.style.width=VR.prog+'%';const tx=document.querySelector('#viL .vprog+.lim');if(tx)tx.textContent='Enviando… '+VR.prog+'%'}};
+  xhr.onload=()=>{let j=null;try{j=JSON.parse(xhr.responseText)}catch(_){}
+    const url=j&&(j.url||j.link||j.publicUrl||j.public_url);
+    if(xhr.status>=200&&xhr.status<300&&okVidUrl(url))ok(url);else no(new Error('upload '+xhr.status))};
+  xhr.onerror=()=>no(new Error('rede'));xhr.send(fd)})}
+async function vidEnviar(){if(!VR.file||VR.st!=='ok')return;
+  if(!['admin','pastor'].includes(papel)){VR.err='Só o administrador e o pastor podem enviar vídeo.';rVidAdm();return}
+  const box=$('#viL');const ti=(box.querySelector('[name=vti]').value||'').trim().slice(0,70)||'Vídeo da igreja';
+  const avisar=box.querySelector('[name=vav]').checked;
+  VR.st='env';VR.prog=0;VR.err='';VR.msg='';rVidAdm();
+  try{const url=await vidUpload(VR.file);
+    await db.collection('videos').add({titulo:ti,url,capa:VR.capa||'',dur:Math.round(VR.dur||0),criado:new Date().toISOString(),autor:(eu&&eu.nome)||''});
+    if(avisar)notificar({titulo:'Novo vídeo',corpo:ti+' — toque para assistir.',url:'./#inicio',cong:''});
+    vidLimpar();VR.msg='Publicado! Já aparece na tela inicial.';rVidAdm();setTimeout(()=>{VR.msg=''},8000)}
+  catch(e){VR.st='ok';VR.err='Não deu para enviar. Verifique a internet e tente de novo.';try{console.warn('vidEnviar',e&&e.message||e)}catch(_){}rVidAdm()}}
+async function vidApagar(id){await db.doc('videos/'+id).delete()}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-vnovo]')){e.preventDefault();vidLimpar();rVidAdm()}
+  else if(t.closest('[data-venv]')){e.preventDefault();vidEnviar()}
+  else if(t.closest('[data-vdel]')){e.preventDefault();const b=t.closest('[data-vdel]');
+    if(!['admin','pastor'].includes(papel))return;
+    if(b.dataset.ok){vidApagar(b.dataset.vdel).then(()=>rVidAdm()).catch(()=>{})}
+    else{b.dataset.ok='1';b.classList.add('cf');b.innerHTML='Apagar?'}}});
+document.addEventListener('change',e=>{if(e.target.id==='viF'&&e.target.files&&e.target.files[0])vidEscolher(e.target.files[0])});
+
 function rRecebidos(){const box=$('#rcL');
   const o=(S.oracoes||[]).flatMap(d=>(d.itens||[]).map(i=>({...i,quem:d.nome,rid:d.id}))).sort((a,b)=>String(b.quando).localeCompare(a.quando));
   const a=(S.ausencias||[]).flatMap(d=>(d.itens||[]).map(i=>({...i,quem:i.nome||d.nome}))).sort((a,b)=>String(b.quando).localeCompare(a.quando));
@@ -2472,7 +2567,7 @@ function rEquipe(){const eq=S.equipe||[];
   $('#feq').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');const papel0=f.elements.papel.value,cong0=f.elements.cong.value;if(papel0==='midia'&&!cong0){m.textContent='Escolha a congregação da Mídia.';return}const o={nome:f.elements.nome.value.trim(),email:f.elements.email.value.trim().toLowerCase(),papel:papel0==='midia'?'lider':papel0,departamento:papel0==='midia'?'Mídia '+cong0:(f.elements.departamento.value||'').trim()};
     try{if(db)await db.collection('equipe').add(o);else S.equipe=[...(S.equipe||[]),{...o,id:'q'+Date.now()}];rEquipe()}catch(_){m.textContent='Não deu certo.'}})}
 
-const ADT={pa:'Palavra do Pastor',av:'Novo aviso',ev:'Novo evento',ba:'Novo banner',es:'Escala',ap:'Para aprovar',ig:'Dados da igreja',eq:'Equipe',dv:'Aparelhos conectados',rc:'Recebidos'};
+const ADT={pa:'Palavra do Pastor',vi:'Enviar vídeo',av:'Novo aviso',ev:'Novo evento',ba:'Novo banner',es:'Escala',ap:'Para aprovar',ig:'Dados da igreja',eq:'Equipe',dv:'Aparelhos conectados',rc:'Recebidos'};
 const DEPS=['Jovens','Louvor','Infantil','Mídia','Recepção','Tesouraria','Missões','Senhoras','Homens','Adolescentes','Secretaria','Diaconia'];
 const DEPI={jovens:'🔥',louvor:'🎵',infantil:'🧸','mídia':'🎥',midia:'🎥','recepção':'🤝',recepcao:'🤝',tesouraria:'💰','missões':'🌎',missoes:'🌎',senhoras:'🌷',homens:'👔',adolescentes:'⚡',secretaria:'📋',diaconia:'🙌'};
 const depIc=d=>DEPI[String(d||'').trim().toLowerCase()]||'⛪';
@@ -2730,7 +2825,7 @@ function rAdmHome(){if(papel==='lider')return rLiderHome();pcMaybe();sgMaybe();c
   const rb=(k,rcf,ic,cor,ti,su,em,n)=>T.includes(k)?`<button data-ad="${k}"${rcf?` data-rcf="${rcf}"`:''} style="--t:${cor}"${n?' class="tem"':''}><span>${IC(ic)}${n?`<i class="bdg">${n}</i>`:''}</span><b>${ti}</b><small>${su}</small><em>${em}</em></button>`:'';
   const rec=rb('ap','','check','#7c3aed','Para aprovar','Cartazes e eventos dos líderes',np?np+' esperando':'Nada esperando',np)+rb('rc','oracao','heart','#e11d48','Orações','Pedidos dos irmãos',oPend?oPend+' sem resposta':'Tudo respondido',oPend)+rb('rc','falta','users','#0f766e','Faltas','Quem não poderá ir',nFal?nFal+(nFal>1?' próximas':' próxima'):'Nenhuma',0)+((papel==='admin'||papel==='pastor')?`<button data-sgl="1" style="--t:#c98a1c"${SG.length?' class="tem"':''}><span>${IC('chat')}${SG.length?`<i class="bdg">${SG.length}</i>`:''}</span><b>Sugestões</b><small>Ideias dos irmãos para o app</small><em>${SG.length?SG.length+(SG.length>1?' para ler':' para ler'):'Nenhuma'}</em></button>`:'');
   $('#admHome').innerHTML=`<div class="ahd"><small>${esc(nm.toUpperCase())}</small><b>O que vamos publicar?</b><span>${papel==='lider'?'O que você enviar passa pela aprovação do pastor.':'Chega na hora no celular dos membros.'}</span><br><i class="selo">${esc((PAPEIS[papel]||{}).nome||papel)}</i></div>${(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste','aprovacao','aprovado'].includes(x.status)).length,pcP=PC.filter(x=>['pronto','aprovacao','aprovado'].includes(x.status)&&(String(x.autor_email).toLowerCase()===pcEu()||(pcSol(x)&&pcAprov()))).length;if(pcAprov()&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz pendentes</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if((papel==='admin'||papel==='pastor')&&VOL.length)p.push(`<button data-voll="1">🤝 <b>${VOL.length}</b> ${VOL.length>1?'querem servir':'quer servir'}</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return `<div class="ares"><small>HOJE</small>${p.length?p.join(''):'<span>✓ Tudo em dia. Nada esperando por você.</span>'}</div>`})()}
-  <div class="ahs">Publicar</div><div class="atl">${t('av','mega','#1546b8','Novo aviso','Recado para os membros',nAv?nAv+' no ar':'Nenhum no ar')}${t('ev','cal','#c48a12','Novo evento','Culto, congresso, festa',nEv?nEv+' próximos':'Nenhum marcado')}${t('es','users','#0f9d7a','Escala','Importar Word, Excel ou PDF',nEs?nEs+' cultos escalados':'Nenhuma publicada')}${t('ba','poster','#b8432f','Banner','Cartaz nos destaques',nBa?nBa+' no ar':'Nenhum no ar')}${t('pa','mic','#c98a1c','Palavra do Pastor','Meditação em áudio (até 3 min)',(()=>{const u=palUlt();return u?'Última: '+palQuando(u.criado):'Nenhuma ainda'})())}${(papel==='pastor'||papel==='admin')?(()=>{const m=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pr=m.filter(x=>x.status==='pronto').length;return `<button data-pcn="1" style="--t:#7c3aed;grid-column:1/-1"><span>${IC('poster')}</span><b>Pedir cartaz</b><small>A Mídia faz e avisa quando ficar pronto</small><em>${pr?pr+(pr>1?' prontos para ver':' pronto para ver'):m.length?m.length+(m.length>1?' pedidos em andamento':' pedido em andamento'):'Nenhum pedido'}</em></button>`})():''}</div>
+  <div class="ahs">Publicar</div><div class="atl">${t('av','mega','#1546b8','Novo aviso','Recado para os membros',nAv?nAv+' no ar':'Nenhum no ar')}${t('ev','cal','#c48a12','Novo evento','Culto, congresso, festa',nEv?nEv+' próximos':'Nenhum marcado')}${t('es','users','#0f9d7a','Escala','Importar Word, Excel ou PDF',nEs?nEs+' cultos escalados':'Nenhuma publicada')}${t('ba','poster','#b8432f','Banner','Cartaz nos destaques',nBa?nBa+' no ar':'Nenhum no ar')}${t('pa','mic','#c98a1c','Palavra do Pastor','Meditação em áudio (até 3 min)',(()=>{const u=palUlt();return u?'Última: '+palQuando(u.criado):'Nenhuma ainda'})())}${t('vi','play','#1546b8','Enviar vídeo','Vídeo curto na tela inicial',(()=>{const u=vidUlt();return u?'Último: '+palQuando(u.criado):'Nenhum ainda'})())}${(papel==='pastor'||papel==='admin')?(()=>{const m=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pr=m.filter(x=>x.status==='pronto').length;return `<button data-pcn="1" style="--t:#7c3aed;grid-column:1/-1"><span>${IC('poster')}</span><b>Pedir cartaz</b><small>A Mídia faz e avisa quando ficar pronto</small><em>${pr?pr+(pr>1?' prontos para ver':' pronto para ver'):m.length?m.length+(m.length>1?' pedidos em andamento':' pedido em andamento'):'Nenhum pedido'}</em></button>`})():''}</div>
   ${rec?`<div class="ahs">Recebidos</div><div class="atl">${rec}</div>`:''}
   ${ls?`<div class="ahs">Configurações</div>`:''}${ls?`<div class="alst">${ls}</div>`:''}`}
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#admin"]'))adTab='home'});
@@ -2745,12 +2840,13 @@ function rAdmin(){
   $('#papelC').innerHTML=Object.entries(PAPEIS).map(([k,v])=>`<button class="chip${k===papel?' on':''}" data-papel="${k}">${v.nome}</button>`).join('');$('#papelInfo').textContent=PAPEIS[papel].info;
   if(adTab!=='home'&&!TABS[papel].includes(adTab))adTab='home';
   {const home=adTab==='home';$('#admHome').hidden=!home;$('#admBack').hidden=home;$('#admT').hidden=home;$('.seg').hidden=true;
-   if(home){pcCar=0;$$('#adm form.adm').forEach(f=>f.hidden=true);['#orsep','#rcL','#apL','#eqL','#dvL','#paL'].forEach(q=>$(q).hidden=true);$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rAdmHome();return}
+   if(home){pcCar=0;$$('#adm form.adm').forEach(f=>f.hidden=true);['#orsep','#rcL','#apL','#eqL','#dvL','#paL','#viL'].forEach(q=>$(q).hidden=true);$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rAdmHome();return}
    $('#admT').textContent=(papel==='lider'&&adTab==='ba')?'Novo cartaz':(ADT[adTab]||'')}
   $$('.seg [data-ad]').forEach(b=>b.hidden=!TABS[papel].includes(b.dataset.ad));
   const np=pend().length;$('#apN').textContent=np?String(np):'';
-  $('#apL').hidden=adTab!=='ap';$('#eqL').hidden=adTab!=='eq';$('#dvL').hidden=adTab!=='dv';$('#paL').hidden=adTab!=='pa';
+  $('#apL').hidden=adTab!=='ap';$('#eqL').hidden=adTab!=='eq';$('#dvL').hidden=adTab!=='dv';$('#paL').hidden=adTab!=='pa';$('#viL').hidden=adTab!=='vi';
   if(adTab==='pa'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rPalAdm();return}
+  if(adTab==='vi'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rVidAdm();return}
   if(adTab==='dv'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rAparelhos();return}
   if(adTab==='ap'||adTab==='eq'){$$('#adm form.adm').forEach(f=>{if(f.id!=='feq')f.hidden=true});$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;$$('.seg [data-ad]').forEach(b=>b.classList.toggle('on',b.dataset.ad===adTab));adTab==='ap'?rAprovar():rEquipe();return}
   $$('.seg [data-ad]').forEach(b=>b.classList.toggle('on',b.dataset.ad===adTab));
@@ -3304,6 +3400,7 @@ render();setTimeout(rPush,1500);
   for(const c of ['oracoes','ausencias','equipe','liberacoes'])db.collection(c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>({...d.data(),id:d.id}));if(cur()==='admin')rAdmin()},()=>{});
   db.collection('avisos').onSnapshot(sn=>{setCol('avisos',sn.docs.map(d=>({...d.data(),id:d.id})));render()},()=>{});
   db.collection('palavras').onSnapshot(sn=>{S.palavras=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');render()},()=>{});
+  db.collection('videos').onSnapshot(sn=>{S.videos=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');render()},()=>{});
   db.collection('meses').onSnapshot(sn=>{S.meses=sn.docs.map(d=>({...d.data(),id:d.id})).map(x=>({...x,id:x.chave||x.id}));render()},()=>{});
   db.doc('config/igreja').onSnapshot(d=>{S.config=d.exists?d.data():null;render()},()=>{});
   let got=0;
