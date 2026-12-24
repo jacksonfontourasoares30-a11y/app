@@ -817,7 +817,7 @@ html body nav a.on svg{width:58px!important;height:38px!important;padding:6px 14
 .app{padding-bottom:122px!important}
 
 /* v165 menu aprovado por Jackson: branco, borda dourada fina, ícones azul-marinho, pílula na cor da congregação */
-html body nav div{background:light-dark(#ffffff,#111a31)!important;border:1.5px solid #d9a52b!important;border-radius:28px!important;box-shadow:0 12px 30px -12px rgb(11 33 96/.35)!important;padding:8px 6px!important;overflow:visible!important}
+html body nav div{background:light-dark(#ffffff,#111a31)!important;border:1.5px solid var(--navc,#d9a52b)!important;border-radius:28px!important;box-shadow:0 12px 30px -12px rgb(11 33 96/.35)!important;padding:8px 6px!important;overflow:visible!important}
 html body nav a{color:light-dark(#122a6e,#cdd9ff)!important;font-weight:800!important}
 html body nav a svg{stroke:light-dark(#122a6e,#cdd9ff)!important;stroke-width:2.4!important;background:none!important;box-shadow:none!important;transform:none!important}
 html body nav a.on{color:light-dark(#122a6e,#ffffff)!important;background:none!important}
@@ -1764,7 +1764,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='166';
+const APPV='167';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
