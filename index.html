@@ -362,6 +362,7 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .fx.ban2 b{font:800 22px/1.2 Archivo,system-ui}
 .fx.ban2 span{font:600 14px Manrope,system-ui;opacity:.9}
 .ft.e{background:light-dark(#fdf3dc,#33270a);color:#c48a12}.ft.u{background:#dc2626;color:#fff}
+.ft.n{background:#f5b301;color:#3a2a00}.fsec{display:flex;gap:10px;align-items:flex-start;margin:10px -16px 0;padding:16px 16px 2px;border-top:8px solid light-dark(#eef1f6,#0c1224)}.fsec:first-child{border-top:0;margin-top:0}.fsec i{width:6px;height:36px;border-radius:3px;background:#f5b301;flex:none}.fsec.sem i{background:#2f6bff}.fsec b{display:block;font:800 19px Archivo,system-ui;color:var(--ink)}.fsec small{display:block;font:600 12.5px Manrope,system-ui;color:var(--mut);margin-top:2px}.fate{padding:0 2px 8px;font:700 12.5px Manrope,system-ui;color:light-dark(#b97d00,#f3c65a)}
 .fi{display:block;width:100%;margin-top:10px;border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer}.fi img,.fi video{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
 .fx{display:block;width:100%;text-align:left;margin-top:10px;border:0;border-radius:16px;padding:13px 14px;background:light-dark(#f4f6fa,#141c33);color:var(--ink);font:600 14px/1.5 Manrope,system-ui;cursor:pointer}
 .fx b{display:block;font:800 15px Archivo,system-ui;margin-bottom:2px}.fx span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
@@ -1778,7 +1779,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='173';
+const APPV='174';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2069,29 +2070,48 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mdl]');if(
   alvo.focus();if(p>=0)alvo.setSelectionRange(p,p+3)});
 /* feed */
 let feedF='all';
-function rFeed(){const box=$('#feed');if(!box)return;const it=[];
-  for(const a of avVis())it.push({t:'aviso',k:String(a.criado||''),a});
-  for(const b of S.banners.filter(x=>!x.evento&&(!x.ate||x.ate>=TODAY)))it.push({t:'cartaz',k:String(b.criado||''),b});
-  const seen=new Set();for(const e of futuros()){const id=e.base||e.id;if(seen.has(id))continue;seen.add(id);if(e.semanal)continue;it.push({t:'evento',k:String(S.eventos.find(x=>x.id===id)?.criado||''),e,id})}
-  it.sort((p,q)=>(q.a&&urgVivo(q.a)?1:0)-(p.a&&urgVivo(p.a)?1:0)||q.k.localeCompare(p.k));
-  let l=it.filter(x=>feedF==='all'||x.t===feedF||(feedF==='aviso'&&x.t==='cartaz')).slice(0,24);
+function rFeed(){const box=$('#feed');if(!box)return;
+  const adm=canEdit&&['admin','pastor'].includes(papel);
+  const saiAte=x=>{const d=x&&(x.ate||x.data);return adm&&d&&/^\d{4}-\d{2}-\d{2}$/.test(d)?`<div class="fate">⏳ fica até ${fmt(d,{day:'2-digit',month:'2-digit'})} · sai sozinho depois</div>`:''};
+  const evById=new Map((S.eventos||[]).map(e=>[String(e.id),e]));
+  const proxSem=new Map();for(const e of futuros())if(e.semanal){const id=String(e.base||e.id);if(!proxSem.has(id))proxSem.set(id,e)}
+  const nov=[],sem=[];
+  for(const a of avVis())nov.push({t:'aviso',k:String(a.criado||''),a});
+  for(const b of S.banners.filter(x=>(!x.ate||x.ate>=TODAY)&&(!x.inicio||x.inicio<=TODAY))){
+    const ev=b.evento?evById.get(String(b.evento)):null;
+    if(ev&&ev.semanal){const px=proxSem.get(String(ev.id));if(px)sem.push({t:'cartaz',k:px.data+(px.hora||''),b,e:px,sem:true})}
+    else if(!b.evento)nov.push({t:'cartaz',k:String(b.criado||''),b})}
+  const seen=new Set(),semBanner=new Set(sem.map(x=>String(x.e.base||x.e.id)));
+  for(const e of futuros()){const id=e.base||e.id;if(seen.has(id))continue;seen.add(id);
+    if(e.semanal){if(!semBanner.has(String(id)))sem.push({t:'evento',k:e.data+(e.hora||''),e,id,sem:true})}
+    else nov.push({t:'evento',k:String(S.eventos.find(x=>x.id===id)?.criado||''),e,id})}
+  nov.sort((p,q)=>(q.a&&urgVivo(q.a)?1:0)-(p.a&&urgVivo(p.a)?1:0)||q.k.localeCompare(p.k));
+  sem.sort((p,q)=>p.k.localeCompare(q.k));
   const vI=(()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%VERS.length})();
-  let h=l.map((x,n)=>{let o='';if(x.t==='aviso'){const a=x.a,u=urgVivo(a);
+  const card=x=>{let o='';
+    if(x.t==='aviso'){const a=x.a,u=urgVivo(a);
       const acg=cCor(a.cong);
       const aig=ehDeIgreja(a.de);
-      o=`<article class="fp"><div class="fh"><span class="fa" style="background:${aig?'#0b2160':(acg||'#0b2160')}">${aig?'<img src="icon-192.png" alt="">':fotoDe(a.de)?`<img src="${fotoDe(a.de)}" alt="">`:esc(inic(a.de||'Liderança'))}</span><div><b>${esc(nomeDe(a.de)||'Liderança')}</b><small>${esc(a.cong&&a.cong!=='Todas'?a.cong:'Todas as congregações')}${quando(a)?' · '+quando(a):''}</small></div>${ehCxl(a)||u?`<span class="ft u">${ehCxl(a)?'CANCELADO':'URGENTE'}</span>`:''}</div>
-      <button class="fx${u?' u':acg?' cg':''}"${acg?` style="--c:${acg}"`:''} data-avid="${esc(a.id)}">${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<span>${esc(a.texto)}</span>${a.video?`<em class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</em>`:''}</button>${hasMedia(a)?`<div class="fi">${media(a,a.titulo||'Aviso')}</div>`:''}<div class="fac"><button data-fwv="${esc(a.id)}">${IC('chat')}Enviar</button></div></article>`}
-    else if(x.t==='cartaz'){const b=x.b,k='b:'+b.id;
-      o=`<article class="fp"><div class="fh"><span class="fa" style="background:#0b2160"><img src="icon-192.png" alt=""></span><div><b>${esc(cfg().nome||'Igreja')}</b><small>Cartaz${b.criado?' · '+quando({criado:b.criado}):''}</small></div><span class="ft c">CARTAZ</span></div>
+      o=`<article class="fp"><div class="fh"><span class="fa" style="background:${aig?'#0b2160':(acg||'#0b2160')}">${aig?'<img src="icon-192.png" alt="">':fotoDe(a.de)?`<img src="${fotoDe(a.de)}" alt="">`:esc(inic(a.de||'Liderança'))}</span><div><b>${esc(nomeDe(a.de)||'Liderança')}</b><small>${esc(a.cong&&a.cong!=='Todas'?a.cong:'Todas as congregações')}${quando(a)?' · '+quando(a):''}</small></div><span class="ft ${ehCxl(a)||u?'u':'n'}">${ehCxl(a)?'CANCELADO':u?'URGENTE':'NOVO'}</span></div>
+      <button class="fx${u?' u':acg?' cg':''}"${acg?` style="--c:${acg}"`:''} data-avid="${esc(a.id)}">${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<span>${esc(a.texto)}</span>${a.video?`<em class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</em>`:''}</button>${hasMedia(a)?`<div class="fi">${media(a,a.titulo||'Aviso')}</div>`:''}<div class="fac"><button data-fwv="${esc(a.id)}">${IC('chat')}Enviar</button></div>${saiAte(a)}</article>`}
+    else if(x.t==='cartaz'){const b=x.b,k='b:'+b.id,cxl=ehCxl(b)||(x.e&&ehCxl(x.e));
+      o=`<article class="fp"><div class="fh"><span class="fa" style="background:#0b2160"><img src="icon-192.png" alt=""></span><div><b>${esc(cfg().nome||'Igreja')}</b><small>Cartaz${b.criado?' · '+quando({criado:b.criado}):''}</small></div><span class="ft ${cxl?'u':x.sem?'':'n'}">${cxl?'CANCELADO':x.sem?'TODA SEMANA':'NOVO'}</span></div>
       ${hasMedia(b)?`<button class="fi" data-cartaz="${esc(b.id)}">${media(b,b.titulo||'Cartaz')}</button>`:`<button class="fx ban2" data-cartaz="${esc(b.id)}" style="background:linear-gradient(140deg,${okCol(b.cor)},#111a31)"><b>${esc(b.titulo||'')}</b>${b.sub?`<span>${esc(b.sub)}</span>`:''}</button>`}
       ${b.titulo||b.sub?`<div class="fcap"><b>${esc(b.titulo||'')}</b>${b.sub?`<span>${esc(b.sub)}</span>`:''}</div>`:''}
-      <div class="fac">${amBtn(k)}<button data-fwb="${esc(b.id)}">${IC('chat')}Enviar</button></div></article>`}
-    else{const e=x.e,cg=e.cong&&e.cong!=='Todas'?e.cong:'',k='e:'+x.id;
-      o=`<article class="fp"><div class="fh"><span class="fa" style="background:${cg?ccol(cg):'#0b2160'}">${cg?esc(inic(cg)):'<img src="icon-192.png" alt="">'}</span><div><b>${cg?'Congregação '+esc(cg):esc(cfg().nome)}</b><small>Evento · ${cap(fmt(e.data,{weekday:'short',day:'numeric',month:'short'}))}${e.hora?' · '+esc(e.hora):''}</small></div><span class="ft e">EVENTO</span></div>
-      ${hasMedia(e)?`<button class="fi" data-ev="${esc(x.id)}" data-dt="${esc(e.data)}">${media(e,e.titulo)}</button>`:`<button class="fx ev" data-ev="${esc(x.id)}" data-dt="${esc(e.data)}" style="--c:${cg?ccol(cg):'#1546b8'}"><small>${cap(fmt(e.data,{weekday:'long',day:'numeric',month:'long'}))}${e.hora?' · '+esc(e.hora):''}</small><b>${esc(e.titulo)}</b>${e.local?`<span>${esc(e.local)}</span>`:''}</button>`}
-      <div class="fac">${amBtn(k)}<a href="${gcal(e.titulo,e.data,e.hora,e.local,e.desc,e.semanal)}" target="_blank" rel="noopener">${IC('cal')}Agenda</a><button data-fwa="${esc(x.id)}" data-dt="${esc(e.data)}">${IC('chat')}Enviar</button></div></article>`}
-    if(n===1&&feedF==='all')o+=`<article class="fp"><div class="vers"><small>VERSÍCULO DO DIA</small><q>${esc(VERS[vI][0])}</q><b>${esc(VERS[vI][1])}</b><button data-vshare="1">${IC('share')}Compartilhar</button></div></article>`;
-    return o}).join('');
+      <div class="fac">${amBtn(k)}<button data-fwb="${esc(b.id)}">${IC('chat')}Enviar</button></div>${x.sem?'':saiAte(b)}</article>`}
+    else{const e=x.e,cg=e.cong&&e.cong!=='Todas'?e.cong:'',k='e:'+x.id,cxl=ehCxl(e);
+      o=`<article class="fp"><div class="fh"><span class="fa" style="background:${cg?ccol(cg):'#0b2160'}">${cg?esc(inic(cg)):'<img src="icon-192.png" alt="">'}</span><div><b>${cg?'Congregação '+esc(cg):esc(cfg().nome)}</b><small>${x.sem?cap(todosOs(toD(e.data).getDay())):'Evento · '+cap(fmt(e.data,{weekday:'short',day:'numeric',month:'short'}))}${e.hora?' · '+esc(e.hora):''}</small></div><span class="ft ${cxl?'u':x.sem?'':'n'}">${cxl?'CANCELADO':x.sem?'TODA SEMANA':'NOVO'}</span></div>
+      ${hasMedia(e)?`<button class="fi" data-ev="${esc(x.id)}" data-dt="${esc(e.data)}">${media(e,e.titulo)}</button>`:`<button class="fx ev" data-ev="${esc(x.id)}" data-dt="${esc(e.data)}" style="--c:${cg?ccol(cg):'#1546b8'}"><small>${cap(x.sem?todosOs(toD(e.data).getDay()):fmt(e.data,{weekday:'long',day:'numeric',month:'long'}))}${e.hora?' · '+esc(e.hora):''}</small><b>${esc(e.titulo)}</b>${e.local?`<span>${esc(e.local)}</span>`:''}</button>`}
+      <div class="fac">${amBtn(k)}<a href="${gcal(e.titulo,e.data,e.hora,e.local,e.desc,e.semanal)}" target="_blank" rel="noopener">${IC('cal')}Agenda</a><button data-fwa="${esc(x.id)}" data-dt="${esc(e.data)}">${IC('chat')}Enviar</button></div>${x.sem?'':saiAte(e)}</article>`}
+    return o};
+  const novF=(feedF==='all'?nov:feedF==='aviso'?nov.filter(x=>x.t==='aviso'||x.t==='cartaz'):nov.filter(x=>x.t==='evento')).slice(0,24);
+  const semF=(feedF==='aviso'?[]:sem).slice(0,24);
+  let h='';
+  if(novF.length){h+=`<div class="fsec"><i></i><div><b>Novidades</b><small>Avisos e eventos novos${adm?' · saem sozinhos na data':''}</small></div></div>`;
+    const cards=novF.map(card);
+    if(feedF==='all')cards.splice(Math.min(2,cards.length),0,`<article class="fp"><div class="vers"><small>VERSÍCULO DO DIA</small><q>${esc(VERS[vI][0])}</q><b>${esc(VERS[vI][1])}</b><button data-vshare="1">${IC('share')}Compartilhar</button></div></article>`);
+    h+=cards.join('')}
+  if(semF.length)h+=`<div class="fsec sem"><i></i><div><b>Cultos da semana</b><small>Fixos · se repetem toda semana</small></div></div>`+semF.map(card).join('');
   box.innerHTML=h||`<div class="empty">${feedF==='aviso'?'Nenhum aviso no momento.':feedF==='evento'?'Nenhum evento marcado.':'As novidades da igreja aparecem aqui.'}</div>`;
   $$('#ftabs button').forEach(b=>b.classList.toggle('on',b.dataset.ff===feedF))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ff],[data-fwa],[data-fwb],[data-fwv]');if(!b)return;
