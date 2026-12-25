@@ -1778,7 +1778,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='171';
+const APPV='172';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2494,7 +2494,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vplay]');i
   const vd=el.querySelector('video');if(vd)vd.play().catch(()=>{})});
 /* liderança */
 const VR={file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:'',msg:''};
-function vidLimpar(){if(VR.url)URL.revokeObjectURL(VR.url);Object.assign(VR,{file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:''})}
+function vidLimpar(){if(VR.url)URL.revokeObjectURL(VR.url);Object.assign(VR,{file:null,url:'',urlPub:'',capa:'',dur:0,st:'idle',prog:0,err:''})}
 function vidMeta(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const vd=document.createElement('video');
   vd.muted=true;vd.playsInline=true;vd.preload='metadata';vd.src=u;
   const fim=v=>{try{vd.removeAttribute('src');vd.load()}catch(_){}URL.revokeObjectURL(u);ok(v)};
@@ -2527,7 +2527,13 @@ function rVidAdm(){const box=$('#viL');if(!box)return;const L=vidList();
   <label class="ck"><input type="checkbox" name="vav" ${avOn?'checked':''}> Avisar os membros com notificação</label>
   <button class="pbtn${VR.st==='ok'?'':' off'}" data-venv="1" ${VR.st==='ok'?'':'disabled'}>${VR.st==='env'?'Enviando…':'Publicar vídeo'}</button><div class="msg" id="viM">${VR.msg?esc(VR.msg):''}</div></div></div>
   <div class="h2" style="margin-top:18px">Enviados</div><div class="card pls">${lst}</div>`}
-function vidUpload(file){return new Promise((ok,no)=>{const fd=new FormData();fd.append('file',file);
+function vidTipo(file){const t=(file.type||'').toLowerCase();if(/^video\//.test(t))return t;
+  const ext=((file.name||'').split('.').pop()||'').toLowerCase();
+  return {mp4:'video/mp4',m4v:'video/x-m4v',mov:'video/quicktime',webm:'video/webm'}[ext]||'video/mp4'}
+function vidUpload(file){return new Promise((ok,no)=>{const fd=new FormData();
+  /* arquivo salvo do WhatsApp pode vir sem tipo no celular: reembrulha com o tipo certo, senão o servidor recusa */
+  const blob=file.type===vidTipo(file)?file:new Blob([file],{type:vidTipo(file)});
+  fd.append('file',blob,file.name||'video.mp4');
   const xhr=new XMLHttpRequest();xhr.open('POST',VID_UP);
   xhr.upload.onprogress=e=>{if(e.lengthComputable){VR.prog=Math.round(e.loaded/e.total*100);const bar=document.querySelector('#viL .vprog i');if(bar)bar.style.width=VR.prog+'%';const tx=document.querySelector('#viL .vprog+.lim');if(tx)tx.textContent='Enviando… '+VR.prog+'%'}};
   xhr.onload=()=>{let j=null;try{j=JSON.parse(xhr.responseText)}catch(_){}
@@ -2539,11 +2545,11 @@ async function vidEnviar(){if(!VR.file||VR.st!=='ok')return;
   const box=$('#viL');const ti=(box.querySelector('[name=vti]').value||'').trim().slice(0,70)||'Vídeo da igreja';
   const avisar=box.querySelector('[name=vav]').checked;
   VR.st='env';VR.prog=0;VR.err='';VR.msg='';rVidAdm();
-  try{const url=await vidUpload(VR.file);
+  try{const url=VR.urlPub||await vidUpload(VR.file);VR.urlPub=url;
     await db.collection('videos').add({titulo:ti,url,capa:VR.capa||'',dur:Math.round(VR.dur||0),criado:new Date().toISOString(),autor:(eu&&eu.nome)||''});
     if(avisar)notificar({titulo:'Novo vídeo',corpo:ti+' — toque para assistir.',url:'./#inicio',cong:''});
     vidLimpar();VR.msg='Publicado! Já aparece na tela inicial.';rVidAdm();setTimeout(()=>{VR.msg=''},8000)}
-  catch(e){VR.st='ok';VR.err='Não deu para enviar. Verifique a internet e tente de novo.';try{console.warn('vidEnviar',e&&e.message||e)}catch(_){}rVidAdm()}}
+  catch(e){VR.st='ok';VR.err=VR.urlPub?'O vídeo subiu, mas não deu para publicar. Toque em Publicar vídeo de novo.':'Não deu para enviar ('+((e&&e.message)||'rede')+'). Verifique a internet e tente de novo.';try{console.warn('vidEnviar',e&&e.message||e)}catch(_){}rVidAdm()}}
 async function vidApagar(id){await db.doc('videos/'+id).delete()}
 document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-vnovo]')){e.preventDefault();vidLimpar();rVidAdm()}
