@@ -1778,7 +1778,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='172';
+const APPV='173';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2546,7 +2546,8 @@ async function vidEnviar(){if(!VR.file||VR.st!=='ok')return;
   const avisar=box.querySelector('[name=vav]').checked;
   VR.st='env';VR.prog=0;VR.err='';VR.msg='';rVidAdm();
   try{const url=VR.urlPub||await vidUpload(VR.file);VR.urlPub=url;
-    await db.collection('videos').add({titulo:ti,url,capa:VR.capa||'',dur:Math.round(VR.dur||0),criado:new Date().toISOString(),autor:(eu&&eu.nome)||''});
+    const reg={titulo:ti,url,capa:VR.capa||'',dur:Math.round(VR.dur||0),criado:new Date().toISOString(),autor:(eu&&eu.nome)||''};
+    try{await db.collection('videos').add(reg)}catch(_){await db.collection('palavras').add({...reg,video:1})}
     if(avisar)notificar({titulo:'Novo vídeo',corpo:ti+' — toque para assistir.',url:'./#inicio',cong:''});
     vidLimpar();VR.msg='Publicado! Já aparece na tela inicial.';rVidAdm();setTimeout(()=>{VR.msg=''},8000)}
   catch(e){VR.st='ok';VR.err=VR.urlPub?'O vídeo subiu, mas não deu para publicar. Toque em Publicar vídeo de novo.':'Não deu para enviar ('+((e&&e.message)||'rede')+'). Verifique a internet e tente de novo.';try{console.warn('vidEnviar',e&&e.message||e)}catch(_){}rVidAdm()}}
@@ -3412,8 +3413,9 @@ render();setTimeout(rPush,1500);
   const timer=setTimeout(()=>{loaded=true;render();$('#aviso').textContent='Não foi possível carregar os dados agora. Verifique a conexão.'},12000);
   for(const c of ['oracoes','ausencias','equipe','liberacoes'])db.collection(c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>({...d.data(),id:d.id}));if(cur()==='admin')rAdmin()},()=>{});
   db.collection('avisos').onSnapshot(sn=>{setCol('avisos',sn.docs.map(d=>({...d.data(),id:d.id})));render()},()=>{});
-  db.collection('palavras').onSnapshot(sn=>{S.palavras=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');render()},()=>{});
-  db.collection('videos').onSnapshot(sn=>{S.videos=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');render()},()=>{});
+  let vidA=[],vidB=[];const vidMerge=()=>{const m=new Map();[...vidA,...vidB].forEach(x=>m.set(String(x.id),x));S.videos=[...m.values()]};
+  db.collection('palavras').onSnapshot(sn=>{const all=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');S.palavras=all.filter(x=>!x.video);vidB=all.filter(x=>x.video&&x.url);vidMerge();render()},()=>{});
+  db.collection('videos').onSnapshot(sn=>{vidA=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');vidMerge();render()},()=>{});
   db.collection('meses').onSnapshot(sn=>{S.meses=sn.docs.map(d=>({...d.data(),id:d.id})).map(x=>({...x,id:x.chave||x.id}));render()},()=>{});
   db.doc('config/igreja').onSnapshot(d=>{S.config=d.exists?d.data():null;render()},()=>{});
   let got=0;
