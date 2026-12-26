@@ -885,6 +885,14 @@ html body nav a.on svg{background:linear-gradient(135deg,color-mix(in srgb,var(-
 #hero .cxnx{grid-column:1/-1;width:100%}
 .cxprox{margin-top:8px;text-align:center;color:#1546b8;font:700 13px Manrope,system-ui}
 #hero[data-cxl="1"] .cxbadge{display:none}
+
+/* v183: barra de menu alinhada, mais fina, bolinha na Agenda */
+html body nav a{min-height:54px!important;gap:2px!important}
+html body nav div{padding:5px 6px!important}
+html body nav div a.on svg{margin:-12px 0 0!important}
+nav a[data-v=agenda]{position:relative}
+nav .agdot{position:absolute;top:6px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:#e11d48;box-shadow:0 0 0 2px light-dark(#fff,#111a31);z-index:1}
+nav .agdot[hidden],nav a.on .agdot{display:none}
 </style>
 </head>
 <body>
@@ -1138,7 +1146,7 @@ html body nav a.on svg{background:linear-gradient(135deg,color-mix(in srgb,var(-
 <div id="offl" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 4.2-2.5M12 8a14 14 0 0 1 10 4M2 8.8a14 14 0 0 1 4.6-2.7M12 20h.01"/></svg>Sem internet · mostrando o que já estava salvo</div>
 <nav><div>
   <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
-  <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+  <a href="#agenda" data-v="agenda"><i class="agdot" id="agDot" hidden></i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
   <a href="#escalas" data-v="escalas"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Escalas</a>
   <a href="#mais" data-v="mais"><i class="mbdg" id="maisBdg" hidden></i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Mais</a>
 </div></nav>
@@ -1828,7 +1836,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='182';
+const APPV='183';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -1980,6 +1988,9 @@ function maisConta(){let p='';try{p=(eu&&eu.papel)||''}catch(_){}if(!p)return 0;
     if(['admin','pastor'].includes(p))n+=(typeof PC!=='undefined'?PC:[]).filter(x=>['novo','ajuste'].includes(x.status)).length;
     n+=minhasProntas}catch(_){}
   return n}
+function agDotUpd(v){const d=document.getElementById('agDot');if(!d)return;let vis='';try{vis=localStorage.getItem('agVisto')||''}catch(_){}
+  if(v==='agenda'){try{localStorage.setItem('agVisto',TODAY)}catch(_){}vis=TODAY}
+  d.hidden=vis===TODAY||!futuros().some(e=>e.data===TODAY&&!ehCxl(e))}
 function maisBadge(){const b=document.getElementById('maisBdg');if(!b)return;try{pcMaybe();sgMaybe();volMaybe()}catch(_){}const n=maisConta();b.hidden=!n;b.textContent=n>9?'9+':String(n)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pcCar=0;sgCar=0;setTimeout(maisBadge,300)}});
 
@@ -3142,7 +3153,7 @@ function rHead(){try{rCongCard();visConvite();{const he=document.getElementById(
   $('#cnome').textContent=cong||'Todas';{const mc=$('#mcg');if(mc)mc.innerHTML=`<span>📍 ${localStorage.getItem('visitante')==='1'?'Visitante':('Minha: <b>'+esc(congAv||'Todas')+'</b>')}</span><i>${PEN}</i>`;const cb=$('#cbtn');if(cb){const outra=ncg(cong)!==ncg(congAv);cb.classList.toggle('vendo',outra);cb.innerHTML=outra?`<span>Vendo: <b>${esc(cong||'Todas')}</b></span><i class="cbx" data-cong="${esc(congAv)}" role="button" aria-label="Voltar para a minha">✕</i>`:'<span>Ver outra agenda</span><svg class="ic chev"><use href="#i-down"/></svg>'}}setCapa();const hh=new Date().getHours();{const g=hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite';const ws=me.trim().split(/\s+/).filter(w=>w.length>2&&!/^(pr|pb|dc|ev|pra|irm[aã]?|miss)\.?$/i.test(w));const nm=ws[0]?ws[0][0].toUpperCase()+ws[0].slice(1).toLowerCase():'';$('#hi').innerHTML=esc(nm?`${g}, ${nm}!`:g+'!')+`<button class="hiEd" data-nome="1" aria-label="Mudar meu nome">${PEN}</button>`}$('#hoje').textContent=cap(now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
   $$('.selC').forEach(sl=>{const v0=sl.value;sl.innerHTML=(sl.dataset.all?['Todas',...c.congs]:c.congs).map(x=>`<option>${esc(x)}</option>`).join('');if(v0&&[...sl.options].some(o=>o.value===v0))sl.value=v0});
   const f=$('#fig');if(f.hidden||!f.dataset.filled){f.elements.fotos.value=JSON.stringify(c.fotos||{});rFotL();f.elements.nome.value=c.nome;f.elements.aoVivo.value=c.aoVivo||'';f.elements.congs.value=c.congs.join('\n');f.elements.info.value=Object.entries(c.info||{}).map(([k,v])=>[k,v.end||'',v.resp||''].join('; ')).join('\n');f.elements.codigo.value=c.codigo||'';if(f.elements.grupos)f.elements.grupos.value=(Array.isArray(c.grupos)&&c.grupos.length?c.grupos:GDEF).join('\n');f.elements.deps.value=(Array.isArray(c.deps)?c.deps:[]).map(d=>[d.nome,d.lid||'',d.onde||'',d.tel||''].filter((x,i,a)=>i<3||x).join('; ')).join('\n');f.elements.prog.value=(c.prog||[]).map(x=>[x.cong,DN[x.dia],x.hora,x.nome].join('; ')).join('\n');f.dataset.filled='1'}}
-function render(){try{gateVer()}catch(_){}try{orParaUpd()}catch(_){}if(loaded)hideSplash();try{rHead()}catch(_){}try{orcUpd()}catch(_){}try{rBadge()}catch(_){}const v=cur();$('.app').classList.toggle('home',v==='inicio');$$('main section').forEach(s=>s.classList.toggle('on',s.id===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='mais'&&['igreja','programacao','oracao','admin','avisos','eventos','calendario'].includes(v))));R[v]()}
+function render(){try{gateVer()}catch(_){}try{orParaUpd()}catch(_){}if(loaded)hideSplash();try{rHead()}catch(_){}try{orcUpd()}catch(_){}try{rBadge()}catch(_){}const v=cur();$('.app').classList.toggle('home',v==='inicio');$$('main section').forEach(s=>s.classList.toggle('on',s.id===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='mais'&&['igreja','programacao','oracao','admin','avisos','eventos','calendario'].includes(v))));try{agDotUpd(v)}catch(_){}R[v]()}
 addEventListener('hashchange',()=>{$('#modal').classList.remove('on');render();scrollTo(0,0)});
 
 function openEv(id,dt){const b0=S.eventos.find(x=>x.id===id);if(!b0)return;const b=comLocal(b0);const e=dt?{...b,data:dt}:b;
