@@ -893,6 +893,9 @@ html body nav div a.on svg{margin:-12px 0 0!important}
 nav a[data-v=agenda]{position:relative}
 nav .agdot{position:absolute;top:6px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:#e11d48;box-shadow:0 0 0 2px light-dark(#fff,#111a31);z-index:1}
 nav .agdot[hidden],nav a.on .agdot{display:none}
+
+/* v184: faixa azul das telas internas na cor da congregação escolhida */
+html body #mais .ph,html body #agenda .agh,html body #escalas .ph{background:linear-gradient(180deg,var(--cdk,#081a4d) 0%,color-mix(in srgb,var(--ccl,#1747c9) 38%,var(--cdk,#0b2160)) 100%)!important}
 </style>
 </head>
 <body>
@@ -1836,7 +1839,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='183';
+const APPV='184';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3136,6 +3139,7 @@ function setCapa(){const w=$('.hwrap');if(!w)return;const c=cfg(),inf=infoK(c.in
     const d=document.createElement('div');d.className='hbg'+(inf.foto?' zoom':'');
     d.style.setProperty('--ov',inf.foto?`linear-gradient(170deg,rgba(${dk},.9) 0%,rgba(${dk},.7) 38%,rgba(${rgb},.5) 100%)`:`radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.14),transparent 55%),linear-gradient(160deg,rgb(${dk}) 0%,rgba(${rgb},1) 135%)`);d.style.setProperty('--img',inf.foto?`url("${inf.foto}")`:'none');
     w.prepend(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')))}
+  try{const rs=document.documentElement.style;if(cong){const col=ccol(cong),dk=CDK[cong]||CDKN[ncg(cong)]||'10,30,90';rs.setProperty('--cdk','rgb('+dk+')');rs.setProperty('--ccl',col)}else{rs.removeProperty('--cdk');rs.removeProperty('--ccl')}const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=cong?'rgb('+(CDK[cong]||CDKN[ncg(cong)]||'10,30,90')+')':'#0b2160'}catch(_){}
   old.forEach(o=>{o.classList.remove('on');setTimeout(()=>o.remove(),800)})}
 
 function rCongCard(){const box=document.getElementById('congCard');if(!box)return;const nome=cong||congAv;if(!nome){box.innerHTML='';return}
