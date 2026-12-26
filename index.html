@@ -859,6 +859,15 @@ html body nav a.on svg{background:linear-gradient(135deg,color-mix(in srgb,var(-
 .vidn .vti{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;color:#fff;text-align:left}
 .vidn .vti b{display:block;font:800 21px/1.15 Archivo,Manrope,system-ui;text-shadow:0 2px 10px #0009}
 .vidn .vti small{display:block;margin-top:5px;font:700 13px Manrope,system-ui;opacity:.92}
+
+/* v180: capa do YouTube nos avisos */
+.ytc{position:relative;display:block;margin-top:12px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer;text-align:left}
+.ytc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ytc .ytg{position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#000b 100%)}
+.ytc .ytt{position:absolute;left:10px;top:10px;background:#ff0033;color:#fff;font:800 11.5px Manrope,system-ui;padding:5px 10px;border-radius:99px;letter-spacing:.04em}
+.ytc .ytp{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#ff0033;display:grid;place-items:center;box-shadow:0 8px 24px #0008}
+.ytc .ytp:after{content:'';border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.ytc .ytx{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font:700 13px Manrope,system-ui;text-shadow:0 1px 6px #0008}
 </style>
 </head>
 <body>
@@ -1802,7 +1811,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='179';
+const APPV='180';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2116,7 +2125,7 @@ function rFeed(){const box=$('#feed');if(!box)return;
       const acg=cCor(a.cong);
       const aig=ehDeIgreja(a.de);
       o=`<article class="fp"><div class="fh"><span class="fa" style="background:${aig?'#0b2160':(acg||'#0b2160')}">${aig?'<img src="icon-192.png" alt="">':fotoDe(a.de)?`<img src="${fotoDe(a.de)}" alt="">`:esc(inic(a.de||'Liderança'))}</span><div><b>${esc(nomeDe(a.de)||'Liderança')}</b><small>${esc(a.cong&&a.cong!=='Todas'?a.cong:'Todas as congregações')}${quando(a)?' · '+quando(a):''}</small></div><span class="ft ${ehCxl(a)||u?'u':'n'}">${ehCxl(a)?'CANCELADO':u?'URGENTE':'NOVO'}</span></div>
-      <button class="fx${u?' u':acg?' cg':''}"${acg?` style="--c:${acg}"`:''} data-avid="${esc(a.id)}">${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<span>${esc(a.texto)}</span>${a.video?`<em class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</em>`:''}</button>${hasMedia(a)?`<div class="fi">${media(a,a.titulo||'Aviso')}</div>`:''}<div class="fac"><button data-fwv="${esc(a.id)}">${IC('chat')}Enviar</button></div>${saiAte(a)}</article>`}
+      <button class="fx${u?' u':acg?' cg':''}"${acg?` style="--c:${acg}"`:''} data-avid="${esc(a.id)}">${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<span>${esc(a.texto)}</span>${a.video?(ytCard(a.video)||`<em class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</em>`):''}</button>${hasMedia(a)?`<div class="fi">${media(a,a.titulo||'Aviso')}</div>`:''}<div class="fac"><button data-fwv="${esc(a.id)}">${IC('chat')}Enviar</button></div>${saiAte(a)}</article>`}
     else if(x.t==='cartaz'){const b=x.b,k='b:'+b.id,cxl=ehCxl(b)||(x.e&&ehCxl(x.e));
       o=`<article class="fp"><div class="fh"><span class="fa" style="background:#0b2160"><img src="icon-192.png" alt=""></span><div><b>${esc(cfg().nome||'Igreja')}</b><small>Cartaz${b.criado?' · '+quando({criado:b.criado}):''}</small></div><span class="ft ${cxl?'u':x.sem?'':'n'}">${cxl?'CANCELADO':x.sem?'TODA SEMANA':'NOVO'}</span></div>
       ${hasMedia(b)?`<button class="fi" data-cartaz="${esc(b.id)}">${media(b,b.titulo||'Cartaz')}</button>`:`<button class="fx ban2" data-cartaz="${esc(b.id)}" style="background:linear-gradient(140deg,${okCol(b.cor)},#111a31)"><b>${esc(b.titulo||'')}</b>${b.sub?`<span>${esc(b.sub)}</span>`:''}</button>`}
@@ -2325,7 +2334,7 @@ function rUrg(){const box=$('#urg');if(!box)return;const l=avVis().filter(a=>urg
   box.innerHTML=l.map(a=>`<div class="urg" role="alert"><span class="ui">!</span><div style="flex:1;min-width:0"><small>URGENTE · ${esc(String(nomeDe(a.de)||'Liderança').toUpperCase())}${!cong&&a.cong&&a.cong!=='Todas'?' · '+esc(a.cong.toUpperCase()):''}</small>${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<p>${esc(String(a.texto).slice(0,220))}</p><button class="ok" data-urgok="${esc(a.id)}">Entendi</button></div></div>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-urgok]');if(!b)return;urgOk.add(b.dataset.urgok);try{localStorage.setItem('urgOk',JSON.stringify([...urgOk].slice(-100)))}catch(_){}marcar([b.dataset.urgok]);rUrg()});
 const quando=a=>{if(!a.criado)return'';const d=new Date(a.criado),h=Math.round((Date.now()-d)/36e5);return h<1?'agora':h<24?'há '+h+'h':d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})};
-const avCard=(a,full)=>`<button class="av-card${full?' full':''}${urgVivo(a)?' urgente':''}${lidos.has(a.id)?'':' new'}" data-avid="${esc(a.id)}"><div class="av-top">${IC('mega')}${esc(nomeDe(a.de)||'Liderança')}${a.fixo?'<b class="pin">Fixado</b>':''}<span>${quando(a)}</span></div>${a.titulo?`<h4>${esc(a.titulo)}</h4>`:''}<p>${esc(a.texto)}</p>${a.video?`<span class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</span>`:''}${full&&hasMedia(a)?media(a,a.titulo||'Aviso'):''}${full&&!cong&&a.cong&&a.cong!=='Todas'?`<div style="margin-top:8px;font-size:13px;color:var(--mut);font-weight:600">Para: ${esc(a.cong)}</div>`:''}</button>`;
+const avCard=(a,full)=>`<button class="av-card${full?' full':''}${urgVivo(a)?' urgente':''}${lidos.has(a.id)?'':' new'}" data-avid="${esc(a.id)}"><div class="av-top">${IC('mega')}${esc(nomeDe(a.de)||'Liderança')}${a.fixo?'<b class="pin">Fixado</b>':''}<span>${quando(a)}</span></div>${a.titulo?`<h4>${esc(a.titulo)}</h4>`:''}<p>${esc(a.texto)}</p>${a.video?(ytCard(a.video)||`<span class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</span>`):''}${full&&hasMedia(a)?media(a,a.titulo||'Aviso'):''}${full&&!cong&&a.cong&&a.cong!=='Todas'?`<div style="margin-top:8px;font-size:13px;color:var(--mut);font-weight:600">Para: ${esc(a.cong)}</div>`:''}</button>`;
 function rBadge(){const pcN=(eu&&eu.papel)?(typeof PC!=='undefined'?PC:[]).filter(x=>['novo','ajuste','pronto','aprovacao','aprovado'].includes(x.status)).length:0;const n=avVis().filter(a=>!lidos.has(a.id)).length+pcN;$('#badge').textContent=n?String(n>9?'9+':n):'';try{maisBadge()}catch(_){}}
 function marcar(ids){let ch=false;ids.forEach(i=>{if(!lidos.has(i)){lidos.add(i);ch=true}});if(ch){try{localStorage.setItem('avLidos',JSON.stringify([...lidos].slice(-300)))}catch(_){}}rBadge()}
 function rAvisos(){if(!loaded){$('#avL').innerHTML=SK(3);return}try{pcMaybe()}catch(_){}const l=avVis();const pcs=(eu&&eu.papel&&typeof PC!=='undefined')?PC.filter(x=>['novo','ajuste','pronto'].includes(x.status)):[];const pcHtml=pcs.map(x=>{const d=x.dados||{};const st=x.status==='pronto'?'Cartaz pronto para ver':x.status==='ajuste'?'Pedido de ajuste':'Pedido de cartaz pendente';return '<button class="av-card new" data-pcl="1"><div class="av-top">'+IC('poster')+'Pedidos de cartaz</div><h4>'+esc(d.titulo||'Cartaz')+'</h4><p>'+st+(d.cong?' · '+esc(d.cong):'')+(d.prazo?' · prazo '+esc(pcDM(d.prazo)):'')+'</p></button>'}).join('');$('#avL').innerHTML=(pcHtml+l.map(a=>avCard(a,true)).join(''))||'<div class="empty">Nenhum aviso no momento.</div>';setTimeout(()=>marcar(l.map(a=>a.id)),1500)}
@@ -3296,6 +3305,12 @@ function pubEm(fd){if(String(fd.get('qpub')||'')!=='dep')return'';
  if(sel){sel.addEventListener('change',sinc);f.elements.pubD.addEventListener('input',val);f.elements.pubH.addEventListener('input',val);
    f.addEventListener('reset',()=>setTimeout(sinc,0))}}
 const ytL=u=>/^https:\/\/[^\s"'<>]+$/.test(u)?u:'';
+/* v180: link do YouTube vira capa com play (a capa vem do próprio YouTube, não ocupa espaço) */
+const ytId=u=>{try{const x=new URL(String(u||''));const h=x.hostname.replace(/^(www|m|music)\./,'');let id='';
+  if(h==='youtu.be')id=x.pathname.slice(1).split('/')[0];
+  else if(h==='youtube.com'||h==='youtube-nocookie.com'){id=x.searchParams.get('v')||'';if(!id){const m=x.pathname.match(/^\/(?:shorts|live|embed)\/([^/?#]+)/);if(m)id=m[1]}}
+  return /^[\w-]{11}$/.test(id)?id:''}catch(_){return ''}};
+const ytCard=u=>{const id=ytId(u);if(!id)return '';return `<span class="ytc" data-vurl="${esc(u)}" role="link" aria-label="Assistir no YouTube"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><span class="ytg"></span><span class="ytt">▶ YOUTUBE</span><span class="ytp"></span><span class="ytx">Toque para assistir no YouTube</span></span>`};
 document.addEventListener('change',e=>{const i=e.target;if(i.name!=='img'||!i.files||!i.files[0]||!/^video\//.test(i.files[0].type))return;i.value='';const m=i.form&&i.form.querySelector('.msg');if(m)m.textContent='Vídeos não são enviados pelo app. Publique no YouTube e cole o link no campo "Link do vídeo".'});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-vurl]');if(!t)return;e.preventDefault();e.stopPropagation();if(/^https:\/\//.test(t.dataset.vurl))open(t.dataset.vurl,'_blank','noopener')},true);
 {const fe=$('#fev');let touched=false;fe.elements.bannerAte.addEventListener('input',()=>touched=true);fe.elements.data.addEventListener('input',()=>{if(!touched&&!fe.elements.semanal.checked)fe.elements.bannerAte.value=fe.elements.data.value});fe.elements.semanal.addEventListener('change',()=>{if(!touched)fe.elements.bannerAte.value=fe.elements.semanal.checked?'':fe.elements.data.value});fe.addEventListener('reset',()=>touched=false)}
