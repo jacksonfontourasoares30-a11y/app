@@ -1780,7 +1780,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='176';
+const APPV='177';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2196,7 +2196,7 @@ function rAgBusca(){const q=ncg(($('#agQ')||{}).value||''),R=$('#agR');if(!R)ret
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='agQ')rAgBusca()});
 /* ===== compartilhar: liderança manda tudo (com imagem); membro manda uma chamada para o app ===== */
 const APPURL='https://adcarlosbarbosa.github.io';
-const ehLid=()=>{try{return !!(canEdit&&(papel==='admin'||papel==='pastor'))}catch(_){return false}};
+const ehLid=()=>{try{return !!canEdit}catch(_){return false}}; /* toda a equipe (líder, dirigente, mídia, pastor, admin) compartilha com o cartaz */
 const chamada=t=>`Tem novidade na ${cfg().nome}: *${t}* 🙏\nVeja no app da igreja: ${APPURL}`;
 async function shareSm(o,full,t){if(!ehLid())return compartilhar(chamada(t));
   full=full+'\n'+APPURL;const src=o&&hasMedia(o)&&!/video/.test(String(o.mtype||''))?srcOf(o):'';
