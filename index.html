@@ -1828,7 +1828,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='181';
+const APPV='182';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2539,7 +2539,7 @@ document.addEventListener('change',e=>{if(e.target.id==='paF'&&e.target.files&&e
 
 /* ===== Vídeo curto (administrador e pastor) — arquivo no R2, capinha leve na inicial ===== */
 const VID_UP='https://videos-igreja-upload.jacksonfontourasoares30.workers.dev/upload';
-const VID_DIAS=9,VID_MAXMB=300,VID_MAXSEG=600;
+const VID_DIAS=9,VID_MAXMB=50,VID_MAXSEG=600;
 const okVidUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
 const vidList=()=>[...(S.videos||[])].filter(x=>okVidUrl(x.url)).sort((a,b)=>String(b.criado).localeCompare(String(a.criado)));
 const vidUlt=()=>vidList().find(x=>(Date.now()-new Date(x.criado).getTime())/864e5<=VID_DIAS)||null;
