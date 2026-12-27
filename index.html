@@ -1897,7 +1897,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='186';
+const APPV='187';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2239,7 +2239,7 @@ function rFeed(){const box=$('#feed');if(!box)return;
       const acg=cCor(a.cong);
       const aig=ehDeIgreja(a.de);
       o=`<article class="fp"><div class="fh"><span class="fa" style="background:${aig?'#0b2160':(acg||'#0b2160')}">${aig?'<img src="icon-192.png" alt="">':fotoDe(a.de)?`<img src="${fotoDe(a.de)}" alt="">`:esc(inic(a.de||'Liderança'))}</span><div><b>${esc(nomeDe(a.de)||'Liderança')}</b><small>${esc(a.cong&&a.cong!=='Todas'?a.cong:'Todas as congregações')}${quando(a)?' · '+quando(a):''}</small></div><span class="ft ${ehCxl(a)||u?'u':'n'}">${ehCxl(a)?'CANCELADO':u?'URGENTE':'NOVO'}</span></div>
-      <button class="fx${u?' u':acg?' cg':''}"${acg?` style="--c:${acg}"`:''} data-avid="${esc(a.id)}">${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<span>${esc(a.texto)}</span>${a.video?(ytCard(a.video)||`<em class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</em>`):''}</button>${hasMedia(a)?`<div class="fi">${media(a,a.titulo||'Aviso')}</div>`:''}<div class="fac"><button data-fwv="${esc(a.id)}">${IC('chat')}Enviar</button></div>${saiAte(a)}</article>`}
+      <button class="fx${u?' u':acg?' cg':''}"${acg?` style="--c:${acg}"`:''} data-avid="${esc(a.id)}">${a.titulo?`<b>${esc(a.titulo)}</b>`:''}<span>${esc(a.texto)}</span>${a.video?(ytCard(a.video)||`<em class="avv" data-vurl="${esc(a.video)}">${IC('play')}Assistir vídeo</em>`):''}</button>${hasMedia(a)?`<div class="fi">${media(a,a.titulo||'Aviso')}</div>`:''}<div class="fac">${amBtn('w:'+a.id)}<button data-fwv="${esc(a.id)}">${IC('chat')}Enviar</button></div>${saiAte(a)}</article>`}
     else if(x.t==='cartaz'){const b=x.b,k='b:'+b.id,cxl=ehCxl(b)||(x.e&&ehCxl(x.e));
       o=`<article class="fp"><div class="fh"><span class="fa" style="background:#0b2160"><img src="icon-192.png" alt=""></span><div><b>${esc(cfg().nome||'Igreja')}</b><small>Cartaz${b.criado?' · '+quando({criado:b.criado}):''}</small></div><span class="ft ${cxl?'u':x.sem?'':'n'}">${cxl?'CANCELADO':x.sem?'TODA SEMANA':'NOVO'}</span></div>
       ${hasMedia(b)?`<button class="fi" data-cartaz="${esc(b.id)}">${media(b,b.titulo||'Cartaz')}</button>`:`<button class="fx ban2" data-cartaz="${esc(b.id)}" style="background:linear-gradient(140deg,${okCol(b.cor)},#111a31)"><b>${esc(b.titulo||'')}</b>${b.sub?`<span>${esc(b.sub)}</span>`:''}</button>`}
