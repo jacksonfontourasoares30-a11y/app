@@ -992,6 +992,16 @@ button,a,nav,label,.amb,.fi,.vidn,.hero .acts,#amPick{-webkit-touch-callout:none
 .vmr .vmb{flex:none;width:44px;height:44px;border-radius:50%;background:#1546b8;color:#fff;display:grid;place-items:center}
 .vmr .vmb svg{width:20px;height:20px;margin-left:2px}
 html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
+
+/* v192: troca de congregação */
+.hwrap .cgw{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:linear-gradient(160deg,var(--d) 0%,var(--c) 135%);animation:cgW .4s cubic-bezier(.3,.8,.2,1) both;transition:opacity .4s}
+.hwrap .cgw.fim{opacity:0}
+@keyframes cgW{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#cgTo{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);z-index:9998;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100% - 32px);white-space:nowrap;background:var(--c);color:#fff;font:700 14px Manrope,system-ui;padding:10px 16px;border-radius:99px;box-shadow:0 10px 26px -6px #0008,0 0 0 2px #ffffff40;animation:cgT .35s cubic-bezier(.2,.8,.2,1) both;transition:opacity .4s,transform .4s;pointer-events:none}
+#cgTo b{font-weight:900}
+#cgTo.fim{opacity:0;transform:translate(-50%,-14px)}
+@keyframes cgT{from{opacity:0;transform:translate(-50%,-18px)}}
+@media (prefers-reduced-motion:reduce){#cgTo{animation:none}}
 </style>
 </head>
 <body>
@@ -1938,7 +1948,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='191';
+const APPV='192';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3285,6 +3295,13 @@ function setCapa(){const w=$('.hwrap');if(!w)return;const c=cfg(),inf=infoK(c.in
   try{const rs=document.documentElement.style;if(cong){const col=ccol(cong),dk=CDK[cong]||CDKN[ncg(cong)]||'10,30,90';rs.setProperty('--cdk','rgb('+dk+')');rs.setProperty('--ccl',col)}else{rs.removeProperty('--cdk');rs.removeProperty('--ccl')}const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=cong?'rgb('+(CDK[cong]||CDKN[ncg(cong)]||'10,30,90')+')':'#0b2160'}catch(_){}
   old.forEach(o=>{o.classList.remove('on');setTimeout(()=>o.remove(),800)})}
 
+/* v192: troca de congregação leve (faixa desliza, página desliza, aviso pequeno) */
+function congTroca(n){try{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const col=n?ccol(n):'#1546b8',dk=n?(CDK[n]||CDKN[ncg(n)]||'10,30,90'):'10,30,90';
+  const w=$('.hwrap');if(w&&!rm){const o=document.createElement('div');o.className='cgw';o.style.setProperty('--c',col);o.style.setProperty('--d','rgb('+dk+')');w.appendChild(o);setTimeout(()=>o.classList.add('fim'),650);setTimeout(()=>o.remove(),1100)}
+  setTimeout(()=>{const sec=document.querySelector('main section.on');if(sec&&!rm&&sec.animate)sec.animate([{opacity:0,transform:'translateX(46px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})},0)
+  let t=document.getElementById('cgTo');if(t)t.remove();t=document.createElement('div');t.id='cgTo';t.setAttribute('role','status');t.style.setProperty('--c',col);
+  t.innerHTML=`<span>📍</span>Agora você está vendo: <b>${n?esc(n):'Todas as congregações'}</b>`;document.body.appendChild(t);
+  setTimeout(()=>t.classList.add('fim'),2200);setTimeout(()=>t.remove(),2700)}catch(_){}}
 function rCongCard(){const box=document.getElementById('congCard');if(!box)return;const nome=cong||congAv;if(!nome){box.innerHTML='';return}
   const c=cfg(),inf=infoK(c.info,nome)||{},F=c.fotos||{};let foto='';
   try{foto=(typeof fotoK==='function'&&fotoK(F,nome))?fotoSrc(fotoK(F,nome)):(nome===c.congs[0]&&F.pastor?fotoSrc(F.pastor):'')}catch(_){}
@@ -3392,7 +3409,7 @@ document.addEventListener('click',async e=>{
   else if(d.cartaz){openCartaz(d.cartaz)}
   else if(d.aus){openAus(d.aus)}
   else if(d.gom){ey=+d.gom.slice(0,4);emo=+d.gom.slice(5)-1;rEscalas()}
-  else if(d.cong!==undefined){cong=d.cong;try{localStorage.setItem('minhaCong',cong)}catch(_){}closeM();render()}
+  else if(d.cong!==undefined){const mudou=ncg(d.cong)!==ncg(cong);cong=d.cong;if(mudou)congTroca(d.cong);try{localStorage.setItem('minhaCong',cong)}catch(_){}closeM();render()}
   else if(d.congav!==undefined){congAv=d.congav;try{localStorage.setItem('congAvisos',congAv);if(congAv)localStorage.removeItem('visitante')}catch(_){}closeM();render();if(FCM)fcmSalvar();else if(pushSub)pushSalvar().catch(()=>{})}
   else if(d.mcong){openMinhaCong()}
   else if(d.ev)openEv(d.ev,d.dt);
