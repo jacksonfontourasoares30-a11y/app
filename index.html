@@ -972,6 +972,26 @@ button,a,nav,label,.amb,.fi,.vidn,.hero .acts,#amPick{-webkit-touch-callout:none
 .avda{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .avda .amb{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #fecdd3;background:#fff5f6;border-radius:99px;padding:10px 16px;font:800 14px Manrope,system-ui;cursor:pointer}
 .avda .btn.wa{flex:1;min-width:180px}
+
+/* v191: vídeo fica pequeno ao pausar ou fechar (igual ao áudio) */
+.vidc .vam2{display:flex;align-items:center;gap:10px}
+.vidc .vfx{margin-left:auto;border:0;background:none;color:var(--mut);display:flex;align-items:center;gap:3px;font:800 12.5px Manrope,system-ui;cursor:pointer;padding:6px 2px}
+.vidc .vfx .ic{width:16px;height:16px}
+.vidc .vmr{display:none}
+.vidc.vmin video,.vidc.vmin .vtx{display:none}
+.vidc.vmin .vmr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.vmr .vmt{position:relative;flex:none;width:92px;height:58px;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,#0b2160,#1546b8)}
+.vmr .vmt img{width:100%;height:100%;object-fit:cover;display:block}
+.vmr .vmt i{position:absolute;inset:0;display:grid;place-items:center;background:#0005;color:#fff}
+.vmr .vmt i svg{width:22px;height:22px}
+.vmr .vmx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.vmr .vmx small{font:800 10.5px Manrope,system-ui;letter-spacing:1.1px;color:#1546b8}
+.vmr .vmx small em{font-style:normal;color:#e11d48}
+.vmr .vmx b{font:800 15px Archivo,Manrope,system-ui;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vmr .vmp{font:600 12.5px Manrope,system-ui;color:var(--mut)}
+.vmr .vmb{flex:none;width:44px;height:44px;border-radius:50%;background:#1546b8;color:#fff;display:grid;place-items:center}
+.vmr .vmb svg{width:20px;height:20px;margin-left:2px}
+html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
 </style>
 </head>
 <body>
@@ -1918,7 +1938,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='190';
+const APPV='191';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2693,8 +2713,14 @@ function rVid(){const el=$('#vidC');if(!el)return;const x=vidUlt();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vplay]');if(!b)return;e.preventDefault();
   const x=vidList().find(v=>String(v.id)===b.dataset.vplay);if(!x)return;
   const el=$('#vidC');if(!el)return;VID.play=String(x.id);vidContar(x.id);
-  el.innerHTML=`<div class="vidc"><video controls controlslist="nodownload noplaybackrate" autoplay playsinline preload="none" ${okImg(x.capa)?`poster="${x.capa}"`:''} src="${esc(x.url)}"></video><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b>${vidEhAdm()?`<div class="vsub">${vidViewsTxt(x.id)}</div>`:''}<div class="vam vam2">${amBtn('v:'+x.id)}</div></div></div>`;
-  const vd=el.querySelector('video');if(vd){vd.addEventListener('play',()=>msMeta(x.titulo||'Vídeo da igreja','AD Carlos Barbosa · Vídeo',x.capa,{seekbackward:()=>{vd.currentTime=Math.max(0,vd.currentTime-10)},seekforward:()=>{vd.currentTime=Math.min(vd.duration||1e9,vd.currentTime+10)}}));vd.play().catch(()=>{})}});
+  el.innerHTML=`<div class="vidc"><video controls controlslist="nodownload noplaybackrate" autoplay playsinline preload="none" ${okImg(x.capa)?`poster="${x.capa}"`:''} src="${esc(x.url)}"></video><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b>${vidEhAdm()?`<div class="vsub">${vidViewsTxt(x.id)}</div>`:''}<div class="vam vam2">${amBtn('v:'+x.id)}<button type="button" class="vfx" data-vfx="1">Fechar ${IC('up')}</button></div></div><button type="button" class="vmr" data-vres="1" aria-label="Continuar o vídeo"><span class="vmt">${okImg(x.capa)?`<img src="${x.capa}" alt="">`:''}<i>${PLAYS}</i></span><span class="vmx"><small>VÍDEO · <em>PAUSADO</em></small><b>${esc(x.titulo||'Vídeo da igreja')}</b><span class="vmp">Toque para continuar</span></span><span class="vmb">${PLAYS}</span></button></div>`;
+  const vd=el.querySelector('video');if(vd){vd.addEventListener('play',()=>msMeta(x.titulo||'Vídeo da igreja','AD Carlos Barbosa · Vídeo',x.capa,{seekbackward:()=>{vd.currentTime=Math.max(0,vd.currentTime-10)},seekforward:()=>{vd.currentTime=Math.min(vd.duration||1e9,vd.currentTime+10)}}));const box=el.querySelector('.vidc');
+    const mini=()=>{if(vd.ended){vd.currentTime=0}box.classList.add('vmin');const p=box.querySelector('.vmp');if(p)p.textContent=vd.currentTime>1?'Parou em '+mmss(vd.currentTime)+' de '+mmss(vd.duration||x.dur||0):'Toque para assistir'};
+    vd.addEventListener('pause',()=>{if(!document.fullscreenElement&&!vd.seeking&&(vd.currentTime>0||vd.played.length))mini()});vd.addEventListener('ended',mini);
+    vd.addEventListener('play',()=>box.classList.remove('vmin'));
+    vd.play().catch(()=>{})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vfx],[data-vres]');if(!b)return;e.preventDefault();const box=b.closest('.vidc');const vd=box&&box.querySelector('video');if(!vd)return;
+  if(b.dataset.vfx){vd.pause();box.classList.add('vmin')}else{box.classList.remove('vmin');vd.play().catch(()=>{})}});
 /* liderança */
 const VR={file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:'',msg:''};
 function vidLimpar(){if(VR.url)URL.revokeObjectURL(VR.url);Object.assign(VR,{file:null,url:'',urlPub:'',capa:'',dur:0,st:'idle',prog:0,err:''})}
