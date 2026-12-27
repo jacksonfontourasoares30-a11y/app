@@ -1045,6 +1045,36 @@ html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
 .nlc .t em.am{color:#b45309}.nlc .t em.gr{color:#15803d}.nlc .t em.rd{color:#be123c}.nlc .t em.pg{color:#1546b8}.nlc .t em.cz{color:#64748b}
 .nlc p{margin:0;padding:8px 10px 10px;font:700 13px/1.25 Manrope,system-ui;color:var(--ink)}
 .nlc p small{display:block;font:600 11.5px/1.3 Manrope,system-ui;color:var(--mut);margin-top:3px}
+
+/* v195: novo layout do ADM e do pastor */
+.nah{border-radius:24px;padding:16px 18px;margin-bottom:6px;background:linear-gradient(140deg,#0b2160,#1546b8);color:#fff;box-shadow:0 14px 30px -18px #0b2160}
+.nah .r{display:flex;align-items:center;gap:12px}
+.nah .av{width:46px;height:46px;border-radius:50%;background:#ffd23f;color:#0b2160;display:grid;place-items:center;font:900 19px Archivo,Manrope,system-ui;flex:none}
+.nah small{font:800 11px Manrope,system-ui;letter-spacing:.14em;color:#ffd23f}
+.nah b{display:block;font:900 21px/1.15 Archivo,Manrope,system-ui}
+.nah .ch{display:grid;gap:8px;margin-top:14px}
+.nah .ch button{border:0;cursor:pointer;background:#ffffff1a;color:#fff;border-radius:14px;padding:8px 4px;text-align:center;font:700 11px/1.2 Manrope,system-ui;min-height:44px}
+.nah .ch button b{font-size:19px;display:block}
+.nah .ch button.on{background:#ffd23f;color:#0b2160}
+.npg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.npg button{border:0;cursor:pointer;background:var(--card);border-radius:18px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font:700 12px/1.2 Manrope,system-ui;color:var(--ink);box-shadow:0 8px 20px -16px #0b216077;text-align:center}
+.npg .e{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.npg .e .ic{width:22px;height:22px}
+.npg .e .bdg{position:absolute;top:-5px;right:-6px}
+.nrl{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px -20px #0b216066;margin-bottom:6px}
+.nrl>button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:13px 14px;border-top:1px solid light-dark(#eef1f7,#ffffff12);color:var(--ink);font:600 14px Manrope,system-ui;text-align:left;cursor:pointer;min-height:48px}
+.nrl>button:first-child{border-top:0}
+.nrl>button b{font-weight:800}
+.nar>button{flex-wrap:wrap;row-gap:2px}
+.nar .ni{flex:none}
+.nar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nar small{flex:none;font:700 12px Manrope,system-ui;color:var(--mut)}
+.nok{background:light-dark(#ecfdf3,#0f2a1c);color:#15803d;border-radius:16px;padding:12px 14px;font:700 14px Manrope,system-ui;margin-bottom:6px}
+.ncfg{display:flex;align-items:center;gap:12px;width:100%;border:0;cursor:pointer;background:var(--card);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 10px 26px -20px #0b216066;text-align:left;color:var(--ink)}
+.ncfg>div{flex:1;min-width:0}
+.ncfg b{display:block;font:800 15px Manrope,system-ui}
+.ncfg small{display:block;font:600 12.5px/1.35 Manrope,system-ui;color:var(--mut)}
+.ncfg .ic{width:20px;height:20px;flex:none}
 </style>
 </head>
 <body>
@@ -1991,7 +2021,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='194';
+const APPV='195';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3165,11 +3195,31 @@ function rAdmHome(){if(papel==='lider')return rLiderHome();{const p=document.que
   const oPend=orPend().length,nFal=(S.ausencias||[]).filter(d=>(d.itens||[]).some(i=>!i.data||i.data>=TODAY)).length;
   const rb=(k,rcf,ic,cor,ti,su,em,n)=>T.includes(k)?`<button data-ad="${k}"${rcf?` data-rcf="${rcf}"`:''} style="--t:${cor}"${n?' class="tem"':''}><span>${IC(ic)}${n?`<i class="bdg">${n}</i>`:''}</span><b>${ti}</b><small>${su}</small><em>${em}</em></button>`:'';
   const rec=rb('ap','','check','#7c3aed','Para aprovar','Cartazes e eventos dos líderes',np?np+' esperando':'Nada esperando',np)+rb('rc','oracao','heart','#e11d48','Orações','Pedidos dos irmãos',oPend?oPend+' sem resposta':'Tudo respondido',oPend)+rb('rc','falta','users','#0f766e','Faltas','Quem não poderá ir',nFal?nFal+(nFal>1?' próximas':' próxima'):'Nenhuma',0)+((papel==='admin'||papel==='pastor')?`<button data-sgl="1" style="--t:#c98a1c"${SG.length?' class="tem"':''}><span>${IC('chat')}${SG.length?`<i class="bdg">${SG.length}</i>`:''}</span><b>Sugestões</b><small>Ideias dos irmãos para o app</small><em>${SG.length?SG.length+(SG.length>1?' para ler':' para ler'):'Nenhuma'}</em></button>`:'');
-  $('#admHome').innerHTML=`<div class="ahd"><small>${esc(nm.toUpperCase())}</small><b>O que vamos publicar?</b><span>${papel==='lider'?'O que você enviar passa pela aprovação do pastor.':'Chega na hora no celular dos membros.'}</span><br><i class="selo">${esc((PAPEIS[papel]||{}).nome||papel)}</i></div>${(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste','aprovacao','aprovado'].includes(x.status)).length,pcP=PC.filter(x=>['pronto','aprovacao','aprovado'].includes(x.status)&&(String(x.autor_email).toLowerCase()===pcEu()||(pcSol(x)&&pcAprov()))).length;if(pcAprov()&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz pendentes</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if((papel==='admin'||papel==='pastor')&&VOL.length)p.push(`<button data-voll="1">🤝 <b>${VOL.length}</b> ${VOL.length>1?'querem servir':'quer servir'}</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return `<div class="ares"><small>HOJE</small>${p.length?p.join(''):'<span>✓ Tudo em dia. Nada esperando por você.</span>'}</div>`})()}${venceBreve()}
-  <div class="ahs">Publicar</div><div class="atl">${t('av','mega','#1546b8','Novo aviso','Recado para os membros',nAv?nAv+' no ar':'Nenhum no ar')}${t('ev','cal','#c48a12','Novo evento','Culto, congresso, festa',nEv?nEv+' próximos':'Nenhum marcado')}${t('es','users','#0f9d7a','Escala','Importar Word, Excel ou PDF',nEs?nEs+' cultos escalados':'Nenhuma publicada')}${t('ba','poster','#b8432f','Banner','Cartaz nos destaques',nBa?nBa+' no ar':'Nenhum no ar')}${t('pa','mic','#c98a1c','Palavra do Pastor','Meditação em áudio (até 3 min)',(()=>{const u=palUlt();return u?'Última: '+palQuando(u.criado):'Nenhuma ainda'})())}${t('vi','play','#1546b8','Enviar vídeo','Vídeo curto na tela inicial',(()=>{const u=vidUlt();return u?'Último: '+palQuando(u.criado):'Nenhum ainda'})())}${(papel==='pastor'||papel==='admin')?(()=>{const m=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pr=m.filter(x=>x.status==='pronto').length;return `<button data-pcn="1" style="--t:#7c3aed;grid-column:1/-1"><span>${IC('poster')}</span><b>Pedir cartaz</b><small>A Mídia faz e avisa quando ficar pronto</small><em>${pr?pr+(pr>1?' prontos para ver':' pronto para ver'):m.length?m.length+(m.length>1?' pedidos em andamento':' pedido em andamento'):'Nenhum pedido'}</em></button>`})():''}</div>
-  ${rec?`<div class="ahs">Recebidos</div><div class="atl">${rec}</div>`:''}
-  ${ls?`<div class="ahs">Configurações</div>`:''}${ls?`<div class="alst">${ls}</div>`:''}`}
+  const hh=new Date().getHours(),sau=hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite',pn=String(nm).split(' ')[0];
+  const chip=(n,lbl,attr)=>`<button type="button" ${attr} class="${n?'on':''}"><b>${n}</b>${lbl}</button>`;
+  const chips=[T.includes('ap')?chip(np,np===1?'para aprovar':'para aprovar','data-ad="ap"'):'',T.includes('rc')?chip(oPend,oPend===1?'oração':'orações','data-ad="rc" data-rcf="oracao"'):'',T.includes('rc')?chip(nFal,nFal===1?'falta':'faltas','data-ad="rc" data-rcf="falta"'):'',(papel==='admin'||papel==='pastor')?chip(SG.length,SG.length===1?'sugestão':'sugestões','data-sgl="1"'):''].filter(Boolean);
+  const g=(k,ic,bg,cor,ti,attr)=>(k==='*'||T.includes(k))?`<button type="button" ${attr||`data-ad="${k}"`}><span class="e" style="background:${bg};color:${cor}">${IC(ic)}</span>${ti}</button>`:'';
+  const pcM=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pcPr=pcM.filter(x=>x.status==='pronto').length;
+  const grid=g('av','mega','#e8efff','#1546b8','Aviso')+g('ev','cal','#fff4d6','#b07400','Evento')+g('es','users','#e6f6ef','#1f7a4d','Escala')+g('ba','poster','#fde8e4','#b8432f','Cartaz')+g('pa','mic','#fff4d6','#c98a1c','Palavra')+g('vi','play','#e8efff','#1546b8','Vídeo')+((papel==='pastor'||papel==='admin')?`<button type="button" data-pcn="1"><span class="e" style="background:#f1eafe;color:#7c3aed">${IC('poster')}${pcPr?`<i class="bdg">${pcPr}</i>`:''}</span>Pedir cartaz</button>`:'');
+  const pend0=(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste','aprovacao','aprovado'].includes(x.status)).length,pcP=PC.filter(x=>['pronto','aprovacao','aprovado'].includes(x.status)&&(String(x.autor_email).toLowerCase()===pcEu()||(pcSol(x)&&pcAprov()))).length;if(pcAprov()&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz pendentes</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if((papel==='admin'||papel==='pastor')&&VOL.length)p.push(`<button data-voll="1">🤝 <b>${VOL.length}</b> ${VOL.length>1?'querem servir':'quer servir'}</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return p})();
+  const dt=d=>d?fmt(d,{day:'2-digit',month:'2-digit'}):'';
+  const noAr=[];for(const a of ALL.avisos||[])if(pub(a)&&vivo(a)&&!pubFut(a))noAr.push(`<button type="button" data-ad="av"><span class="ni">📣</span><b>${esc(a.titulo||String(a.texto||'Aviso').slice(0,50))}</b><small>aviso${a.ate?' · até '+dt(a.ate):''}</small></button>`);
+  for(const b of ALL.banners||[])if(pub(b)&&vivo(b)&&!b.evento&&(!b.inicio||b.inicio<=TODAY))noAr.push(`<button type="button" data-ad="ba"><span class="ni">🖼️</span><b>${esc(b.titulo||'Cartaz')}</b><small>cartaz${b.ate?' · até '+dt(b.ate):''}</small></button>`);
+  {const u=vidUlt&&vidUlt();if(u&&T.includes('vi'))noAr.push(`<button type="button" data-ad="vi"><span class="ni">▶️</span><b>${esc(u.titulo||'Vídeo')}</b><small>vídeo · ${esc(palQuando(u.criado))}</small></button>`)}
+  ADM_LS=ls;
+  $('#admHome').innerHTML=`<div class="nah"><div class="r"><div class="av">${esc((pn||'?').charAt(0).toUpperCase())}</div><div><small>${esc(((PAPEIS[papel]||{}).nome||papel).toUpperCase())}</small><b>${sau}${pn&&pn!==PAPEIS[papel].nome?', '+esc(pn):''}!</b></div></div>${chips.length?`<div class="ch" style="grid-template-columns:repeat(${chips.length},1fr)">${chips.join('')}</div>`:''}</div>
+  <div class="ahs">Publicar</div><div class="npg">${grid}</div>
+  <div class="ahs">Precisa de você</div>${pend0.length?`<div class="nrl">${pend0.join('')}</div>`:'<div class="nok">✓ Tudo em dia. Nada esperando por você.</div>'}
+  ${venceBreve()}
+  ${noAr.length?`<div class="ahs">No ar agora</div><div class="nrl nar">${noAr.slice(0,8).join('')}</div>`:''}
+  ${ls?`<button type="button" class="ncfg" data-cfgl="1">${IC('shield')}<div><b>Configurações</b><small>${papel==='admin'?'Código de acesso, departamentos, dados da igreja, equipe, aparelhos':'Departamentos, pedidos de cartaz, dados da igreja'}</small></div>${IC('chev')}</button>`:''}`}
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#admin"]'))adTab='home'});
+let ADM_LS='';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cfgl]');if(!b)return;e.preventDefault();
+  $('#sheet').innerHTML=`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:10px">Configurações</h2><div class="alst">${ADM_LS}</div><button type="button" class="btn gh" style="width:100%;margin-top:10px;background:none" data-cfgx="1">Fechar</button></div>`;
+  $('#modal').classList.add('on');
+  $('#sheet').querySelector('[data-cfgx]').onclick=closeM;
+  $('#sheet').querySelectorAll('.alst [data-ad]').forEach(x=>x.addEventListener('click',()=>closeM()))});
 /* painel de limites: só para o dono do projeto (acrescente e-mails na lista) */
 function ehDono(){try{const D=['jacksonfontourasoares30@gmail.com'];
   return D.includes(String((eu&&eu.email)||'').trim().toLowerCase())}catch(_){return false}}
