@@ -1009,6 +1009,42 @@ html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
 .hero .cd.cdlive i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 #fff8;animation:cdp 1.4s infinite}
 @keyframes cdp{70%{box-shadow:0 0 0 7px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
 @media (prefers-reduced-motion:reduce){.hero .cd.cdlive i{animation:none}}
+
+/* v194: novo layout da área da liderança */
+.nlh{border-radius:24px;padding:18px;margin-bottom:12px;background:linear-gradient(140deg,#1546b8,#2f6bff);color:#fff;box-shadow:0 14px 30px -14px #1546b8aa}
+.nlh .r{display:flex;align-items:center;gap:14px}
+.nlh .ic{width:58px;height:58px;border-radius:18px;background:#ffffff26;display:grid;place-items:center;font-size:28px;flex:none;overflow:hidden}
+.nlh .ic.lg{background:#fff;padding:5px;box-sizing:border-box}
+.nlh .ic img{width:100%;height:100%;object-fit:contain;display:block}
+.nlh small{font:800 11px Manrope,system-ui;letter-spacing:.14em;opacity:.85}
+.nlh b{display:block;font:900 23px/1.1 Archivo,Manrope,system-ui}
+.nlh span{font:600 13.5px Manrope,system-ui;opacity:.92}
+.nlh .st{display:flex;gap:8px;margin-top:14px}
+.nlh .st i{font-style:normal;flex:1;background:#ffffff1f;border-radius:14px;padding:8px 10px;font:700 12px/1.25 Manrope,system-ui}
+.nlh .st i b{font-size:20px;display:block}
+.nlw{border-radius:20px;background:#fff5f6;border:1.5px solid #fecdd3;padding:12px 14px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.nlw.nlw2{background:#fffaf0;border-color:#fde3a7}
+.nlw .e{font-size:22px}
+.nlw div{min-width:0}
+.nlw b{font:800 14.5px Manrope,system-ui;color:#9f1239;display:block}
+.nlw.nlw2 b{color:#8a5b00}
+.nlw span{font:600 12.5px Manrope,system-ui;color:#7f1d1d;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nlw.nlw2 span{color:#7a5410}
+.nlw button{margin-left:auto;flex:none;border:0;background:#e11d48;color:#fff;font:800 13px Manrope,system-ui;border-radius:99px;padding:9px 16px;cursor:pointer}
+.nlw.nlw2 button{background:#c98a1c}
+.nla{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.nla button{border:0;border-radius:22px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:8px;font:inherit;background:var(--card);box-shadow:0 10px 26px -20px #0b216066;cursor:pointer;min-height:44px}
+.nla .e{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.nla b{font:800 16px Archivo,Manrope,system-ui;color:var(--ink)}
+.nla small{font:600 12.5px/1.35 Manrope,system-ui;color:var(--mut)}
+.nlg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nlc{border-radius:16px;overflow:hidden;background:light-dark(#f4f6fb,#16213f)}
+.nlc .t{height:110px;position:relative;overflow:hidden}
+.nlc .t img,.nlc .t video{width:100%;height:100%;object-fit:cover;display:block}
+.nlc .t em{position:absolute;left:8px;top:8px;font:800 10.5px Manrope,system-ui;font-style:normal;padding:3px 8px;border-radius:99px;background:#fff}
+.nlc .t em.am{color:#b45309}.nlc .t em.gr{color:#15803d}.nlc .t em.rd{color:#be123c}.nlc .t em.pg{color:#1546b8}.nlc .t em.cz{color:#64748b}
+.nlc p{margin:0;padding:8px 10px 10px;font:700 13px/1.25 Manrope,system-ui;color:var(--ink)}
+.nlc p small{display:block;font:600 11.5px/1.3 Manrope,system-ui;color:var(--mut);margin-top:3px}
 </style>
 </head>
 <body>
@@ -1955,7 +1991,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='193';
+const APPV='194';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3068,6 +3104,8 @@ document.addEventListener('change',async e=>{const i=e.target.closest('input[dat
   pcMsg('Enviando o cartaz…');try{if(!assets)throw{};const up=await assets.upload(await shrinkBlob(f,1600));const r=pcModo==='aprovacao'?await SB.rpc('cartaz_aprovacao',{p_id:i.dataset.pcf,p_acao:'enviar',p_mid:up.id}):await SB.rpc('cartaz_status',{p_id:i.dataset.pcf,p_status:'pronto',p_mid:up.id});pcModo='';if(r.error||!r.data)throw r.error||{};
     await pcLoad();$('#sheet').innerHTML='<div class="bd" style="padding-top:24px;text-align:center"><div style="font-size:44px">✅</div><h2 style="font-size:22px;margin:8px 0">Cartaz enviado!</h2><p class="note">Quem pediu já foi avisado e vai aprovar ou pedir ajuste.</p><button class="btn" onclick="document.querySelector(\'#modal\').classList.remove(\'on\')">Fechar</button></div>';$('#modal').classList.add('on')}catch(err){pcMsg('Não deu certo enviar a imagem. Tente de novo.')}i.value=''});
 
+function depLogoSrc(dep){try{const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const c=cfg(),D=Array.isArray(c.deps)?c.deps:[],F=c.fotos||{};const d=D.find(x=>nz(x.nome)===nz(dep));if(!d)return '';const lg=fotoK(F,'dep:'+d.nome+':logo');return lg?fotoSrc(lg):''}catch(_){return ''}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nlgo]');if(!b)return;const t=document.getElementById(b.dataset.nlgo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 function rLiderHome(){pcMaybe();try{TABS.lider=(eu&&eu.dirige)?['ba','rc']:['ba']}catch(_){}const nm=(eu&&eu.nome)||'Líder',dep=(eu&&eu.dep)||'';
   const meus=ALL.banners.filter(x=>x.autor_email===eu.email&&!x.evento).sort((a,b)=>String(b.criado||b.id).localeCompare(String(a.criado||a.id)));
   const vivo=x=>!x.ate||x.ate>=TODAY;
@@ -3076,16 +3114,23 @@ function rLiderHome(){pcMaybe();try{TABS.lider=(eu&&eu.dirige)?['ba','rc']:['ba'
   const th=x=>hasMedia(x)?`<div class="lth">${media(x,'')}</div>`:`<div class="lth" style="background:${esc(x.cor||'#1546b8')}"></div>`;
   const sub=x=>x.status==='recusado'?(x.motivo?'Pastor: “'+esc(x.motivo)+'”':'O pastor pediu ajuste'):x.status==='pendente'?('Enviado, aguardando aprovação'+(fut(x)?' · aparece a partir de '+fmt(x.inicio,{day:'numeric',month:'short'}):'')):fut(x)?'Aprovado · aparece a partir de '+fmt(x.inicio,{day:'numeric',month:'short'}):vivo(x)?(x.ate?'No ar até '+fmt(x.ate,{day:'numeric',month:'short'}):'No ar'):'Já saiu do ar';
   const dirOr=(eu&&eu.dirige)?(()=>{const n=orPend().length;return `<div class="lcard"><div class="lrow"><div class="lbig">🙏</div><div><b>Pedidos de oração · ${esc(eu.dirige)}</b><span>${n?n+(n>1?' pedidos sem resposta':' pedido sem resposta'):'Tudo respondido'} · só você vê</span></div></div><button class="lgo" data-ad="rc" data-rcf="oracao">Ver pedidos</button></div>`})():'';
-  $('#admHome').innerHTML=`<div class="lhd"><div class="lic">${depIc(dep)}</div><div><small>${eu&&eu.dirige?'DIRIGENTE · '+esc(eu.dirige.toUpperCase()):'LIDERANÇA'}</small><b>${esc(dep||'Meu departamento')}</b><span>Líder: ${esc(nm)}</span></div></div>
+  const lgD=depLogoSrc(dep);
+  const pcAprov=(typeof PC!=='undefined'?PC:[]).filter(x=>String(x.autor_email||'').toLowerCase()===String(eu.email||'').toLowerCase()&&x.status==='aprovacao');
+  const rec=meus.filter(x=>x.status==='recusado'&&vivo(x));
+  const atn=(rec.length?`<div class="nlw"><span class="e">⚠️</span><div><b>${rec.length>1?'O pastor pediu ajuste em '+rec.length+' cartazes':'O pastor pediu um ajuste'}</b><span>${esc(rec[0].titulo||'Cartaz')}${rec[0].motivo?' · “'+esc(String(rec[0].motivo).slice(0,60))+'”':''}</span></div><button type="button" data-nlgo="nlMeus">Ver</button></div>`:'')
+    +(pcAprov.length?`<div class="nlw nlw2"><span class="e">🎨</span><div><b>A Mídia enviou ${pcAprov.length>1?pcAprov.length+' cartazes':'o seu cartaz'}</b><span>Confira e aprove para publicar</span></div><button type="button" data-nlgo="nlPed">Ver</button></div>`:'');
+  const card=x=>{const [c,t]=est(x);const n=amTot('b:'+x.id);return `<div class="nlc"><div class="t">${hasMedia(x)?media(x,''):`<div style="width:100%;height:100%;background:${esc(x.cor||'#1546b8')}"></div>`}<em class="${c}">● ${t}</em></div><p>${esc(x.titulo||'Cartaz')}<small>${c==='gr'&&n?'🙏 '+n+(n>1?' reações':' reação'):sub(x)}</small></p></div>`};
+  $('#admHome').innerHTML=`<div class="nlh"><div class="r"><div class="ic${lgD?' lg':''}">${lgD?`<img src="${lgD}" alt="">`:depIc(dep)}</div><div><small>${eu&&eu.dirige?'DIRIGENTE · '+esc(eu.dirige.toUpperCase()):'LIDERANÇA'}</small><b>${esc(dep||'Meu departamento')}</b><span>Líder: ${esc(nm)}</span></div></div>${meus.length?`<div class="st"><i><b>${nP}</b>esperando o pastor</i><i><b>${nA}</b>no ar</i><i><b>${nR}</b>${nR===1?'recusado':'recusados'}</i></div>`:''}</div>
+  ${atn}
+  <div class="nla"><button type="button" data-pcn="1"><span class="e" style="background:#fff4d6">🎨</span><b>Pedir cartaz</b><small>A Mídia faz para você</small></button><button type="button" data-ad="ba"><span class="e" style="background:#e8efff">🖼️</span><b>Enviar cartaz</b><small>Já tenho o cartaz pronto</small></button></div>
   ${dirOr}
   ${/^Mídia/.test(dep)?(()=>{const cong=dep.replace(/^Mídia\s+/,'');const pend=(typeof PC!=='undefined'?PC:[]).filter(x=>String((x.dados||{}).cong||'')===cong&&((['novo','ajuste'].includes(x.status)&&!pcSol(x))||(x.status==='fazendo'&&pcSol(x))||x.status==='ajuste'));return `<div class="lcard"><div class="lrow"><div class="lbig">🎨</div><div><b>Pedidos de cartaz para você</b><span>${pend.length?pend.length+' pendente(s) · '+esc(dep):'Nenhum pendente'}</span></div>${pcAjudaBtn('pedidos')}</div>${pend.map(x=>`<div class="lit"><div><b>${esc((x.dados||{}).titulo||'Cartaz')}</b><span>Pedido por ${esc(x.autor_nome||'')} · prazo ${esc(pcDM((x.dados||{}).prazo))}</span></div><button class="lgo" data-pcenv="${esc(x.id)}">Enviar cartaz</button><input type="file" accept="image/*" data-pcf="${esc(x.id)}" hidden></div>`).join('')}</div>`})():''}
   ${/^Mídia/.test(dep)?(()=>{const cong=dep.replace(/^Mídia\s+/,'');const seen=new Set();const evs=(typeof expand==='function'?expand():[]).filter(e=>e.data>=TODAY&&(e.cong===cong)).sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||''))).filter(e=>{const k=String(e.base||e.id);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);return `<div class="lcard"><div class="lrow"><div class="lbig">🔄</div><div><b>Cartazes da ${esc(cong)}</b><span>Solicite a troca e aguarde a autorização</span></div>${pcAjudaBtn('cartazes')}</div>${evs.length?evs.map(e=>{const bid=String(e.base||e.id);const sol=(typeof PC!=='undefined'?PC:[]).find(x=>pcSolEv(x,e,cong));return `<div class="lit"><div><b>${esc(e.titulo)}</b><span>${esc(pcD(e.data))}${e.hora?' · '+esc(e.hora):''} · ${esc(cong)}</span></div>${sol?(sol.status==='novo'?'<em class="am">Aguardando autorização</em>':sol.status==='pronto'?'<em class="am">Cartaz enviado · aguardando aprovação</em>':`<button class="lgo" data-pcenv="${esc(sol.id)}">Enviar cartaz</button><input type="file" accept="image/*" data-pcf="${esc(sol.id)}" hidden>`):`<button class="lgo" data-pcsol="${esc(bid)}|${esc(e.data)}">Solicitar troca</button>`}</div>`}).join(''):'<p class="lvz">Nenhum evento próximo desta congregação.</p>'}</div>`})():''}
   ${ehEBD()?(()=>{const seen=new Set();const evs=(typeof expand==='function'?expand():[]).filter(e=>e.data>=TODAY&&ehEBDEv(e)).sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||''))).filter(e=>{const k=String(e.base||e.id);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);return `<div class="lcard"><div class="lrow"><div class="lbig">🔄</div><div><b>Cartazes da EBD</b><span>Solicite a troca e aguarde a autorização</span></div>${pcAjudaBtn('ebd')}</div>${evs.length?evs.map(e=>{const bid=String(e.base||e.id);const sol=(typeof PC!=='undefined'?PC:[]).find(x=>pcSolEv(x,e,''));return `<div class="lit"><div><b>${esc(e.titulo)}</b><span>${esc(pcD(e.data))}${e.hora?' · '+esc(e.hora):''} · ${esc(e.cong||'Sede')}</span></div>${sol?(sol.status==='novo'?'<em class="am">Aguardando autorização</em>':sol.status==='pronto'?'<em class="am">Cartaz enviado · aguardando aprovação</em>':`<button class="lgo" data-pcenv="${esc(sol.id)}">Enviar cartaz</button><input type="file" accept="image/*" data-pcf="${esc(sol.id)}" hidden>`):`<button class="lgo" data-pcsol="${esc(bid)}|${esc(e.data)}">Solicitar troca</button>`}</div>`}).join(''):'<p class="lvz">Nenhum evento da EBD próximo.</p>'}</div>`})():''}
-  <div class="lcard"><div class="lrow"><div class="lbig">🎨</div><div><b>Pedir cartaz à Mídia</b><span>A Mídia faz o cartaz e avisa quando ficar pronto</span></div>${pcAjudaBtn('pedir')}</div><button class="lgo" data-pcn="1">+ Pedir cartaz</button>${(()=>{const h=pcMeus();return h?`<div style="margin-top:10px">${h}</div>`:''})()}</div>
-  <div class="lcard"><div class="lrow"><div class="lbig">🖼️</div><div><b>Enviar cartaz</b><span>O administrador e o pastor conferem e publicam</span></div>${pcAjudaBtn('enviar')}</div><button class="lgo" data-ad="ba">+ Novo cartaz</button></div>
-  <div class="lcard"><h4>Meus cartazes</h4>${meus.length?`<div class="lst"><div class="am"><b>${nP}</b><span>Esperando o pastor</span></div><div class="gr"><b>${nA}</b><span>No ar</span></div><div class="rd"><b>${nR}</b><span>Recusado${nR===1?'':'s'}</span></div></div>
-  ${meus.slice(0,12).map(x=>{const [c,t]=est(x);return `<div class="lit">${th(x)}<div><b>${esc(x.titulo||'Cartaz')}</b><span>${sub(x)}</span></div><em class="${c}">${t}</em></div>`}).join('')}`:'<p class="lvz">Você ainda não enviou nenhum cartaz.</p>'}
+  ${(()=>{const h=pcMeus();return h?`<div class="lcard" id="nlPed"><div class="lrow"><div><h4 style="margin:0">Meus pedidos à Mídia</h4></div>${pcAjudaBtn('pedir')}</div><div style="margin-top:8px">${h}</div></div>`:''})()}
+  <div class="lcard" id="nlMeus"><div class="lrow" style="margin-bottom:10px"><div><h4 style="margin:0">Meus cartazes</h4></div>${pcAjudaBtn('enviar')}</div>${meus.length?`<div class="nlg">${meus.slice(0,12).map(card).join('')}</div>`:'<p class="lvz">Você ainda não enviou nenhum cartaz. Toque em “Enviar cartaz” ou “Pedir cartaz”.</p>'}
   <p class="lnt">Quando o pastor aprovar, você recebe uma notificação.</p></div>`;
+  {const p=document.querySelector('#admin .ph p');if(p)p.textContent='Envie e acompanhe os cartazes do seu departamento.'}
   let vis=true;try{vis=!localStorage.getItem('lidWel:'+eu.email)}catch(_){vis=false}
   if(vis&&!$('#lwel')){const w=document.createElement('div');w.id='lwel';w.innerHTML=`<div class="lwi">${depIc(dep)}</div><h2>Olá, ${esc(String(nm).split(' ')[0])}!<br>${dep?'Seu departamento: '+esc(dep)+'.':'Você está na liderança.'}</h2><p>Aqui você envia os cartazes do seu departamento.</p><div class="lws"><span>1</span>Você envia o cartaz pelo app</div><div class="lws"><span>2</span>O pastor confere e aprova</div><div class="lws"><span>3</span>O cartaz aparece para toda a igreja</div><div style="flex:1"></div><button>Começar</button>`;document.body.append(w);w.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem('lidWel:'+eu.email,'1')}catch(_){}w.remove()})}
 }
@@ -3111,7 +3156,7 @@ function venceBreve(){if(!canEdit||!['admin','pastor'].includes(papel))return'';
   if(!itens.length)return'';
   const quando=d=>{const n=Math.round((toD(d)-toD(TODAY))/864e5);return n<=0?'sai hoje':n===1?'amanhã':'em '+n+' dias'};
   return `<div class="avc"><small>PRÓXIMOS DIAS</small><h3>Vence em breve</h3>${itens.slice(0,10).map(x=>`<div class="avr"><span class="avi" style="--t:${x.cor}">${IC(x.ic)}</span><div class="avm"><b>${esc(x.ti)}</b><small>${esc(x.su)}</small></div><div class="avd"><b>${fmt(x.d,{day:'2-digit',month:'2-digit'})}</b><small>${quando(x.d)}</small></div></div>`).join('')}</div>`}
-function rAdmHome(){if(papel==='lider')return rLiderHome();pcMaybe();sgMaybe();const T=TABS[papel],np=pend().length;let nm='';try{nm=(eu&&(eu.nome||''))||''}catch(_){}nm=nm||PAPEIS[papel].nome;
+function rAdmHome(){if(papel==='lider')return rLiderHome();{const p=document.querySelector('#admin .ph p');if(p)p.textContent='Publique eventos, banners e escalas.'}pcMaybe();sgMaybe();const T=TABS[papel],np=pend().length;let nm='';try{nm=(eu&&(eu.nome||''))||''}catch(_){}nm=nm||PAPEIS[papel].nome;
   const ok=x=>pub(x),vivo=x=>!x.ate||x.ate>=TODAY;
   const nAv=ALL.avisos.filter(x=>ok(x)&&vivo(x)).length,nEv=ALL.eventos.filter(x=>ok(x)&&(x.semanal||x.data>=TODAY)).length,nEs=ALL.escalas.filter(x=>ok(x)&&x.data>=TODAY).length,nBa=ALL.banners.filter(x=>ok(x)&&vivo(x)&&!x.evento).length;
   const t=(k,ic,cor,ti,su,em)=>T.includes(k)?`<button data-ad="${k}" style="--t:${cor}"><span>${IC(ic)}</span><b>${ti}</b><small>${su}</small><em>${em}</em></button>`:'';
