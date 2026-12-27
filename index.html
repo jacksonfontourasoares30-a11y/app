@@ -1113,6 +1113,17 @@ html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
 .ebk{font:800 11px Manrope,system-ui;letter-spacing:.12em;color:#15803d}
 
 .ebr .tx .ebpr{font:700 12px Manrope,system-ui;color:#334155;margin-top:2px}
+
+/* v198: puxar para atualizar */
+html,body{overscroll-behavior-y:contain}
+#ptrBg{position:fixed;left:0;right:0;top:0;height:0;opacity:0;background:var(--cdk,#16389e);z-index:-1;pointer-events:none}
+#ptr{position:fixed;left:50%;width:48px;height:48px;margin-left:-24px;top:-90px;border-radius:50%;background:#fff;box-shadow:0 10px 24px -8px #0f172a66;display:grid;place-items:center;z-index:60;pointer-events:none;opacity:0}
+#ptr svg{position:absolute;inset:4px}#ptr img{width:22px;height:22px;border-radius:5px}
+#ptr.gira svg{animation:ptrG .8s linear infinite}#ptr.gira .a{stroke-dashoffset:77}
+@keyframes ptrG{to{transform:rotate(360deg)}}
+#ptrT{position:fixed;left:0;right:0;top:-40px;text-align:center;font:800 12.5px Manrope,system-ui;color:#fff;z-index:60;pointer-events:none;opacity:0;text-shadow:0 1px 4px #0006}
+#ptrOk{position:fixed;left:50%;bottom:110px;transform:translate(-50%,12px);background:#0f172a;color:#fff;font:700 13px Manrope,system-ui;padding:9px 14px;border-radius:99px;z-index:70;white-space:nowrap;opacity:0;pointer-events:none;transition:all .25s ease}
+#ptrOk.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -1419,6 +1430,27 @@ async function refresh(c){const l=subs[c];if(!l||!l.length)return;if(PRIV.includ
   try{const list=await fetchCol(c);setOffl(false);if(gd)cxSalvar(c,list,v);l.forEach(s=>s.ok(snapOf(list)))}
   catch(e){if(cx){setOffl(true);l.forEach(s=>s.ok(snapOf(cx.list)));return}l.forEach(s=>s.err&&s.err(mapErr(e)))}}
 const refreshAll=()=>Object.keys(subs).forEach(refresh);
+/* v198: puxar para atualizar (tela inicial) */
+(()=>{let y0=0,x0=0,dy=0,ativo=false,trav=false,ocup=false,els=[],ui=null;
+  const naHome=()=>{const h=location.hash.replace('#','');return !h||h==='inicio'};
+  const mk=()=>{if(ui)return ui;const bg=document.createElement('div');bg.id='ptrBg';const d=document.createElement('div');d.id='ptr';d.innerHTML='<img src="icon-192.png" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#dbe3f0" stroke-width="3"/><circle class="a" cx="20" cy="20" r="17" fill="none" stroke="#1546b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="107" transform="rotate(-90 20 20)"/></svg>';const t=document.createElement('div');t.id='ptrT';document.body.append(bg,d,t);ui={bg,d,t,a:d.querySelector('.a')};return ui};
+  const pinta=(y,prog,txt)=>{const u=mk();for(const e of els)e.style.transform=y?`translateY(${y}px)`:'';u.bg.style.height=(y+40)+'px';u.bg.style.opacity=y?1:0;u.d.style.top=(y-84)+'px';u.d.style.opacity=Math.min(1,y/40);u.d.style.transform=`scale(${Math.min(1,.5+y/120)})`;u.a.setAttribute('stroke-dashoffset',String(107-107*Math.min(1,prog)));u.t.style.top=(y-30)+'px';u.t.textContent=txt||'';u.t.style.opacity=txt?Math.min(1,y/60):0};
+  const volta=()=>{const u=mk();for(const e of els)e.style.transition='transform .28s ease';u.d.style.transition=u.t.style.transition=u.bg.style.transition='all .28s ease';pinta(0,0,'');setTimeout(()=>{for(const e of els){e.style.transition='';e.style.transform=''}u.d.style.transition=u.t.style.transition=u.bg.style.transition='';u.d.classList.remove('gira')},300)};
+  const aviso=m=>{let el=document.getElementById('ptrOk');if(!el){el=document.createElement('div');el.id='ptrOk';document.body.appendChild(el)}el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+  document.addEventListener('touchstart',e=>{if(ocup||!naHome()||e.touches.length!==1||window.scrollY>0)return;const md=document.getElementById('modal');if(md&&md.classList.contains('on'))return;if(e.target.closest('input,textarea,select,video,#amPick,nav'))return;
+    y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;ativo=true;trav=false;els=[...document.body.children].filter(x=>!/^(SCRIPT|STYLE|NAV)$/.test(x.tagName)&&!/^ptr/.test(x.id)&&getComputedStyle(x).position!=='fixed')},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!ativo)return;const t=e.touches[0],mx=t.clientX-x0,my=t.clientY-y0;
+    if(!trav){if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){ativo=false;return}if(my<6)return;if(window.scrollY>0){ativo=false;return}trav=true}
+    if(my<=0){dy=0;pinta(0,0,'');return}if(e.cancelable)e.preventDefault();dy=Math.min(110,my*.5);pinta(dy,dy/80,dy>=80?'Solte para atualizar':'Puxe para atualizar')},{passive:false});
+  const fim=async()=>{if(!ativo)return;ativo=false;if(!trav)return;if(dy<80){volta();return}
+    ocup=true;const u=mk();pinta(88,1,'Atualizando…');u.d.classList.add('gira');refUlt=Date.now();
+    const t0=Date.now();let ok=true;
+    try{await Promise.race([Promise.all([...Object.keys(subs).map(c=>refresh(c)),(async()=>{try{await amLoad()}catch(_){}})(),(async()=>{try{EBDK='';await ebdLoad()}catch(_){}})()]),new Promise(r=>setTimeout(r,8000))])}catch(_){ok=false}
+    const w=900-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));
+    volta();ocup=false;const off=(()=>{const o=document.getElementById('offl');return (o&&!o.hidden)||navigator.onLine===false})();
+    setTimeout(()=>aviso(off||!ok?'Sem internet. Mostrando o que estava salvo.':'✓ Atualizado agora'),280)};
+  document.addEventListener('touchend',fim,{passive:true});document.addEventListener('touchcancel',()=>{if(ativo){ativo=false;if(trav)volta()}},{passive:true});
+})();
 /* ===== recarregar sozinho quando o app volta ===== */
 let refUlt=Date.now();
 function refAuto(){if(Date.now()-refUlt<20000)return;
@@ -2059,7 +2091,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='197';
+const APPV='198';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
