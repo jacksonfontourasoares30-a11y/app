@@ -954,6 +954,10 @@ html[data-theme=dark] .amb .rqs i{background:#1e293b;box-shadow:0 0 0 1.5px #e11
 @media (prefers-reduced-motion:reduce){.rqp{animation:none}}
 .vidn .vam .amb .rqs i{background:#1e293b;box-shadow:0 0 0 1.5px #0b1430}
 .vidn .vam .amb.on .rqs i{background:#fff;box-shadow:0 0 0 1.5px #e11d48}
+
+/* v188: toque longo sem menu do navegador */
+img,video,svg,canvas{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+button,a,nav,label,.amb,.fi,.vidn,.hero .acts,#amPick{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -1333,7 +1337,7 @@ const fmt=(s,o)=>toD(s).toLocaleDateString('pt-BR',o);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okMid=x=>x&&x.mtype!=='video'&&typeof x.mid==='string'&&/^[A-Za-z0-9_.-]{1,200}$/.test(x.mid)&&!/\.(mp4|webm|mov|m4v)$/i.test(x.mid);
 const hasMedia=x=>okMid(x)||okImg(x&&x.img);
-const media0=(x,alt='')=>okMid(x)?(x.mtype==='video'?`<video src="${MIDIA}${x.mid}" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${MIDIA}${x.mid}" alt="${esc(alt)}" loading="lazy">`):okImg(x&&x.img)?`<img src="${x.img}" alt="${esc(alt)}">`:'';
+const media0=(x,alt='')=>okMid(x)?(x.mtype==='video'?`<video src="${MIDIA}${x.mid}" autoplay muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`:`<img src="${MIDIA}${x.mid}" alt="${esc(alt)}" loading="lazy">`):okImg(x&&x.img)?`<img src="${x.img}" alt="${esc(alt)}">`:'';
 /* cartaz/evento cancelado: faixa vermelha por cima da imagem */
 const ehCxl=x=>!!(x&&(x.cancelado||(x.evento&&(S.eventos||[]).some(e=>String(e.id)===String(x.evento)&&e.cancelado))));
 const ehAg=x=>!!(x&&(x.aguardando||(x.evento&&(S.eventos||[]).some(e=>String(e.id)===String(x.evento)&&e.aguardando))));
@@ -1897,7 +1901,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='187';
+const APPV='188';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2003,6 +2007,10 @@ document.addEventListener('click',e=>{const o=e.target.closest('#amPick [data-am
   if(b){e.preventDefault();e.stopPropagation();if(p&&!p.hidden&&p.dataset.k===b.dataset.amem){amFechar();return}amAbrir(b);return}
   if(p&&!p.hidden&&!e.target.closest('#amPick')){amFechar()}},true);
 addEventListener('scroll',amFechar,{passive:true});addEventListener('hashchange',amFechar);
+/* v188: sem o menu do Chrome ao segurar o dedo (fotos, vídeos, botões, links) — texto de avisos e campos continuam copiáveis */
+document.addEventListener('contextmenu',e=>{const t=e.target;if(!t||!t.closest)return;if(t.closest('input,textarea,select,[contenteditable="true"]'))return;
+  if(t.closest('img,video,audio,picture,canvas,svg,a,button,nav,label,[data-vplay],[data-cartaz],[data-ev],[data-avid],[data-amem],.fi,.vidn,.vidc,.hero,.ytc,.amb,#amPick'))e.preventDefault()},true);
+document.addEventListener('dragstart',e=>{if(e.target&&e.target.closest&&e.target.closest('img,a,video'))e.preventDefault()},true);
 /* stories */
 let stGroups=[];let stSeen=new Set();try{stSeen=new Set(JSON.parse(localStorage.getItem('stVistos')||'[]'))}catch(_){}
 function rStories(){const box=$('#sto');if(!box)return;const vis=S.banners.filter(x=>!x.ate||x.ate>=TODAY).sort((p,q)=>(p.ordem??99)-(q.ordem??99)||String(p.id).localeCompare(q.id));
@@ -2661,7 +2669,7 @@ function rVid(){const el=$('#vidC');if(!el)return;const x=vidUlt();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vplay]');if(!b)return;e.preventDefault();
   const x=vidList().find(v=>String(v.id)===b.dataset.vplay);if(!x)return;
   const el=$('#vidC');if(!el)return;VID.play=String(x.id);vidContar(x.id);
-  el.innerHTML=`<div class="vidc"><video controls autoplay playsinline preload="none" ${okImg(x.capa)?`poster="${x.capa}"`:''} src="${esc(x.url)}"></video><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b>${vidEhAdm()?`<div class="vsub">${vidViewsTxt(x.id)}</div>`:''}<div class="vam vam2">${amBtn('v:'+x.id)}</div></div></div>`;
+  el.innerHTML=`<div class="vidc"><video controls controlslist="nodownload noplaybackrate" autoplay playsinline preload="none" ${okImg(x.capa)?`poster="${x.capa}"`:''} src="${esc(x.url)}"></video><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b>${vidEhAdm()?`<div class="vsub">${vidViewsTxt(x.id)}</div>`:''}<div class="vam vam2">${amBtn('v:'+x.id)}</div></div></div>`;
   const vd=el.querySelector('video');if(vd)vd.play().catch(()=>{})});
 /* liderança */
 const VR={file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:'',msg:''};
@@ -2688,7 +2696,7 @@ function rVidAdm(){const box=$('#viL');if(!box)return;const L=vidList();
   const ti=(box.querySelector('[name=vti]')||{}).value;const av=box.querySelector('[name=vav]');const avOn=av?av.checked:true;
   let top='';
   if(VR.st==='prep')top=`<div class="lim" style="font-size:15px">Preparando o vídeo e a capinha…</div>`;
-  else if(VR.st==='ok'||VR.st==='env')top=`<video class="vprev" controls playsinline preload="metadata" ${VR.capa?`poster="${VR.capa}"`:''} src="${VR.url}"></video><div class="lim">Pronto: ${VR.dur?mmss(VR.dur)+' · ':''}${(VR.file.size/1048576).toFixed(1).replace('.',',')} MB</div>${VR.st==='env'?`<div class="vprog"><i style="width:${VR.prog}%"></i></div><div class="lim">Enviando… ${VR.prog}%</div>`:`<button class="btn gh" data-vnovo="1" style="margin-top:8px">Escolher outro vídeo</button>`}`;
+  else if(VR.st==='ok'||VR.st==='env')top=`<video class="vprev" controls controlslist="nodownload" playsinline preload="metadata" ${VR.capa?`poster="${VR.capa}"`:''} src="${VR.url}"></video><div class="lim">Pronto: ${VR.dur?mmss(VR.dur)+' · ':''}${(VR.file.size/1048576).toFixed(1).replace('.',',')} MB</div>${VR.st==='env'?`<div class="vprog"><i style="width:${VR.prog}%"></i></div><div class="lim">Enviando… ${VR.prog}%</div>`:`<button class="btn gh" data-vnovo="1" style="margin-top:8px">Escolher outro vídeo</button>`}`;
   else top=`<div class="lim" style="font-size:15px">Escolha um vídeo curto da galeria. Ele aparece na tela inicial com capinha leve e só carrega no celular de quem tocar em Assistir.</div>`;
   const lst=L.length?L.map(x=>`<div class="prw">${okImg(x.capa)?`<img src="${x.capa}" alt="" style="width:64px;height:36px;object-fit:cover;border-radius:8px;flex:none">`:`<span class="pb2">${PLAYS}</span>`}<div><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${x.dur?mmss(x.dur)+' · ':''}${esc(palQuando(x.criado))} · ${vidViewsTxt(x.id)} · fica na inicial por ${VID_DIAS} dias</small></div><button class="pdl" data-vdel="${esc(x.id)}" aria-label="Apagar">${IC('del')}</button></div>`).join(''):'<div class="lim" style="text-align:center">Nenhum vídeo enviado ainda.</div>';
   box.innerHTML=`<div class="prec"><p>Só o administrador e o pastor enviam vídeo. Fica na tela inicial por ${VID_DIAS} dias.</p>${top}
