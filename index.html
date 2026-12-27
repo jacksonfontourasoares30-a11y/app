@@ -1002,6 +1002,13 @@ html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
 #cgTo.fim{opacity:0;transform:translate(-50%,-14px)}
 @keyframes cgT{from{opacity:0;transform:translate(-50%,-18px)}}
 @media (prefers-reduced-motion:reduce){#cgTo{animation:none}}
+
+/* v193: contagem regressiva */
+.hero .cd.cdsoon{background:#fff3d6;color:#8a5a00}
+.hero .cd.cdlive{display:inline-flex;align-items:center;gap:7px;background:#dc2626;color:#fff}
+.hero .cd.cdlive i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 #fff8;animation:cdp 1.4s infinite}
+@keyframes cdp{70%{box-shadow:0 0 0 7px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+@media (prefers-reduced-motion:reduce){.hero .cd.cdlive i{animation:none}}
 </style>
 </head>
 <body>
@@ -1948,7 +1955,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='192';
+const APPV='193';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2361,6 +2368,7 @@ function rInicio(){
   {const hc=nx&&!mesmo.length?cCor(nx.cong):'';const he=$('#hero');
    he.classList.toggle('cg',!!hc&&!ehVivo&&!maisHoje.length);if(hc&&!maisHoje.length)he.style.setProperty('--cc',hc);else he.style.removeProperty('--cc')}
   if(nx&&mesmo.length){$('#hero').innerHTML=`<span class="lb"><i></i>${nx.data===TODAY?(nx.hora<=nowT?'Acontecendo agora':'Hoje'):cap(fmt(nx.data,{weekday:'long',day:'numeric',month:'long'}))} · ${esc(nx.hora)}</span><h3>${mesmo.length} cultos neste horário</h3><div class="hmulti">${mesmo.map(e=>{const cx=capaEv(e),u=cx?capaUrl(cx):'';return `<div class="hrow" style="--c:${cCor(e.cong)||'#d9a52b'}"><button class="hrb" data-ev="${esc(e.base||e.id)}" data-dt="${esc(e.data)}">${u?`<img src="${u}" alt="" loading="lazy">`:`<span class="hph">${IC('cal')}</span>`}<span><b>${esc(e.titulo)}</b><small>● ${esc(e.cong&&e.cong!=='Todas'?e.cong:'Todas')}</small></span></button>${e.local?`<a class="go" href="${maps(e.local)}" target="_blank" rel="noopener">Como chegar</a>`:''}</div>`}).join('')}</div>${maisHoje.length?`<div class="hmais"><small>TAMBÉM HOJE</small>${maisHoje.map(e=>`<button class="hl" style="--c:${cCor(e.cong)||'#d9a52b'}" data-ev="${esc(e.base||e.id)}" data-dt="${esc(e.data)}"><i></i><b>${esc(e.hora||'—')}</b><span>${esc(e.titulo)}${e.cong&&e.cong!=='Todas'?' · '+esc(e.cong):''}</span></button>`).join('')}</div>`:''}`}else
+  CDEV=nx||null;
   if(nx&&ehCxl(nx)){const prox=futuros().find(e=>!ehCxl(e)&&(e.data>nx.data||(e.data===nx.data&&String(e.hora||'')>String(nx.hora||''))));const mot=String(nx.cancel_motivo||'').trim();
     const amanha=iso(new Date(toD(TODAY).getTime()+864e5));const quando=d=>d===TODAY?'Hoje':d===amanha?'Amanhã':cap(fmt(d,{weekday:'short',day:'2-digit',month:'2-digit'}));
     const pd=prox?toD(prox.data):null;
@@ -2412,7 +2420,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-vshare],[d
   if(t.dataset.vshare){const d=new Date(),i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%VERS.length;compartilhar(`“${VERS[i][0]}” — ${VERS[i][1]}\n\n${cfg().nome}`)}
   else if(t.dataset.shareapp)compartilhar(`Baixe o app da ${cfg().nome}: eventos, avisos e escalas no celular.\n${location.origin+location.pathname.replace(/index\.html$/,'')}`);
   else compartilhar(t.dataset.wa)});
-function cdTxt(e){if(!e||!e.hora)return '';const t=toD(e.data);t.setHours(+e.hora.slice(0,2),+e.hora.slice(3));const m=Math.round((t-new Date())/60000);if(m<=0||m>36*60)return '';const hr=e.hora.slice(0,2).replace(/^0/,'')+'h'+(e.hora.slice(3)!=='00'?e.hora.slice(3):'');const hoje=e.data===TODAY;return `<span class="cd">${m<60?'Começa em '+m+' min':(hoje?'Hoje às ':'Amanhã às ')+hr}</span>`}
+/* v193: contagem regressiva no cartão do culto, atualiza sozinha */
+let CDEV=null;
+function cdTxt(e){if(!e||!e.hora||ehCxl(e))return '';const t=toD(e.data);t.setHours(+e.hora.slice(0,2),+e.hora.slice(3));const m=Math.round((t-new Date())/60000);
+  if(m<=0)return '';
+  if(m>36*60)return '';const hr=e.hora.slice(0,2).replace(/^0/,'')+'h'+(e.hora.slice(3)!=='00'?e.hora.slice(3):'');
+  if(e.data===TODAY){if(m<60)return `<span class="cd cdsoon">Começa em ${m} min</span>`;const h=Math.floor(m/60),mi=m%60;return `<span class="cd">Começa em ${h}h${mi?' '+mi+'min':''}</span>`}
+  return `<span class="cd">Amanhã às ${hr}</span>`}
+setInterval(()=>{try{if(document.hidden||!CDEV)return;const c=document.querySelector('#hero .cd');const n=cdTxt(CDEV);if(c){if(n){if(c.outerHTML!==n)c.outerHTML=n}else c.remove()}else if(n){const h3=document.querySelector('#hero > h3');if(h3)h3.insertAdjacentHTML('afterend',n)}}catch(_){}},30000);
 let wkSel=null;
 function rSemana(){const all=sorted().filter(inCong);const ds=[];for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);ds.push(iso(d))}
   if(!wkSel||!ds.includes(wkSel))wkSel=ds.find(d=>all.some(e=>e.data===d))||ds[0];
