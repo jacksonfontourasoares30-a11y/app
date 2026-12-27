@@ -1111,6 +1111,8 @@ html[data-theme=dark] .vmr .vmx small{color:#8fb0ff}
 .ebf label.ck{display:flex;gap:10px;align-items:center;font-weight:600}
 .ebf label.ck input{width:20px;height:20px}
 .ebk{font:800 11px Manrope,system-ui;letter-spacing:.12em;color:#15803d}
+
+.ebr .tx .ebpr{font:700 12px Manrope,system-ui;color:#334155;margin-top:2px}
 </style>
 </head>
 <body>
@@ -2057,7 +2059,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='196';
+const APPV='197';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2436,7 +2438,13 @@ const ebdDono=()=>!!(eu&&eu.papel&&/misael\s+correia/i.test(String(eu.nome||''))
 async function ebdLoad(){if(typeof SB==='undefined')return;try{const d=toD(TODAY);const ini=iso(new Date(d.getFullYear(),d.getMonth()-1,1));const r=await SB.from('ebd_licoes').select('data,n,tema,ref,mostrar').gte('data',ini);if(r.error)return;const m={};for(const x of r.data||[])m[x.data]=x;const k=JSON.stringify(m);if(k===EBDK)return;EBDK=k;EBDL=m;try{render()}catch(_){}try{if(location.hash==='#admin'&&papel==='lider')rAdmHome()}catch(_){}}catch(_){}}
 setTimeout(ebdLoad,1700);setInterval(ebdLoad,300000);
 function ebdLin(e){try{if(!e||!ehEBDEv(e))return '';const l=EBDL[e.data];if(!l||!l.mostrar||!l.tema)return '';return `<div class="ebdl"><small>LIÇÃO${l.n?' '+esc(l.n):''}</small><b>${esc(l.tema)}</b>${l.ref?`<span>📖 ${esc(l.ref)}</span>`:''}</div>`}catch(_){return ''}}
-function ebdCard(){const d0=toD(TODAY),m0=new Date(d0.getFullYear(),d0.getMonth()+EBDM,1),ym=iso(m0).slice(0,7);
+function ebdPeds(){const me=String((eu&&eu.email)||'').toLowerCase(),B=(typeof ALL!=='undefined'&&ALL.banners)||[],m={};
+  for(const p of (typeof PC!=='undefined'?PC:[])){const d=p.dados||{};if(d.solicitacao||String(p.autor_email||'').toLowerCase()!==me)continue;if(['recusado','cancelado','apagado'].includes(p.status))continue;
+    const b=p.banner?B.find(x=>String(x.id)===String(p.banner)):null;let dia=String((b&&b.ate)||d.data||'').slice(0,10);if(!dia)continue;
+    const pr={publicado:4,aprovacao:3,pronto:3,ajuste:2,fazendo:2,novo:1}[p.status]||0;if(!m[dia]||pr>m[dia].pr)m[dia]={p,b,pr}}
+  return m}
+const ebdDM=d=>{try{const x=toD(String(d).slice(0,10));return pad(x.getDate())+'/'+pad(x.getMonth()+1)}catch(_){return ''}};
+function ebdCard(){const PD=ebdPeds();const d0=toD(TODAY),m0=new Date(d0.getFullYear(),d0.getMonth()+EBDM,1),ym=iso(m0).slice(0,7);
   const mes=cap(m0.toLocaleDateString('pt-BR',{month:'long'}))+(m0.getFullYear()!==d0.getFullYear()?' de '+m0.getFullYear():'');
   const seen=new Set(),evs=(typeof expand==='function'?expand():[]).filter(e=>ehEBDEv(e)&&String(e.data).slice(0,7)===ym).sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||''))).filter(e=>{if(seen.has(e.data))return false;seen.add(e.data);return true});
   let nT=0,nN=0,nS=0;
@@ -2447,9 +2455,16 @@ function ebdCard(){const d0=toD(TODAY),m0=new Date(d0.getFullYear(),d0.getMonth(
     else if(sol){if(sol.status==='novo')st='<em class="am">⏳ Troca pedida · aguardando autorização</em>';else if(['pronto','aprovacao'].includes(sol.status))st='<em class="am">⏳ Cartaz enviado · aguardando aprovação</em>';else if(sol.status==='aprovado')st='<em class="gr">✓ Aprovado</em>';else{st=`<em class="pg">${sol.status==='ajuste'?'✏️ Pediram um ajuste':'✓ Troca autorizada · envie o cartaz'}</em>`;bt=`<button class="ebb" data-pcenv="${esc(sol.id)}">Enviar</button><input type="file" accept="image/*" data-pcf="${esc(sol.id)}" hidden>`}}
     else if(novo)st='<em class="gr">✓ Cartaz novo no ar</em>';
     else{st='<em class="cz">Cartaz padrão</em>';bt=`<button class="ebb" data-pcsol="${esc(bid)}|${esc(e.data)}">Trocar</button>`}
-    const th=hasMedia(e)?media(e,''):'<div class="ebpd">EBD</div>';const dd=toD(e.data);
-    return `<div class="ebr${hj?' hj':''}${pas?' pas':''}"><div class="dt"><small>${DN[dd.getDay()].slice(0,3).toUpperCase()}</small><b>${pad(dd.getDate())}</b></div><div class="th">${th}</div><button type="button" class="tx" data-ebdl="${esc(e.data)}" aria-label="Lição de ${esc(pcD(e.data))}">${l&&l.tema?`<small>LIÇÃO${l.n?' '+esc(l.n):''}${l.mostrar?'':' · só a liderança vê'}</small><b>${esc(l.tema)}</b>${l.ref?`<span>📖 ${esc(l.ref)}</span>`:''}`:`<b class="vz">${pas?'Sem tema':'+ Escrever o tema da lição'}</b><span>${esc(pcD(e.data))}${e.hora?' · '+esc(e.hora):''}${e.cong?' · '+esc(e.cong):''}</span>`}${st}</button>${bt}</div>`}).join('');
-  return `<div class="lcard ebc"><div class="ebt"><div><h4>Programação de ${esc(mes.toLowerCase())}</h4><small>${evs.length?evs.length+(evs.length>1?' domingos':' domingo')+' · '+nT+' com tema'+(nN?' · '+nN+' cartaz novo':'')+(nS?' · '+nS+' troca pedida':''):'Nenhuma EBD marcada neste mês'}</small></div><div class="ebn"><button type="button" data-ebdm="-1" aria-label="Mês anterior"${EBDM<=-1?' disabled':''}>‹</button><button type="button" data-ebdm="1" aria-label="Próximo mês"${EBDM>=6?' disabled':''}>›</button></div></div>${rows||'<p class="lvz">Quando a EBD estiver na agenda, os domingos aparecem aqui.</p>'}<p class="lnt">Toque num domingo para escrever o tema da lição. Domingo sem troca usa o cartaz padrão da EBD.</p></div>`}
+    const pe=PD[e.data];let pl='';if(pe){const p=pe.p,b=pe.b,d=p.dados||{};
+      if(b&&p.status==='publicado'){const ini=String(b.inicio||'').slice(0,10),fim=String(b.ate||'').slice(0,10);
+        st=fim&&fim<TODAY?'<em class="cz">Banner já saiu do ar</em>':ini&&ini>TODAY?`<em class="gr">📅 Banner programado · no ar de ${ebdDM(ini)} a ${ebdDM(fim)}</em>`:'<em class="gr">🟢 Banner no ar agora</em>';bt=''}
+      else if(p.status==='fazendo'||p.status==='novo'){st=`<em class="am">🎨 ${p.status==='novo'?'Pedido enviado à Mídia':'Mídia fazendo o cartaz'}${d.prazo?' · prazo '+ebdDM(d.prazo):''}</em>`;bt=''}
+      else if(p.status==='aprovacao'||p.status==='pronto'){st='<em class="pg">👀 A Mídia enviou · confira e aprove</em>';bt=''}
+      else if(p.status==='ajuste'){st='<em class="am">✏️ Ajuste pedido à Mídia</em>';bt=''}
+      if(d.prega)pl=`<span class="ebpr">🎤 ${esc(String(d.prega).replace(/^professora?:\s*/i,''))}</span>`}
+    const th=pe&&pe.b&&hasMedia(pe.b)?media(pe.b,''):hasMedia(e)?media(e,''):'<div class="ebpd">EBD</div>';const dd=toD(e.data);
+    return `<div class="ebr${hj?' hj':''}${pas?' pas':''}"><div class="dt"><small>${DN[dd.getDay()].slice(0,3).toUpperCase()}</small><b>${pad(dd.getDate())}</b></div><div class="th">${th}</div><button type="button" class="tx" data-ebdl="${esc(e.data)}" aria-label="Lição de ${esc(pcD(e.data))}">${l&&l.tema?`<small>LIÇÃO${l.n?' '+esc(l.n):''}${l.mostrar?'':' · só a liderança vê'}</small><b>${esc(l.tema)}</b>${l.ref?`<span>📖 ${esc(l.ref)}</span>`:''}${pl}`:`<b class="vz">${pas?'Sem tema':'+ Escrever o tema da lição'}</b><span>${esc(pcD(e.data))}${e.hora?' · '+esc(e.hora):''}${e.cong?' · '+esc(e.cong):''}</span>${pl}`}${st}</button>${bt}</div>`}).join('');
+  return `<div class="lcard ebc"><div class="ebt"><div><h4>Programação de ${esc(mes.toLowerCase())}</h4><small>${evs.length?evs.length+(evs.length>1?' domingos':' domingo')+' · '+nT+' com tema'+(evs.filter(e=>PD[e.data]).length?' · '+evs.filter(e=>PD[e.data]).length+' com banner':''):'Nenhuma EBD marcada neste mês'}</small></div><div class="ebn"><button type="button" data-ebdm="-1" aria-label="Mês anterior"${EBDM<=-1?' disabled':''}>‹</button><button type="button" data-ebdm="1" aria-label="Próximo mês"${EBDM>=6?' disabled':''}>›</button></div></div>${rows||'<p class="lvz">Quando a EBD estiver na agenda, os domingos aparecem aqui.</p>'}<p class="lnt">Toque num domingo para escrever o tema da lição. Os banners que você pedir à Mídia aparecem no domingo deles.</p></div>`}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-ebdm]');if(m){e.preventDefault();EBDM=Math.max(-1,Math.min(6,EBDM+(+m.dataset.ebdm)));rAdmHome();return}
   const b=e.target.closest('[data-ebdl]');if(!b)return;e.preventDefault();const dt=b.dataset.ebdl,l=EBDL[dt]||{n:'',tema:'',ref:'',mostrar:true};
   $('#sheet').innerHTML=`<form class="bd ebf" id="febd" style="padding-top:24px"><small class="ebk">${esc(pcD(dt).toUpperCase())}</small><h2 style="font-size:22px;margin:4px 0 14px">Lição do domingo</h2><label>Número da lição<input name="n" maxlength="10" inputmode="numeric" value="${esc(l.n||'')}" placeholder="Ex.: 4"></label><label>Tema<input name="tema" maxlength="120" value="${esc(l.tema||'')}" placeholder="Ex.: Jacó e a escada de Betel"></label><label>Texto bíblico<input name="ref" maxlength="80" value="${esc(l.ref||'')}" placeholder="Ex.: Gênesis 28.10-22"></label><label class="ck"><input type="checkbox" name="mostrar" ${l.mostrar!==false?'checked':''}>Mostrar o tema para a igreja no cartão da EBD</label><p class="note" id="ebdm" style="margin:0 0 10px"></p><button class="btn" style="width:100%;background:#15803d">Salvar lição</button>${l.tema?'<button type="button" class="btn gh" data-ebdx="1" style="width:100%;margin-top:8px;background:none;color:#be123c">Apagar a lição</button>':''}<button type="button" class="btn gh" data-ebdf="1" style="width:100%;margin-top:4px;background:none">Fechar</button></form>`;
