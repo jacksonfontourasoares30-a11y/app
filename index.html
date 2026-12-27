@@ -1918,7 +1918,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='189';
+const APPV='190';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2567,13 +2567,20 @@ function rPal(){const el=$('#palC');if(!el)return;const x=palUlt();
 function palTick(){const x=palList().find(p=>p.id===PA.id);if(x&&PA.aud&&PA.aud.currentTime>=20)palContou(x.id);const c=$('#palC .pc');if(!x||!c||!PA.aud||PA.drag)return;
   const D=x.dur||PA.aud.duration||1,ct=PA.aud.currentTime;const r=c.querySelector('.prg');if(r){r.value=Math.round(ct);r.style.setProperty('--p',Math.min(100,ct/D*100)+'%')}
   const t=c.querySelector('.ptm span');if(t)t.textContent=mmss(ct)}
+/* v190: notificação de mídia do celular com o nome e a capinha */
+function msMeta(t,sub,img,acts){try{if(!('mediaSession' in navigator)||typeof MediaMetadata==='undefined')return;const art=[];
+  if(img&&/^data:image\/(jpeg|png|webp);/.test(img))art.push({src:img,sizes:'640x400',type:img.slice(5,img.indexOf(';'))});
+  else if(img&&/^https:\/\//.test(img))art.push({src:img,sizes:'512x512'});
+  art.push({src:new URL('icon-512.png',location.href).href,sizes:'512x512',type:'image/png'});
+  navigator.mediaSession.metadata=new MediaMetadata({title:t||'AD Carlos Barbosa',artist:sub||'AD Carlos Barbosa',album:'AD Carlos Barbosa',artwork:art});
+  if(acts)for(const[k,f]of Object.entries(acts)){try{navigator.mediaSession.setActionHandler(k,f)}catch(_){}}}catch(_){}}
 async function palTocar(id){const x=palList().find(p=>p.id===id);if(!x)return;
   if(PA.id===id&&PA.aud){if(PA.min){PA.min=false;PA.aud.play().catch(()=>{});rPal();return}if(PA.aud.paused)PA.aud.play().catch(()=>{});else PA.aud.pause();return}
   try{if(PA.aud){PA.aud.pause();if(PA.url)URL.revokeObjectURL(PA.url)}}catch(_){}
   PA.id=id;PA.min=false;PA.load=true;rPal();
   try{const r=await fetch(MIDIA+x.mid);if(!r.ok)throw 0;const b=await r.blob();PA.url=URL.createObjectURL(b);
     const a=new Audio();a.preload='auto';a.src=PA.url;PA.aud=a;
-    a.addEventListener('timeupdate',palTick);a.addEventListener('play',rPal);a.addEventListener('pause',rPal);a.addEventListener('ended',()=>{a.currentTime=0;PA.min=true;rPal()});
+    a.addEventListener('timeupdate',palTick);a.addEventListener('play',rPal);a.addEventListener('play',()=>{const F=cfg().fotos||{},fp=fotoK(F,'pastor');const fs=fp?fotoSrc(fp):'';msMeta(x.titulo||'Palavra do Pastor','AD Carlos Barbosa · Palavra do Pastor',fs,{seekbackward:()=>{a.currentTime=Math.max(0,a.currentTime-10)},seekforward:()=>{a.currentTime=Math.min(a.duration||1e9,a.currentTime+10)}})});a.addEventListener('pause',rPal);a.addEventListener('ended',()=>{a.currentTime=0;PA.min=true;rPal()});
     PA.load=false;await a.play()}catch(_){PA.load=false;PA.id='';PA.aud=null;const t=$('#palC .tm');if(t)t.textContent='Sem internet para baixar o áudio agora.'}
   rPal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pplay]');if(!b)return;e.preventDefault();palTocar(b.dataset.pplay)});
@@ -2687,7 +2694,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vplay]');i
   const x=vidList().find(v=>String(v.id)===b.dataset.vplay);if(!x)return;
   const el=$('#vidC');if(!el)return;VID.play=String(x.id);vidContar(x.id);
   el.innerHTML=`<div class="vidc"><video controls controlslist="nodownload noplaybackrate" autoplay playsinline preload="none" ${okImg(x.capa)?`poster="${x.capa}"`:''} src="${esc(x.url)}"></video><div class="vtx"><small>VÍDEO · ${esc(palQuando(x.criado).toUpperCase())}</small><b>${esc(x.titulo||'Vídeo da igreja')}</b>${vidEhAdm()?`<div class="vsub">${vidViewsTxt(x.id)}</div>`:''}<div class="vam vam2">${amBtn('v:'+x.id)}</div></div></div>`;
-  const vd=el.querySelector('video');if(vd)vd.play().catch(()=>{})});
+  const vd=el.querySelector('video');if(vd){vd.addEventListener('play',()=>msMeta(x.titulo||'Vídeo da igreja','AD Carlos Barbosa · Vídeo',x.capa,{seekbackward:()=>{vd.currentTime=Math.max(0,vd.currentTime-10)},seekforward:()=>{vd.currentTime=Math.min(vd.duration||1e9,vd.currentTime+10)}}));vd.play().catch(()=>{})}});
 /* liderança */
 const VR={file:null,url:'',capa:'',dur:0,st:'idle',prog:0,err:'',msg:''};
 function vidLimpar(){if(VR.url)URL.revokeObjectURL(VR.url);Object.assign(VR,{file:null,url:'',urlPub:'',capa:'',dur:0,st:'idle',prog:0,err:''})}
