@@ -2121,7 +2121,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='200';
+const APPV='201';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2992,11 +2992,12 @@ function rVidAdm(){const box=$('#viL');if(!box)return;const L=vidList();
 function vidTipo(file){const t=(file.type||'').toLowerCase();if(/^video\//.test(t))return t;
   const ext=((file.name||'').split('.').pop()||'').toLowerCase();
   return {mp4:'video/mp4',m4v:'video/x-m4v',mov:'video/quicktime',webm:'video/webm'}[ext]||'video/mp4'}
-function vidUpload(file){return new Promise((ok,no)=>{const fd=new FormData();
+async function vidToken(){try{const r=await SB.auth.getSession();return (r&&r.data&&r.data.session&&r.data.session.access_token)||''}catch(_){return ''}}
+async function vidUpload(file){const tk=await vidToken();if(!tk)throw new Error('sem login');return new Promise((ok,no)=>{const fd=new FormData();
   /* arquivo salvo do WhatsApp pode vir sem tipo no celular: reembrulha com o tipo certo, senão o servidor recusa */
   const blob=file.type===vidTipo(file)?file:new Blob([file],{type:vidTipo(file)});
   fd.append('file',blob,file.name||'video.mp4');
-  const xhr=new XMLHttpRequest();xhr.open('POST',VID_UP);
+  const xhr=new XMLHttpRequest();xhr.open('POST',VID_UP);xhr.setRequestHeader('Authorization','Bearer '+tk);
   xhr.upload.onprogress=e=>{if(e.lengthComputable){VR.prog=Math.round(e.loaded/e.total*100);const bar=document.querySelector('#viL .vprog i');if(bar)bar.style.width=VR.prog+'%';const tx=document.querySelector('#viL .vprog+.lim');if(tx)tx.textContent='Enviando… '+VR.prog+'%'}};
   xhr.onload=()=>{let j=null;try{j=JSON.parse(xhr.responseText)}catch(_){}
     const url=j&&(j.url||j.link||j.publicUrl||j.public_url);
