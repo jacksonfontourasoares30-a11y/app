@@ -534,7 +534,7 @@ nav a.on svg{background:#d9a52b;stroke:#0b2160;width:46px!important;height:30px!
 .tiles a small{font:700 10.5px Manrope,system-ui;color:var(--mut);margin-top:-4px}
 .tiles a span{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--rose);color:var(--wine)}.tiles a span .ic{width:24px;height:24px}
 .lid{display:flex;gap:12px;align-items:center;margin-top:12px;border-radius:18px;padding:15px;background:linear-gradient(135deg,#0b2160,#1546b8);color:#fff;text-decoration:none}.lid b{display:block}.lid small{opacity:.85;font-size:12.5px;font-weight:600}.lid .ic{width:26px;height:26px;color:#f3c65a;flex:none}
-.plc{margin:14px 0 4px;border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--sh);border:1.5px solid #f1c75b;color:var(--ink)}.plc .plt{display:flex;gap:12px;align-items:flex-start}.plc .pls{font-size:28px;line-height:1;flex:none;width:36px;text-align:center}.plc b{display:block;font-size:16px;margin-bottom:3px}.plc small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}.plc .plb{display:flex;gap:10px;margin-top:12px}.plc .plb button{flex:1;border:0;border-radius:14px;padding:11px 10px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}.plc .pla{background:#1747c9;color:#fff}.plc .plx{background:transparent;color:var(--mut)}.shr{display:flex;gap:12px;align-items:center;margin-top:10px;border-radius:18px;padding:14px;background:var(--card);box-shadow:var(--sh);width:100%;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.shr .ic{width:24px;height:24px;color:#25d366;flex:none}.shr small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.delc{color:#c0392b!important;background:transparent!important;border:0!important;text-decoration:underline;font-size:12.5px!important;padding:2px 4px!important}.dlx{background:#fdecea;border:1px solid #f5c6c0;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.45;color:#7a1f15}.dlx b{display:block;margin-bottom:4px}.btn.dlr{background:#c0392b}.plc{margin:14px 0 4px;border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--sh);border:1.5px solid #f1c75b;color:var(--ink)}.plc .plt{display:flex;gap:12px;align-items:flex-start}.plc .pls{font-size:28px;line-height:1;flex:none;width:36px;text-align:center}.plc b{display:block;font-size:16px;margin-bottom:3px}.plc small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}.plc .plb{display:flex;gap:10px;margin-top:12px}.plc .plb button{flex:1;border:0;border-radius:14px;padding:11px 10px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}.plc .pla{background:#1747c9;color:#fff}.plc .plx{background:transparent;color:var(--mut)}.shr{display:flex;gap:12px;align-items:center;margin-top:10px;border-radius:18px;padding:14px;background:var(--card);box-shadow:var(--sh);width:100%;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.shr .ic{width:24px;height:24px;color:#25d366;flex:none}.shr small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
 /* programação */
 .pdias{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 6px;padding:2px 16px}.pdias button{flex:none;border:0;border-radius:20px;padding:8px 14px;background:var(--card);box-shadow:var(--sh);font:800 13px Manrope,system-ui;color:var(--ink);cursor:pointer}.pdias button.on{background:var(--wine);color:#fff}
 .pg2{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:13px 14px;margin-bottom:9px;box-shadow:inset 4px 0 0 var(--cc),var(--sh)}.pg2 b{font:800 18px Archivo,system-ui;width:58px;flex:none}.pg2 div{font-weight:700}.pg2 small{display:block;font-weight:800;color:var(--cc);font-size:12.5px}
@@ -1497,11 +1497,30 @@ async function carregarSessao(){eu={email:null,nome:'',papel:null};
   canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=eu.dirige?['ba','rc']:['ba'];sessPronta=true;if(typeof onbLidChk==='function')onbLidChk()}
 async function entrarGoogle(){try{localStorage.setItem('voltar','admin')}catch(_){}
   await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}
+
+function delcForm(){const adm=eu&&(eu.papel==='admin'||eu.papel==='pastor');
+  $('#sheet').innerHTML=adm?`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:6px">Excluir minha conta</h2><p class="note" style="text-align:left">Administrador e pastor não podem excluir a própria conta por aqui, para o app não ficar sem quem cuida dele. Primeiro passe a função para outra pessoa na equipe.</p><div class="pcbt"><button class="p" data-delx="1">Entendi</button></div></div>`
+  :`<div class="bd" style="padding-top:24px"><h2 style="font-size:22px;margin-bottom:6px">Excluir minha conta</h2>
+  <p class="note" style="text-align:left;margin:0">Conta: <b>${esc(eu.email||'')}</b></p>
+  <div class="dlx"><b>O que será apagado</b>O seu login com o Google neste app e o seu cadastro na equipe (nome, e-mail e departamento). Você perde o acesso à Área da liderança.</div>
+  <p class="note" style="text-align:left;margin:0 0 14px">Os avisos, cartazes e escalas que você já publicou continuam no app, porque fazem parte da programação da igreja. Se um dia precisar voltar, é só pedir ao administrador para cadastrar seu e-mail de novo.</p>
+  <button class="btn dlr" data-delok="1">Excluir minha conta</button><div class="msg"></div>
+  <div class="pcbt" style="margin-top:10px"><button class="s" data-delx="1">Cancelar</button></div></div>`;
+  $('#modal').classList.add('on')}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-delc],[data-delok],[data-delx]');if(!t)return;e.preventDefault();
+  if(t.dataset.delc)return delcForm();
+  if(t.dataset.delx){try{closeM()}catch(_){$('#modal').classList.remove('on')}return}
+  if(t.dataset.delok){const m=t.parentElement.querySelector('.msg');t.disabled=true;if(m)m.textContent='Excluindo…';
+    try{const r=await SB.rpc('excluir_minha_conta');if(r.error)throw r.error;try{await SB.auth.signOut()}catch(_){}
+      $('#sheet').innerHTML=`<div class="bd" style="padding-top:30px;text-align:center"><div style="font-size:44px">✅</div><h2 style="font-size:21px;margin:8px 0 6px">Conta excluída</h2><p class="note" style="margin:0 0 18px">Seu login e seu cadastro na equipe foram apagados. Você continua usando o app normalmente, como membro.</p><div class="pcbt"><button class="p" data-delx="1">Fechar</button></div></div>`;
+      await carregarSessao();refreshAll();render()}
+    catch(err){if(m)m.textContent='Não deu certo. Confira a internet e tente de novo.';t.disabled=false}}});
+
 async function sair(){await SB.auth.signOut();await carregarSessao();refreshAll();render()}
 function rLock(){const L=$('#lock');
-  L.innerHTML=eu.email&&!eu.papel?`<b>O e-mail ${esc(eu.email)} não está autorizado.</b><br>Peça ao administrador do app para cadastrar seu e-mail na equipe.<div class="mini"><button data-sair="1">Sair</button></div>`
+  L.innerHTML=eu.email&&!eu.papel?`<b>O e-mail ${esc(eu.email)} não está autorizado.</b><br>Peça ao administrador do app para cadastrar seu e-mail na equipe.<div class="mini"><button data-sair="1">Sair</button> <button data-delc="1" class="delc">Excluir conta</button></div>`
   :`<b style="color:var(--ink)">Área da liderança</b><br>Entre com a sua conta Google. Só os e-mails cadastrados pelo administrador conseguem publicar.<button class="btn" data-entrar="1" style="width:100%;margin-top:14px">Entrar com Google</button>${(typeof ehIOS==='function'&&ehIOS())?'<small style="display:block;margin-top:10px;font-size:12.4px;line-height:1.5;color:var(--mut)">Não conseguiu entrar no iPhone? Abra <b>adcarlosbarbosa.github.io</b> no Safari, entre com o Google por lá e depois volte pelo ícone do app.</small>':''}`;
-  const who=$('#quem');if(who)who.innerHTML=eu.papel?`Conectado como <b>${esc(eu.nome||eu.email)}</b> · ${esc((PAPEIS[eu.papel]||{}).nome||eu.papel)} <button data-sair="1" class="mini-b">Sair</button>`:''}
+  const who=$('#quem');if(who)who.innerHTML=eu.papel?`Conectado como <b>${esc(eu.nome||eu.email)}</b> · ${esc((PAPEIS[eu.papel]||{}).nome||eu.papel)} <button data-sair="1" class="mini-b">Sair</button> <button data-delc="1" class="mini-b delc">Excluir conta</button>`:''}
 
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const PAL=['#1546b8','#c2410c','#0f766e','#7c3aed','#b45309','#be185d','#0b2160','#4d7c0f'];
@@ -2102,7 +2121,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='199';
+const APPV='200';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
