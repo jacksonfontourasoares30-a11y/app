@@ -534,7 +534,7 @@ nav a.on svg{background:#d9a52b;stroke:#0b2160;width:46px!important;height:30px!
 .tiles a small{font:700 10.5px Manrope,system-ui;color:var(--mut);margin-top:-4px}
 .tiles a span{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--rose);color:var(--wine)}.tiles a span .ic{width:24px;height:24px}
 .lid{display:flex;gap:12px;align-items:center;margin-top:12px;border-radius:18px;padding:15px;background:linear-gradient(135deg,#0b2160,#1546b8);color:#fff;text-decoration:none}.lid b{display:block}.lid small{opacity:.85;font-size:12.5px;font-weight:600}.lid .ic{width:26px;height:26px;color:#f3c65a;flex:none}
-.shr{display:flex;gap:12px;align-items:center;margin-top:10px;border-radius:18px;padding:14px;background:var(--card);box-shadow:var(--sh);width:100%;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.shr .ic{width:24px;height:24px;color:#25d366;flex:none}.shr small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.plc{margin:14px 0 4px;border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--sh);border:1.5px solid #f1c75b;color:var(--ink)}.plc .plt{display:flex;gap:12px;align-items:flex-start}.plc .pls{font-size:28px;line-height:1;flex:none;width:36px;text-align:center}.plc b{display:block;font-size:16px;margin-bottom:3px}.plc small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}.plc .plb{display:flex;gap:10px;margin-top:12px}.plc .plb button{flex:1;border:0;border-radius:14px;padding:11px 10px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}.plc .pla{background:#1747c9;color:#fff}.plc .plx{background:transparent;color:var(--mut)}.shr{display:flex;gap:12px;align-items:center;margin-top:10px;border-radius:18px;padding:14px;background:var(--card);box-shadow:var(--sh);width:100%;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.shr .ic{width:24px;height:24px;color:#25d366;flex:none}.shr small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
 /* programação */
 .pdias{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 6px;padding:2px 16px}.pdias button{flex:none;border:0;border-radius:20px;padding:8px 14px;background:var(--card);box-shadow:var(--sh);font:800 13px Manrope,system-ui;color:var(--ink);cursor:pointer}.pdias button.on{background:var(--wine);color:#fff}
 .pg2{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:13px 14px;margin-bottom:9px;box-shadow:inset 4px 0 0 var(--cc),var(--sh)}.pg2 b{font:800 18px Archivo,system-ui;width:58px;flex:none}.pg2 div{font-weight:700}.pg2 small{display:block;font-weight:800;color:var(--cc);font-size:12.5px}
@@ -1179,6 +1179,7 @@ html,body{overscroll-behavior-y:contain}
   <section id="inicio">
     <div id="congCard"></div><div id="urg"></div>
     <div class="hero" id="hero"></div>
+    <div id="plC" hidden></div>
     <div id="conhC"></div>
     <div id="palC"></div>
     <div id="vidC"></div>
@@ -1247,6 +1248,7 @@ html,body{overscroll-behavior-y:contain}
     <a class="lid" href="#admin"><svg class="ic"><use href="#i-shield"/></svg><div><b>Área da liderança</b><small>Publicar avisos, eventos e escalas</small></div></a>
     <a class="shr tmr" href="#mais" id="temaM"><span class="tmi"><svg class="ic"><use href="#i-sun"/></svg></span><div><b>Tema da tela</b><small id="temaMs">Claro</small></div></a>
     <button class="shr sgm" data-sug="1"><span class="sgi">💡</span><div><b>Sugestões para o app <i class="sgn">NOVO</i></b><small>Dê sua ideia. Pode ser sem nome.</small></div></button>
+    <button class="shr sgm" data-plf="1" id="bPlay" hidden><span class="sgi">⭐</span><div><b>Avaliar o app na Play Store</b><small>Seu comentário ajuda a liberar o app para todos.</small></div></button>
     <button class="shr" data-shareapp="1"><svg class="ic"><use href="#i-chat"/></svg><div><b>Compartilhar o app</b><small>Envie o link pelo WhatsApp</small></div></button>
     <a class="shr" href="privacidade.html"><svg class="ic"><use href="#i-shield"/></svg><div><b>Privacidade</b><small>O que o app guarda e quem pode ver</small></div></a>
   </section>
@@ -2044,6 +2046,15 @@ try{const q=new URLSearchParams(location.search);const nf=q.get('notif');if(nf==
     try{history.replaceState(null,'',r)}catch(_){}}
   else{try{FCM=localStorage.getItem('fcmToken')||null}catch(_){}}}catch(_){}
 const ehAppLoja=()=>!!FCM;
+const PLAYURL='https://play.google.com/store/apps/details?id=br.com.adcarlosbarbosa.app';
+function plMostra(){try{const b=document.getElementById('bPlay');if(b&&emApp())b.hidden=false}catch(_){}}
+function plHome(){try{const c=document.getElementById('plC');if(!c)return;let ok=false;try{ok=localStorage.getItem('plOk')==='1'}catch(_){}
+  if(!emApp()||ok||Date.now()>new Date('2027-01-31T23:59:00-03:00').getTime()){c.hidden=true;return}
+  if(!c.dataset.f){c.innerHTML='<div class="plc"><div class="plt"><span class="pls">⭐</span><div><b>Ajude o app a chegar na Play Store</b><small>Deixe um comentário sobre o app na Play Store. Leva 1 minuto e ajuda o Google a liberar o app para toda a igreja.</small></div></div><div class="plb"><button class="plx" data-plok="1">Já comentei</button><button class="pla" data-plf="1" data-plok="1">Comentar agora</button></div></div>';c.dataset.f='1'}
+  c.hidden=false}catch(_){}}
+setTimeout(plMostra,0);setTimeout(plMostra,3000);setTimeout(plHome,0);setTimeout(plHome,3000);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-plok]');if(!t)return;try{localStorage.setItem('plOk','1')}catch(_){}if(!t.dataset.plf){e.preventDefault()}setTimeout(()=>{const c=document.getElementById('plC');if(c)c.hidden=true},300)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-plf]')){e.preventDefault();location.href=PLAYURL}});
 function emApp(){if(FCM)return true;let r=false;try{r=/^android-app:\/\/br\.com\.adcarlosbarbosa\.app/.test(document.referrer||'');if(r)sessionStorage.setItem('emApp','1');else r=sessionStorage.getItem('emApp')==='1'}catch(_){}return r}
 try{emApp()}catch(_){}
 async function fcmSalvar(){if(!FCM||typeof SB==='undefined')return;
@@ -2091,7 +2102,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='198';
+const APPV='199';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2320,7 +2331,7 @@ function sgForm(){let nm='';try{nm=localStorage.getItem('meuNome')||''}catch(_){
     const cat=(f.querySelector('[data-sgc].on')||{}).dataset?.sgc||'ideia';const d={cat,texto:tx.slice(0,500)};if(!f.elements.anon.checked&&nm)d.nome=nm.slice(0,60);
     b.disabled=true;m.textContent='Enviando…';
     try{const r=await SB.from('recebidos').insert({tipo:'sugestao',dados:d});if(r.error)throw r.error;
-      $('#sheet').innerHTML=`<div class="bd" style="padding-top:30px;text-align:center"><div style="font-size:46px">🙏</div><h2 style="font-size:21px;margin:8px 0 6px">Obrigado pela sugestão!</h2><p class="note" style="margin:0 0 18px">A Mídia e o pastor já receberam. As melhores ideias entram nas próximas atualizações.</p><div class="pcbt"><button class="p" data-sgfim="1">Fechar</button></div></div>`}
+      $('#sheet').innerHTML=`<div class="bd" style="padding-top:30px;text-align:center"><div style="font-size:46px">🙏</div><h2 style="font-size:21px;margin:8px 0 6px">Obrigado pela sugestão!</h2><p class="note" style="margin:0 0 18px">A Mídia e o pastor já receberam. As melhores ideias entram nas próximas atualizações.</p>${emApp()?`<button class="btn" data-plf="1" style="margin:0 0 10px">⭐ Deixar também na Play Store</button><p class="note" style="margin:0 0 14px;font-size:13px">Seu comentário lá ajuda o Google a liberar o app para todos.</p>`:''}<div class="pcbt"><button class="p" data-sgfim="1">Fechar</button></div></div>`}
     catch(err){m.textContent=/limite/.test(String(err&&err.message||''))?'Muitos envios agora. Tente de novo daqui a pouco.':'Não deu certo. Confira a internet e tente de novo.';b.disabled=false}})}
 function sgLista(msg){const it=x=>{const d=x.dados||{},[t,c]=SGC[d.cat]||SGC.outro;let q='';try{q=new Date(x.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(_){}
     return `<div class="sgit"><span class="sgt${c?' '+c:''}">${t}</span><button type="button" class="sgar" data-sgdel="${esc(x.id)}">Arquivar</button><p>${esc(d.texto||'')}</p><small>${d.nome?esc(d.nome):'Anônimo'} · ${esc(q)}</small></div>`};
