@@ -2152,7 +2152,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='204';
+const APPV='205';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3016,7 +3016,7 @@ const ytList=()=>[...(S.youtube||[])].filter(x=>ytId(x.url)).sort((a,b)=>(String
 const ytThumb=x=>'https://i.ytimg.com/vi/'+ytId(x.url)+'/hqdefault.jpg';
 const ytQuando=x=>{try{return x.data?fmt(x.data,{weekday:'long',day:'numeric',month:'long'}):''}catch(_){return ''}};
 const ytCurto=x=>{try{return x.data?fmt(x.data,{day:'numeric',month:'long'}):''}catch(_){return ''}};
-const ytReac=x=>{try{const n=amTot('v:'+x.id);return n?' · 🙏 '+n:''}catch(_){return ''}};
+const ytReac=x=>{try{const k='v:'+x.id,n=amTot(k);return n?' · '+amStack(k).map(amEmo).join('')+' '+n:''}catch(_){return ''}};
 const ytNovo=x=>x&&x.data&&(Date.now()-toD(x.data).getTime())<14*864e5;
 function ytCapa(x,nv){return `<div class="ytv"><img src="${ytThumb(x)}" alt="" loading="lazy" onerror="this.style.display='none'">${nv?'<span class="nv">NOVO</span>':''}<span class="pl"></span></div>`}
 function rYt(){const box=$('#ytL');if(!box)return;const c=$('#ytCanal');if(c)c.href=(cfg().canal&&/^https:\/\//.test(cfg().canal))?cfg().canal:YT_CANAL;
@@ -3034,8 +3034,8 @@ function rYtHome(){const hero=$('#hero');if(!hero)return;let h=$('#ytH');
 function ytAbrir(id){const x=(S.youtube||[]).find(y=>String(y.id)===String(id));if(!x)return;const v=ytId(x.url);if(!v)return;ytFechar();
   const d=document.createElement('div');d.id='ytP';
   d.innerHTML=`<div><button class="fx" data-ytx="1" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button><div class="grab"></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0" title="${esc(x.titulo||'Vídeo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytin"><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(x))}</small></div><div class="ytam">${amBtn('v:'+x.id)}</div><div class="ac"><button data-ytsh="${esc(x.id)}"><svg class="ic"><use href="#i-share"/></svg>Compartilhar</button><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg>Abrir no YouTube</a></div></div>`;
-  document.body.appendChild(d);document.body.style.overflow='hidden'}
-function ytFechar(){const d=$('#ytP');if(d){d.remove();document.body.style.overflow=''}}
+  document.body.appendChild(d);document.body.style.overflow='hidden';try{amLoad().then(()=>{try{amPaint('v:'+x.id)}catch(_){}})}catch(_){}}
+function ytFechar(){const d=$('#ytP');if(d){d.remove();document.body.style.overflow='';try{if(cur()==='videos')rYt()}catch(_){}}}
 addEventListener('hashchange',ytFechar);
 async function ytCompartilhar(id){const x=(S.youtube||[]).find(y=>String(y.id)===String(id));if(!x)return;const url='https://www.youtube.com/watch?v='+ytId(x.url);const t=(x.titulo||'Vídeo da igreja')+' · AD Carlos Barbosa';
   try{if(navigator.share){await navigator.share({title:t,text:t,url});return}}catch(_){return}
