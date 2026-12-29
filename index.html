@@ -426,7 +426,7 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 #ytP>div{width:100%;max-width:640px;background:var(--card);border-radius:26px 26px 0 0;padding:14px 16px calc(22px + env(safe-area-inset-bottom))}
 #ytP .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
 #ytP .fr{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}#ytP iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#ytP .ytin{padding:14px 2px 0}
+#ytP .ytin{padding:14px 2px 0}#ytP .ytam{margin-top:12px;position:relative}#ytP .ytam .amb{display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:99px;border:1.5px solid #fecdd3;background:#fff5f6;color:#e11d48;padding:8px 16px;font:800 14.5px Manrope,system-ui,sans-serif}#ytP .ytam .amb.on{background:#e11d48;border-color:#e11d48;color:#fff}#ytP .ytam .amb .rqs i{font-style:normal}
 #ytP .ac{display:flex;gap:10px;margin-top:14px}#ytP .ac>*{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;background:var(--rose);color:var(--wine);font:800 14.5px Manrope,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
 #ytP .ac .ic{width:18px;height:18px}
 #ytP .fx{position:absolute;right:14px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--rose);color:var(--ink);display:grid;place-items:center;cursor:pointer}#ytP .fx .ic{width:18px;height:18px}
@@ -2152,7 +2152,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='203';
+const APPV='204';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3016,14 +3016,15 @@ const ytList=()=>[...(S.youtube||[])].filter(x=>ytId(x.url)).sort((a,b)=>(String
 const ytThumb=x=>'https://i.ytimg.com/vi/'+ytId(x.url)+'/hqdefault.jpg';
 const ytQuando=x=>{try{return x.data?fmt(x.data,{weekday:'long',day:'numeric',month:'long'}):''}catch(_){return ''}};
 const ytCurto=x=>{try{return x.data?fmt(x.data,{day:'numeric',month:'long'}):''}catch(_){return ''}};
+const ytReac=x=>{try{const n=amTot('v:'+x.id);return n?' · 🙏 '+n:''}catch(_){return ''}};
 const ytNovo=x=>x&&x.data&&(Date.now()-toD(x.data).getTime())<14*864e5;
 function ytCapa(x,nv){return `<div class="ytv"><img src="${ytThumb(x)}" alt="" loading="lazy" onerror="this.style.display='none'">${nv?'<span class="nv">NOVO</span>':''}<span class="pl"></span></div>`}
 function rYt(){const box=$('#ytL');if(!box)return;const c=$('#ytCanal');if(c)c.href=(cfg().canal&&/^https:\/\//.test(cfg().canal))?cfg().canal:YT_CANAL;
   const L=ytList();
   if(!L.length){box.innerHTML='<div class="card"><p class="note" style="margin:0">Ainda não tem vídeos aqui. Toque no botão acima para ver o canal.</p></div>';return}
   const [a,...r]=L;
-  box.innerHTML=`<button class="ytf" data-ytp="${esc(a.id)}">${ytCapa(a,ytNovo(a))}<div class="ytin"><b>${esc(a.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(a))}</small></div></button>`
-   +(r.length?`<div class="yth">Vídeos anteriores</div>`+r.map(x=>`<button class="ytr" data-ytp="${esc(x.id)}">${ytCapa(x)}<div><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytCurto(x))}</small></div></button>`).join(''):'')}
+  box.innerHTML=`<button class="ytf" data-ytp="${esc(a.id)}">${ytCapa(a,ytNovo(a))}<div class="ytin"><b>${esc(a.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(a))}${ytReac(a)}</small></div></button>`
+   +(r.length?`<div class="yth">Vídeos anteriores</div>`+r.map(x=>`<button class="ytr" data-ytp="${esc(x.id)}">${ytCapa(x)}<div><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytCurto(x))}${ytReac(x)}</small></div></button>`).join(''):'')}
 function rYtHome(){const hero=$('#hero');if(!hero)return;let h=$('#ytH');
   const u=ytList()[0];const ok=u&&ytNovo(u);
   if(!ok){if(h)h.remove();return}
@@ -3032,7 +3033,7 @@ function rYtHome(){const hero=$('#hero');if(!hero)return;let h=$('#ytH');
   h.dataset.ytp=String(u.id);h.innerHTML=`${ytCapa(u)}<div><i>🎬 NOVO VÍDEO</i><b>${esc(u.titulo||'Vídeo da igreja')}</b><small>Toque para assistir</small></div>`}
 function ytAbrir(id){const x=(S.youtube||[]).find(y=>String(y.id)===String(id));if(!x)return;const v=ytId(x.url);if(!v)return;ytFechar();
   const d=document.createElement('div');d.id='ytP';
-  d.innerHTML=`<div><button class="fx" data-ytx="1" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button><div class="grab"></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0" title="${esc(x.titulo||'Vídeo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytin"><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(x))}</small></div><div class="ac"><button data-ytsh="${esc(x.id)}"><svg class="ic"><use href="#i-share"/></svg>Compartilhar</button><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg>Abrir no YouTube</a></div></div>`;
+  d.innerHTML=`<div><button class="fx" data-ytx="1" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button><div class="grab"></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0" title="${esc(x.titulo||'Vídeo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytin"><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(x))}</small></div><div class="ytam">${amBtn('v:'+x.id)}</div><div class="ac"><button data-ytsh="${esc(x.id)}"><svg class="ic"><use href="#i-share"/></svg>Compartilhar</button><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg>Abrir no YouTube</a></div></div>`;
   document.body.appendChild(d);document.body.style.overflow='hidden'}
 function ytFechar(){const d=$('#ytP');if(d){d.remove();document.body.style.overflow=''}}
 addEventListener('hashchange',ytFechar);
