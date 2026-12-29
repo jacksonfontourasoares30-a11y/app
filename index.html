@@ -1555,7 +1555,7 @@ async function carregarSessao(){eu={email:null,nome:'',papel:null};
   try{const {data:{session}}=await SB.auth.getSession();
     if(session&&session.user){eu.email=String(session.user.email||'').toLowerCase();eu.nome=(session.user.user_metadata&&(session.user.user_metadata.full_name||session.user.user_metadata.name))||eu.email;
       const r=await SB.from('equipe').select('*').eq('email',eu.email).maybeSingle();if(r.data){eu.papel=r.data.papel;eu.nome=r.data.nome||eu.nome;eu.dep=r.data.departamento||'';eu.dirige=String(r.data.dirige||'').trim()}try{const tk=localStorage.getItem('fcmToken');if(tk)SB.rpc('fcm_email',{p_token:tk}).then(()=>{},()=>{})}catch(_){}}}catch(_){}
-  canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=eu.dirige?['ba','rc']:['ba'];sessPronta=true;if(typeof onbLidChk==='function')onbLidChk()}
+  canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=(eu.dirige?['ba','rc']:['ba']).concat(ebdDono()?['me']:[]);sessPronta=true;if(typeof onbLidChk==='function')onbLidChk()}
 async function entrarGoogle(){try{localStorage.setItem('voltar','admin')}catch(_){}
   await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}
 
@@ -2182,7 +2182,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='212';
+const APPV='213';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3581,7 +3581,7 @@ document.addEventListener('change',async e=>{const i=e.target.closest('input[dat
 
 function depLogoSrc(dep){try{const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const c=cfg(),D=Array.isArray(c.deps)?c.deps:[],F=c.fotos||{};const d=D.find(x=>nz(x.nome)===nz(dep));if(!d)return '';const lg=fotoK(F,'dep:'+d.nome+':logo');return lg?fotoSrc(lg):''}catch(_){return ''}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nlgo]');if(!b)return;const t=document.getElementById(b.dataset.nlgo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-function rLiderHome(){pcMaybe();try{TABS.lider=(eu&&eu.dirige)?['ba','rc']:['ba']}catch(_){}const nm=(eu&&eu.nome)||'Líder',dep=(eu&&eu.dep)||'';
+function rLiderHome(){pcMaybe();try{TABS.lider=((eu&&eu.dirige)?['ba','rc']:['ba']).concat(ebdDono()?['me']:[])}catch(_){}const nm=(eu&&eu.nome)||'Líder',dep=(eu&&eu.dep)||'';
   const meus=ALL.banners.filter(x=>x.autor_email===eu.email&&!x.evento).sort((a,b)=>String(b.criado||b.id).localeCompare(String(a.criado||a.id)));
   const vivo=x=>!x.ate||x.ate>=TODAY;
   const fut=x=>!!(x.inicio&&x.inicio>TODAY);const est=x=>x.status==='pendente'?['am','Esperando o pastor']:x.status==='recusado'?['rd','Recusado']:fut(x)?['pg','Programado']:vivo(x)?['gr','No ar']:['cz','Encerrado'];
