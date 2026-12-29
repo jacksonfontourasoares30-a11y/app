@@ -2182,7 +2182,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='210';
+const APPV='211';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3159,16 +3159,26 @@ async function mePublicar(btn){if(ME.ebd)return meEnviarEbd(btn);const m=$('#meM
     m.textContent=`Pronto! ${lista.length} cultos publicados na escala da ${cn}.`}
   catch(err){m.textContent='Não deu certo. Tente de novo.'}
   btn.disabled=false}
+
+/* v211: cabeçalho do PDF com o logo de verdade do app (A e D brancos + chama dourada, faixa azul) */
+function mePdfTopo(){const W=1820,H=250,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b2160');g.addColorStop(.55,'#1747c9');g.addColorStop(1,'#2f6bff');rr(0,0,W,H,36);x.fillStyle=g;x.fill();
+  const sc=(H*.74)/619,lw=1028*sc,ox=46,oy=(H-619*sc)/2;x.save();x.translate(ox,oy);x.scale(sc,sc);
+  x.fillStyle='#fff';x.fill(new Path2D(AD_P.A),'evenodd');x.fill(new Path2D(AD_P.D),'evenodd');
+  const fg=x.createLinearGradient(380,0,720,619);fg.addColorStop(0,'#f7d77e');fg.addColorStop(.45,'#e2b23e');fg.addColorStop(1,'#c28d22');x.fillStyle=fg;x.fill(new Path2D(AD_P.flame),'evenodd');x.restore();
+  const tx=ox+lw+34;x.fillStyle='rgba(255,255,255,.82)';x.font='700 34px Manrope, Arial, sans-serif';x.fillText('I G R E J A',tx,84);
+  x.fillStyle='#fff';x.font='900 58px Archivo, Manrope, Arial, sans-serif';x.fillText('ASSEMBLEIA DE DEUS',tx,148);x.fillText('CARLOS BARBOSA',tx,208);
+  return {img:c.toDataURL('image/png'),ratio:H/W}}
 const meLib=()=>new Promise((ok,no)=>{if(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)return ok();
   const add=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)};
   add('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',()=>add('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js',ok))});
 async function mePdf(btn){const m=$('#meM');btn.disabled=true;m.textContent='Gerando o PDF…';
   try{await meLib();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const cn=ME.cong,[y,mo]=ME.mes.split('-').map(Number);const W=210;let yy=16;
     doc.setFont('helvetica','normal');
-    if(ME.msg){doc.setFontSize(9.5);doc.setTextColor(20);const t=doc.splitTextToSize(ME.msg.toUpperCase(),W-28);doc.text(t,14,yy);yy+=t.length*4.4+4}
-    doc.setFillColor(11,33,96);doc.roundedRect(14,yy,13,13,2,2,'F');doc.setTextColor(245,179,30);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('AD',20.5,yy+8.6,{align:'center'});
-    doc.setTextColor(192,22,29);doc.setFontSize(15);doc.text(((ME.ebd?'ESCALA DA EBD · ':'ESCALA · ')+cn+' · '+MES[mo-1]+' '+y).toUpperCase(),31,yy+6);
-    doc.setTextColor(90);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Assembleia de Deus · Carlos Barbosa',31,yy+11);yy+=17;
+    {const tp=mePdfTopo(),tw=W-28,th=tw*tp.ratio;doc.addImage(tp.img,'PNG',14,yy,tw,th);yy+=th+8}
+    doc.setTextColor(192,22,29);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(((ME.ebd?'ESCALA DA EBD · ':'ESCALA · ')+cn+' · '+MES[mo-1]+' '+y).toUpperCase(),14,yy+2);yy+=8;
+    if(ME.msg){doc.setFont('helvetica','italic');doc.setFontSize(9.5);doc.setTextColor(60);const t=doc.splitTextToSize(ME.msg,W-28);doc.text(t,14,yy);yy+=t.length*4.4+3;doc.setFont('helvetica','normal')}
     const body=ME.itens.map(i=>[i.data.slice(8,10)+'/'+i.data.slice(5,7),meDiaLongo(i.data),i.hora||'',(i.nh?'NÃO HAVERÁ':(i.culto||'').toUpperCase()+((i.pessoas||[]).length?'  ·  '+i.pessoas.join('  ·  ').toUpperCase():'')),i.nh?'':(i.grupo||'').toUpperCase()]);
     doc.autoTable({startY:yy,head:[['DATA','DIA','HORA','CULTO / ESCALADOS','LOUVOR']],body,theme:'grid',margin:{left:14,right:14},
       styles:{font:'helvetica',fontSize:8.6,cellPadding:2.2,lineColor:[200,204,214],lineWidth:.2,textColor:20,valign:'middle'},
