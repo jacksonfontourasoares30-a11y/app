@@ -409,6 +409,10 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .tiles a span{color:#fff!important}
 
 
+.mec.cx{box-shadow:var(--sh),inset 4px 0 0 #dc2626}.mecx{display:block;margin-top:6px;font:700 12.5px Manrope,system-ui,sans-serif;color:#dc2626}
+.mecxw{margin:-4px 2px 12px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#b91c1c;font:700 13px Manrope,system-ui,sans-serif}
+.mer i.cx{color:#dc2626}.megr button.cx{border-color:#f3a3a3;color:#b91c1c}.megr button.cx.on{background:#fde2e2;border-color:#dc2626;color:#b91c1c}
+.mecxp{margin:8px 2px 0;font:700 13px Manrope,system-ui,sans-serif;color:#dc2626}
 .mechips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 10px;padding:2px 16px;scrollbar-width:none}.mechips::-webkit-scrollbar{display:none}
 .mechips button{flex:none;padding:9px 15px;border-radius:99px;border:0;background:var(--card);box-shadow:var(--sh);font:800 14px Manrope,system-ui,sans-serif;color:var(--ink);cursor:pointer}.mechips button.on{background:#1546b8;color:#fff}
 .memes{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:6px 8px;margin-bottom:10px}.memes b{font:800 17px Archivo,Manrope,system-ui,sans-serif;color:var(--ink)}.memes button{width:42px;height:42px;border:0;border-radius:12px;background:var(--rose);color:var(--wine);font:800 22px system-ui;cursor:pointer}
@@ -2178,7 +2182,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='207';
+const APPV='208';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3067,12 +3071,12 @@ async function rMont(){const box=$('#meA');if(!box)return;
   if(!ME.row){box.innerHTML='<div class="lim" style="text-align:center">Carregando a lista de nomes…</div>';
     try{await meCarregar()}catch(_){box.innerHTML='<div class="perr">Não deu para abrir o montador agora. Verifique a internet e tente de novo.</div>';return}}
   const congs=cfg().congs||[];if(!ME.cong)ME.cong=congs[0]||'Sede';if(!ME.mes)ME.mes=meProxMes();if(!ME.ld){meAbrirMes();ME.ld=true}
-  const [y,m]=ME.mes.split('-').map(Number);const nOk=ME.itens.filter(mePronto).length;
-  const card=i=>`<button type="button" class="mec${mePronto(i)?' ok':''}${i.nh?' nh':''}" data-mek="${esc(i.k)}"><span class="med"><small>${meDia(i.data)}</small><b>${esc(i.data.slice(8,10))}</b></span><span class="mei"><span class="met"><span>${esc(i.nh?'Não haverá':(i.culto||'Culto'))}</span><small>${esc(i.hora||'')}</small></span>${i.nh?'':`<span class="mep">${(i.pessoas||[]).map(p=>`<i>${esc(p)}</i>`).join('')}${i.grupo?`<i class="g">🎵 ${esc(i.grupo)}</i>`:''}${(!i.pessoas||!i.pessoas.length)&&!i.grupo?'<i class="add">＋ Escalar</i>':''}</span>`}</span></button>`;
+  const [y,m]=ME.mes.split('-').map(Number);const nOk=ME.itens.filter(mePronto).length;const nCx=ME.itens.filter(x=>meChoquesItem(x).length).length;
+  const card=i=>{const cx=meChoquesItem(i);return `<button type="button" class="mec${mePronto(i)?' ok':''}${i.nh?' nh':''}${cx.length?' cx':''}" data-mek="${esc(i.k)}"><span class="med"><small>${meDia(i.data)}</small><b>${esc(i.data.slice(8,10))}</b></span><span class="mei"><span class="met"><span>${esc(i.nh?'Não haverá':(i.culto||'Culto'))}</span><small>${esc(i.hora||'')}</small></span>${i.nh?'':`<span class="mep">${(i.pessoas||[]).map(p=>`<i>${esc(p)}</i>`).join('')}${i.grupo?`<i class="g">🎵 ${esc(i.grupo)}</i>`:''}${(!i.pessoas||!i.pessoas.length)&&!i.grupo?'<i class="add">＋ Escalar</i>':''}</span>${cx.map(t=>`<span class="mecx">⚠ ${esc(t)}</span>`).join('')}`}</span></button>`};
   box.innerHTML=`<div class="prec" style="padding-bottom:14px"><p style="margin:0">Escolha a congregação e o mês. Toque em cada culto para escolher os escalados e o louvor. Tudo fica salvo como rascunho até você publicar.</p></div>
   <div class="mechips">${congs.map(c=>`<button type="button" data-mecong="${esc(c)}" class="${c===ME.cong?'on':''}">${esc(c)}</button>`).join('')}</div>
   <div class="memes"><button type="button" data-memes="-1" aria-label="Mês anterior">‹</button><b>${MES[m-1].replace(/^./,c=>c.toUpperCase())} de ${y}</b><button type="button" data-memes="1" aria-label="Próximo mês">›</button></div>
-  <div class="meprog"><div><i style="width:${ME.itens.length?Math.round(nOk/ME.itens.length*100):0}%"></i></div>${nOk} de ${ME.itens.length} prontos</div>
+  <div class="meprog"><div><i style="width:${ME.itens.length?Math.round(nOk/ME.itens.length*100):0}%"></i></div>${nOk} de ${ME.itens.length} prontos</div>${nCx?`<div class="mecxw">⚠ ${nCx} culto${nCx>1?'s têm':' tem'} irmão ou grupo que também está escalado em outra congregação no mesmo horário.</div>`:''}
   ${ME.origem==='publicada'?'<p class="note" style="text-align:left;margin:0 0 10px">Esta é a escala que já está publicada. Pode ajustar e publicar de novo.</p>':''}
   ${ME.itens.length?ME.itens.map(card).join(''):'<div class="card"><p class="note" style="margin:0">Nenhum culto fixo cadastrado para esta congregação. Use “Culto extra”.</p></div>'}
   <div class="merow"><button type="button" class="btn gh" data-meadd="1">＋ Culto extra</button><button type="button" class="btn gh" data-mereset="1">Começar de novo</button></div>
@@ -3080,6 +3084,25 @@ async function rMont(){const box=$('#meA');if(!box)return;
   <label class="ck" style="margin-top:6px"><input type="checkbox" id="meAv" checked> Avisar os irmãos da ${esc(ME.cong)} com notificação ao publicar</label>
   <div class="mebar"><button type="button" class="btn gh" data-mepdf="1">📄 Gerar PDF</button><button type="button" class="btn" data-mepub="1">Publicar no app</button></div>
   <div class="msg" id="meM"></div><p class="note" id="meSv" style="margin:6px 0 0"></p>`}
+
+/* v208: choque entre congregações — mesmo irmão ou grupo, no mesmo dia e horário, em outra congregação */
+const meNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,]/g,' ').replace(/\b(pr|pra|pb|ev|dc|diac|miss|irm|irma|pastor|pastora|presb)\b/g,' ').replace(/\s+/g,' ').trim();
+const meMin=h=>{const m=/^(\d{1,2}):(\d{2})/.exec(h||'');return m?(+m[1])*60+(+m[2]):null};
+const meHoraPerto=(a,b)=>{const x=meMin(a),y=meMin(b);return x===null||y===null?true:Math.abs(x-y)<120};
+function meOutros(data){const mes=data.slice(0,7),out=[];const rasc=(ME.row&&ME.row.dados.rasc)||{};
+  for(const c of (cfg().congs||[])){if(c===ME.cong)continue;const r=rasc[c+'|'+mes];
+    const L=(r&&Array.isArray(r.itens))?r.itens.filter(x=>!x.nh).map(x=>({cong:c,data:x.data,hora:x.hora,pessoas:x.pessoas||[],grupo:x.grupo||''}))
+      :(ALL.escalas||[]).filter(x=>x.cong===c&&x.data===data&&!/n[ãa]o haver/i.test(x.culto||'')).map(x=>({cong:c,data:x.data,hora:x.hora,pessoas:x.pessoas||[],grupo:x.grupo||''}));
+    for(const x of L)if(x.data===data)out.push(x)}
+  return out}
+const meGrTok=g=>String(g||'').split(/\s*(?:\/|,|\be\b)\s*/i).map(meNorm).filter(t=>t.length>1);
+function meChoque(i,nome,grupo){if(!i||i.nh)return null;const o=meOutros(i.data).filter(x=>meHoraPerto(x.hora,i.hora));
+  if(nome){const n=meNorm(nome);if(!n)return null;const hit=o.find(x=>x.pessoas.some(p=>{const q=meNorm(p);return q===n||(q.length>4&&n.length>4&&(q.includes(n)||n.includes(q)))}));return hit?{cong:hit.cong,hora:hit.hora}:null}
+  if(grupo){const g=meNorm(grupo);const hit=o.find(x=>meGrTok(x.grupo).some(t=>t===g||(t.length>3&&g.length>3&&(t.includes(g)||g.includes(t)))));return hit?{cong:hit.cong,hora:hit.hora}:null}
+  return null}
+const meChoqueTxt=c=>'Já está na '+c.cong+(c.hora?' às '+c.hora:'')+' neste dia';
+function meChoquesItem(i){if(!i||i.nh)return [];const r=[];for(const p of (i.pessoas||[])){const c=meChoque(i,p);if(c)r.push(p+' · '+meChoqueTxt(c))}
+  for(const g of String(i.grupo||'').split(' / ').filter(Boolean)){const c=meChoque(i,null,g);if(c)r.push(g+' · '+meChoqueTxt(c))}return r}
 function meItem(k){return ME.itens.find(x=>x.k===k)}
 function meFreq(){const f={};for(const s of (ALL.escalas||[]))if(s.cong===ME.cong)for(const p of (s.pessoas||[]))f[p]=(f[p]||0)+1;return f}
 function meEditar(k){const i=meItem(k);if(!i)return;ME.edit=k;let d=$('#meS');if(!d){d=document.createElement('div');d.id='meS';document.body.appendChild(d);document.body.style.overflow='hidden';try{history.pushState({mes:1},'')}catch(_){}}
@@ -3098,9 +3121,9 @@ function meEditar(k){const i=meItem(k);if(!i)return;ME.edit=k;let d=$('#meS');if
   <div class="mesh">Escalados${sel.size?' · '+sel.size:''}</div>
   <input id="meQ" placeholder="🔍 Procurar ou escrever um nome novo" value="${esc(q)}" autocomplete="off">
   ${q.trim()&&!L.some(n=>n.toLowerCase()===q.trim().toLowerCase())?`<button type="button" class="menew" data-menew="1">＋ Adicionar “${esc(q.trim())}” na lista</button>`:''}
-  <div class="melst">${lst.slice(0,60).map(n=>`<button type="button" class="mer${sel.has(n)?' on':''}" data-mep="${esc(n)}"><span>${esc(n)}${outros[n]&&!sel.has(n)?`<i>escalado dia ${esc(outros[n].join(', '))}</i>`:''}</span><b>${sel.has(n)?'✓':''}</b></button>`).join('')||'<p class="note">Nenhum nome encontrado.</p>'}</div>
+  <div class="melst">${lst.slice(0,60).map(n=>`<button type="button" class="mer${sel.has(n)?' on':''}" data-mep="${esc(n)}"><span>${esc(n)}${outros[n]&&!sel.has(n)?`<i>escalado dia ${esc(outros[n].join(', '))}</i>`:''}${(()=>{const c=meChoque(i,n);return c?`<i class="cx">⚠ ${esc(meChoqueTxt(c))}</i>`:''})()}</span><b>${sel.has(n)?'✓':''}</b></button>`).join('')||'<p class="note">Nenhum nome encontrado.</p>'}</div>
   <div class="mesh">Louvor / grupo</div>
-  <div class="megr">${grs.map(g=>`<button type="button" class="${gsel.has(g)?'on':''}" data-meg="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+  <div class="megr">${grs.map(g=>{const c=meChoque(i,null,g);return `<button type="button" class="${gsel.has(g)?'on':''}${c?' cx':''}" data-meg="${esc(g)}"${c?` title="${esc(meChoqueTxt(c))}"`:''}>${c?'⚠ ':''}${esc(g)}</button>`}).join('')}</div>${(()=>{const l=[...gsel].map(g=>[g,meChoque(i,null,g)]).filter(x=>x[1]);return l.length?l.map(([g,c])=>`<p class="mecxp">⚠ ${esc(g)}: ${esc(meChoqueTxt(c))}</p>`).join(''):''})()}
   </div>
   <button type="button" class="medel" data-medel="1">Tirar este culto da escala</button></div>`;
   const qi=d.querySelector('#meQ');if(qi&&q){qi.focus();qi.setSelectionRange(q.length,q.length)}}
