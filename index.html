@@ -1591,7 +1591,7 @@ const pub=x=>!x.status||x.status==='publicado';
 function setCol(c,arr){if(c in ALL){ALL[c]=arr;S[c]=arr.filter(x=>pub(x)&&!(c==='banners'&&x.inicio&&x.inicio>TODAY))}else S[c]=arr}
 let papel='admin';
 const PAPEIS={admin:{nome:'Administrador',autor:'Administrador (Mídia)',info:'Você cuida do app: publica direto, aprova, cadastra a equipe e configura a igreja.'},pastor:{nome:'Pastor',autor:'Pastor Ageu Ozório',info:'O pastor publica direto e aprova ou recusa o que os líderes enviam.'},midia:{nome:'Mídia da congregação',autor:'Mídia',info:'A mídia da congregação recebe pedidos de cartaz e envia o cartaz para aprovação.'},lider:{nome:'Líder de departamento',autor:'Líder do Asafe',info:'O líder envia avisos, eventos, banners e escalas. Nada aparece para os membros até o pastor aprovar.'}};
-const TABS={admin:['av','ev','ba','es','me','pa','vi','yt','ap','ig','eq','dv','rc'],pastor:['av','ev','ba','es','pa','vi','yt','ap','rc'],lider:['ba','me']};
+const TABS={admin:['av','ev','ba','es','me','pa','vi','yt','ap','ig','eq','dv','rc'],pastor:['av','ev','ba','es','me','pa','vi','yt','ap','rc'],lider:['ba','me']};
 const DEFCFG={nome:'AD Carlos Barbosa',congs:['Sede','Congregação 1','Congregação 2','Congregação 3']};
 const DN=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const cfg=()=>({...DEFCFG,...(S.config||{}),congs:(S.config&&Array.isArray(S.config.congs)&&S.config.congs.length)?S.config.congs:DEFCFG.congs});
@@ -2182,7 +2182,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='211';
+const APPV='212';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3071,8 +3071,8 @@ function meAbrirMes(){const key=ME.cong+'|'+ME.mes,r=ME.row.dados.rasc[key];
   if(pub.length){ME.itens=meOrd(pub);ME.origem='publicada';return}
   ME.itens=meGerar(ME.cong,ME.mes);ME.origem='novo'}
 async function rMont(){const box=$('#meA');if(!box)return;
-  const ebd=papel!=='admin'&&typeof ebdDono==='function'&&ebdDono();if(ebd!==ME.ebd){ME.ebd=ebd;ME.row=null;ME.ld=false;ME.cong='';ME.itens=[]}
-  if(papel!=='admin'&&!ebd){box.innerHTML='<div class="card"><p class="note" style="margin:0">Em breve.</p></div>';return}
+  const meChefe=papel==='admin'||papel==='pastor';const ebd=!meChefe&&typeof ebdDono==='function'&&ebdDono();if(ebd!==ME.ebd){ME.ebd=ebd;ME.row=null;ME.ld=false;ME.cong='';ME.itens=[]}
+  if(!meChefe&&!ebd){box.innerHTML='<div class="card"><p class="note" style="margin:0">Em breve.</p></div>';return}
   if(ebd)ME.cong='Sede';
   if(!ME.row){box.innerHTML='<div class="lim" style="text-align:center">Carregando a lista de nomes…</div>';
     try{await meCarregar()}catch(_){box.innerHTML='<div class="perr">Não deu para abrir o montador agora. Verifique a internet e tente de novo.</div>';return}}
@@ -3646,7 +3646,7 @@ function rAdmHome(){if(papel==='lider')return rLiderHome();{const p=document.que
   const chips=[T.includes('ap')?chip(np,np===1?'para aprovar':'para aprovar','data-ad="ap"'):'',T.includes('rc')?chip(oPend,oPend===1?'oração':'orações','data-ad="rc" data-rcf="oracao"'):'',T.includes('rc')?chip(nFal,nFal===1?'falta':'faltas','data-ad="rc" data-rcf="falta"'):'',(papel==='admin'||papel==='pastor')?chip(SG.length,SG.length===1?'sugestão':'sugestões','data-sgl="1"'):''].filter(Boolean);
   const g=(k,ic,bg,cor,ti,attr)=>(k==='*'||T.includes(k))?`<button type="button" ${attr||`data-ad="${k}"`}><span class="e" style="background:${bg};color:${cor}">${IC(ic)}</span>${ti}</button>`:'';
   const pcM=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pcPr=pcM.filter(x=>x.status==='pronto').length;
-  const grid=g('av','mega','#e8efff','#1546b8','Aviso')+g('ev','cal','#fff4d6','#b07400','Evento')+g('es','users','#e6f6ef','#1f7a4d','Escala')+g('me','cal','#e7f7ef','#0f7a55','Montar escala')+(papel==='pastor'?`<button type="button" data-melock="1" style="opacity:.75"><span class="e" style="background:#eef0f4;color:#8a93a8">${IC('cal')}</span>Montar escala<small style="display:block;font-size:11px;font-weight:800;color:#8a93a8">🔒 Em breve</small></button>`:'')+g('ba','poster','#fde8e4','#b8432f','Cartaz')+g('pa','mic','#fff4d6','#c98a1c','Palavra')+g('vi','play','#e8efff','#1546b8','Vídeo')+g('yt','play','#fde8e8','#c4001a','YouTube')+((papel==='pastor'||papel==='admin')?`<button type="button" data-pcn="1"><span class="e" style="background:#f1eafe;color:#7c3aed">${IC('poster')}${pcPr?`<i class="bdg">${pcPr}</i>`:''}</span>Pedir cartaz</button>`:'');
+  const grid=g('av','mega','#e8efff','#1546b8','Aviso')+g('ev','cal','#fff4d6','#b07400','Evento')+g('es','users','#e6f6ef','#1f7a4d','Escala')+g('me','cal','#e7f7ef','#0f7a55','Montar escala')+g('ba','poster','#fde8e4','#b8432f','Cartaz')+g('pa','mic','#fff4d6','#c98a1c','Palavra')+g('vi','play','#e8efff','#1546b8','Vídeo')+g('yt','play','#fde8e8','#c4001a','YouTube')+((papel==='pastor'||papel==='admin')?`<button type="button" data-pcn="1"><span class="e" style="background:#f1eafe;color:#7c3aed">${IC('poster')}${pcPr?`<i class="bdg">${pcPr}</i>`:''}</span>Pedir cartaz</button>`:'');
   const pend0=(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste','aprovacao','aprovado'].includes(x.status)).length,pcP=PC.filter(x=>['pronto','aprovacao','aprovado'].includes(x.status)&&(String(x.autor_email).toLowerCase()===pcEu()||(pcSol(x)&&pcAprov()))).length;if(pcAprov()&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz pendentes</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if((papel==='admin'||papel==='pastor')&&VOL.length)p.push(`<button data-voll="1">🤝 <b>${VOL.length}</b> ${VOL.length>1?'querem servir':'quer servir'}</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return p})();
   const dt=d=>d?fmt(d,{day:'2-digit',month:'2-digit'}):'';
   const noAr=[];for(const a of ALL.avisos||[])if(pub(a)&&vivo(a)&&!pubFut(a))noAr.push(`<button type="button" data-ad="av"><span class="ni">📣</span><b>${esc(a.titulo||String(a.texto||'Aviso').slice(0,50))}</b><small>aviso${a.ate?' · até '+dt(a.ate):''}</small></button>`);
