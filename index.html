@@ -413,6 +413,12 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .mecxw{margin:-4px 2px 12px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#b91c1c;font:700 13px Manrope,system-ui,sans-serif}
 .mer i.cx{color:#dc2626}.megr button.cx{border-color:#f3a3a3;color:#b91c1c}.megr button.cx.on{background:#fde2e2;border-color:#dc2626;color:#b91c1c}
 .mecxp{margin:8px 2px 0;font:700 13px Manrope,system-ui,sans-serif;color:#dc2626}
+.meslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.meslots button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-align:left;cursor:pointer;color:var(--ink);min-width:0}
+.meslots button small{display:block;font:800 11.5px Manrope,system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}.meslots button b{display:block;margin-top:3px;font:800 14px/1.2 Manrope,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meslots button.on{border-color:#1546b8;background:#e8efff}.meslots button.on small{color:#1546b8}
+.meslh{margin:12px 2px 8px;font:600 13.5px Manrope,system-ui,sans-serif;color:var(--mut)}.meslh b{color:var(--ink)}
+.mer i.pp{color:#1546b8}.mep i.fd,.mep i.fp{background:#0b2160;color:#fff}.mep i.fp{background:#5b21b6}.mep i u{text-decoration:none;opacity:.75;font-weight:800;margin-right:4px;font-size:11.5px;text-transform:uppercase}
+.pps em.fn{font-style:normal;font:800 10.5px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:#e8efff;color:#1546b8;padding:2px 6px;border-radius:6px;margin-right:6px}
 .mechips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 10px;padding:2px 16px;scrollbar-width:none}.mechips::-webkit-scrollbar{display:none}
 .mechips button{flex:none;padding:9px 15px;border-radius:99px;border:0;background:var(--card);box-shadow:var(--sh);font:800 14px Manrope,system-ui,sans-serif;color:var(--ink);cursor:pointer}.mechips button.on{background:#1546b8;color:#fff}
 .memes{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:6px 8px;margin-bottom:10px}.memes b{font:800 17px Archivo,Manrope,system-ui,sans-serif;color:var(--ink)}.memes button{width:42px;height:42px;border:0;border-radius:12px;background:var(--rose);color:var(--wine);font:800 22px system-ui;cursor:pointer}
@@ -2182,7 +2188,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='213';
+const APPV='214';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2244,9 +2250,9 @@ async function pedirLib(nome){try{const r=await SB.rpc('pedir_liberacao',{p_nome
 async function nomeConfere(){if(!me.trim())return;const r=await reivNome(me,grKeys());if(r==='ok')setBloq(false);else if(r==='ocupado')setBloq(true);if(r!=='erro'){try{nomeSub()}catch(_){}render()}return r}
 setTimeout(()=>{try{nomeConfere()}catch(_){}},3500);
 const grChips=(sel,attr)=>`<div class="grc">${grLista().map(g=>`<button type="button" class="${sel.includes(g.nome)?'on':''}" ${attr}="${esc(g.nome)}">${esc(g.nome)}</button>`).join('')}</div>`;
-const escCard=s=>{const n=me.trim().toLowerCase();const p=ppl(s);
+const escCard=s=>{const n=me.trim().toLowerCase();const p=ppl(s);if(s.funcoes){const rk=x=>x===s.funcoes.dir?0:x===s.funcoes.preg?1:2;p.sort((a,b)=>rk(a)-rk(b))}
   const gm=n?grBate(s):[],peu=n&&p.some(x=>nomeBate(x,me));const eu=peu||gm.length>0;
-  return `<div class="cl${s.destaque?' hl':''}${eu?' eu':''}"${cCor(s.cong)?` style="--cc:${cCor(s.cong)}"`:''}>${s.hora?`<div class="hr">${esc(s.hora)}</div>`:''}<div style="flex:1;min-width:0"><h4>${esc(s.culto||s.ministerio||'Culto')}</h4><div class="dd">${cap(fmt(s.data,{weekday:'long',day:'numeric',month:'short'}))}</div>${gm.length&&!peu?`<div class="pgr">🎵 Você está pelo grupo ${esc(gm.map(g=>g.nome).join(', '))}</div>`:''}${p.length?`<div class="pps">${p.map(x=>{const m=n&&nomeBate(x,me);return `<div${m?' class="me"':''}><i style="background:${m?'#0b2160':corP(x)}">${esc(inic(x))}</i>${m?'Você · ':''}${esc(x)}</div>`}).join('')}</div>`:''}${gr(s).length?`<div class="gr">${gr(s).map(g=>`<span style="background:${mcol(g)}">♪ ${esc(g)}</span>`).join('')}</div>`:''}${!cong&&s.cong?`<div class="cg">${esc(s.cong)}</div>`:''}${eu&&s.data>=TODAY?`<div class="mini"><a href="${gcal('Escala: '+(s.culto||'Culto'),s.data,s.hora,infoK(cfg().info,s.cong)?.end||'',ppl(s).join(', '))}" target="_blank" rel="noopener">${IC('bell')}Agenda</a>${sentA.has(s.id)?`<button class="sent" disabled>Aviso enviado</button>`:nomeBloq?`<button class="sent" disabled>Nome em outro celular</button>`:`<button data-aus="${esc(s.id)}">${IC('x')}Não posso ir</button>`}</div>`:''}</div></div>`};
+  return `<div class="cl${s.destaque?' hl':''}${eu?' eu':''}"${cCor(s.cong)?` style="--cc:${cCor(s.cong)}"`:''}>${s.hora?`<div class="hr">${esc(s.hora)}</div>`:''}<div style="flex:1;min-width:0"><h4>${esc(s.culto||s.ministerio||'Culto')}</h4><div class="dd">${cap(fmt(s.data,{weekday:'long',day:'numeric',month:'short'}))}</div>${gm.length&&!peu?`<div class="pgr">🎵 Você está pelo grupo ${esc(gm.map(g=>g.nome).join(', '))}</div>`:''}${p.length?`<div class="pps">${p.map(x=>{const m=n&&nomeBate(x,me);const fn=s.funcoes&&s.funcoes.dir===x?'Dirige':s.funcoes&&s.funcoes.preg===x?'Prega':'';return `<div${m?' class="me"':''}><i style="background:${m?'#0b2160':corP(x)}">${esc(inic(x))}</i>${fn?`<em class="fn">${fn}</em>`:''}${m?'Você · ':''}${esc(x)}</div>`}).join('')}</div>`:''}${gr(s).length?`<div class="gr">${gr(s).map(g=>`<span style="background:${mcol(g)}">♪ ${esc(g)}</span>`).join('')}</div>`:''}${!cong&&s.cong?`<div class="cg">${esc(s.cong)}</div>`:''}${eu&&s.data>=TODAY?`<div class="mini"><a href="${gcal('Escala: '+(s.culto||'Culto'),s.data,s.hora,infoK(cfg().info,s.cong)?.end||'',ppl(s).join(', '))}" target="_blank" rel="noopener">${IC('bell')}Agenda</a>${sentA.has(s.id)?`<button class="sent" disabled>Aviso enviado</button>`:nomeBloq?`<button class="sent" disabled>Nome em outro celular</button>`:`<button data-aus="${esc(s.id)}">${IC('x')}Não posso ir</button>`}</div>`:''}</div></div>`};
 const semIni=d=>{const x=toD(d);x.setDate(x.getDate()-x.getDay());return x};
 const byDay=l=>{let h='',last='';const grp={};for(const s of l){const k=iso(semIni(s.data));(grp[k]=grp[k]||[]).push(s)}
   for(const k of Object.keys(grp).sort()){const a=toD(k),b=new Date(a);b.setDate(b.getDate()+6);const n=grp[k].length;h+=`<div class="sem">Semana de ${a.getDate()}${a.getMonth()!==b.getMonth()?' de '+MES[a.getMonth()]:''} a ${b.getDate()} de ${MES[b.getMonth()]}<small>${n} culto${n>1?'s':''}</small></div>`+grp[k].map(escCard).join('')}return h};
@@ -3051,7 +3057,8 @@ const meOrd=l=>l.sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora|
 const meK=()=>Math.random().toString(36).slice(2,10);
 const meDia=s=>['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][toD(s).getDay()];
 const meDiaLongo=s=>['DOMINGO','SEGUNDA','TERÇA','QUARTA','QUINTA','SEXTA','SÁBADO'][toD(s).getDay()];
-const mePronto=i=>i.nh||(i.pessoas&&i.pessoas.length)||i.grupo;
+const mePs=i=>{const o=[];for(const p of [i&&i.dir,i&&i.preg,...((i&&i.pessoas)||[])])if(p&&!o.includes(p))o.push(p);return o};
+const mePronto=i=>i.nh||mePs(i).length||i.grupo;
 const meNomes=()=>((ME.row&&ME.row.dados.lista)||[]);
 const meGrupos=()=>{const g=new Set(((ME.row&&ME.row.dados.grupos)||[]));(cfg().grupos||[]).forEach(x=>g.add(String(x).split('|')[0]));return [...g].filter(Boolean)};
 async function meCarregar(){if(ME.row)return;if(ME.ebd){const r=await SB.rpc('escala_nomes');if(r.error)throw r.error;const L=meLocal();const d={lista:[...((r.data&&r.data.lista)||[]),...(L.extra||[])],grupos:(r.data&&r.data.grupos)||[],rasc:L.rasc||{}};ME.row={id:null,dados:d};return}const r=await SB.from('conteudo').select('id,dados').eq('tipo','escnomes').limit(1).maybeSingle();if(r.error)throw r.error;
@@ -3063,7 +3070,7 @@ function meSalvar(){clearTimeout(meT);const s=$('#meSv');if(s)s.textContent='Sal
   catch(_){const s2=$('#meSv');if(s2)s2.textContent='Não deu para salvar o rascunho (sem internet?)'}},700)}
 function meGerar(cong,mes){const [y,m]=mes.split('-').map(Number);const P=(cfg().prog||[]).filter(p=>p&&p.cong===cong&&(!ME.ebd||meEhEbd(p.nome)));const out=[];const d=new Date(y,m-1,1);
   while(d.getMonth()===m-1){for(const p of P)if(+p.dia===d.getDay())out.push({k:meK(),data:meIso(d),hora:p.hora||'',culto:p.nome||'Culto',pessoas:[],grupo:'',nh:false});d.setDate(d.getDate()+1)}return meOrd(out)}
-function mePublicadas(cong,mes){return (ALL.escalas||[]).filter(s=>s.cong===cong&&typeof s.data==='string'&&s.data.startsWith(mes)&&(!ME.ebd||meEhEbd(s.culto)||s.origem==='ebd')&&(s.status!=='pendente'||ME.ebd)).map(s=>({k:meK(),data:s.data,hora:s.hora||'',culto:/n[ãa]o haver/i.test(s.culto||'')?'':(s.culto||''),pessoas:Array.isArray(s.pessoas)?[...s.pessoas]:[],grupo:s.grupo||'',nh:/n[ãa]o haver/i.test(s.culto||''),_p:s.status==='pendente'}))}
+function mePublicadas(cong,mes){return (ALL.escalas||[]).filter(s=>s.cong===cong&&typeof s.data==='string'&&s.data.startsWith(mes)&&(!ME.ebd||meEhEbd(s.culto)||s.origem==='ebd')&&(s.status!=='pendente'||ME.ebd)).map(s=>({k:meK(),data:s.data,hora:s.hora||'',culto:/n[ãa]o haver/i.test(s.culto||'')?'':(s.culto||''),...(()=>{const f=s.funcoes||{},P=Array.isArray(s.pessoas)?[...s.pessoas]:[];return {dir:f.dir||'',preg:f.preg||'',pessoas:P.filter(x=>x!==f.dir&&x!==f.preg)}})(),grupo:s.grupo||'',nh:/n[ãa]o haver/i.test(s.culto||''),_p:s.status==='pendente'}))}
 function meRowsEbd(l){return (ME.ebd&&l.some(x=>x._p))?l.filter(x=>x._p):l.filter(x=>!x._p)}
 function meAbrirMes(){const key=ME.cong+'|'+ME.mes,r=ME.row.dados.rasc[key];
   if(r&&Array.isArray(r.itens)){ME.itens=r.itens.map(x=>({...x,k:x.k||meK(),pessoas:Array.isArray(x.pessoas)?x.pessoas:[]}));ME.msg=r.msg||'';ME.origem='rascunho';return}
@@ -3078,7 +3085,7 @@ async function rMont(){const box=$('#meA');if(!box)return;
     try{await meCarregar()}catch(_){box.innerHTML='<div class="perr">Não deu para abrir o montador agora. Verifique a internet e tente de novo.</div>';return}}
   const congs=cfg().congs||[];if(!ME.cong)ME.cong=congs[0]||'Sede';if(!ME.mes)ME.mes=meProxMes();if(!ME.ld){meAbrirMes();ME.ld=true}
   const [y,m]=ME.mes.split('-').map(Number);const nOk=ME.itens.filter(mePronto).length;const nCx=ME.itens.filter(x=>meChoquesItem(x).length).length;
-  const card=i=>{const cx=meChoquesItem(i);return `<button type="button" class="mec${mePronto(i)?' ok':''}${i.nh?' nh':''}${cx.length?' cx':''}" data-mek="${esc(i.k)}"><span class="med"><small>${meDia(i.data)}</small><b>${esc(i.data.slice(8,10))}</b></span><span class="mei"><span class="met"><span>${esc(i.nh?'Não haverá':(i.culto||'Culto'))}</span><small>${esc(i.hora||'')}</small></span>${i.nh?'':`<span class="mep">${(i.pessoas||[]).map(p=>`<i>${esc(p)}</i>`).join('')}${i.grupo?`<i class="g">🎵 ${esc(i.grupo)}</i>`:''}${(!i.pessoas||!i.pessoas.length)&&!i.grupo?'<i class="add">＋ Escalar</i>':''}</span>${cx.map(t=>`<span class="mecx">⚠ ${esc(t)}</span>`).join('')}`}</span></button>`};
+  const card=i=>{const cx=meChoquesItem(i);return `<button type="button" class="mec${mePronto(i)?' ok':''}${i.nh?' nh':''}${cx.length?' cx':''}" data-mek="${esc(i.k)}"><span class="med"><small>${meDia(i.data)}</small><b>${esc(i.data.slice(8,10))}</b></span><span class="mei"><span class="met"><span>${esc(i.nh?'Não haverá':(i.culto||'Culto'))}</span><small>${esc(i.hora||'')}</small></span>${i.nh?'':`<span class="mep">${i.dir?`<i class="fd"><u>Dirige</u> ${esc(i.dir)}</i>`:''}${i.preg?`<i class="fp"><u>Prega</u> ${esc(i.preg)}</i>`:''}${(i.pessoas||[]).map(p=>`<i>${esc(p)}</i>`).join('')}${i.grupo?`<i class="g">🎵 ${esc(i.grupo)}</i>`:''}${!mePs(i).length&&!i.grupo?'<i class="add">＋ Escalar</i>':''}</span>${cx.map(t=>`<span class="mecx">⚠ ${esc(t)}</span>`).join('')}`}</span></button>`};
   const pendE=ME.ebd&&(ALL.escalas||[]).some(x=>x.status==='pendente'&&x.origem==='ebd'&&String(x.data||'').startsWith(ME.mes));
   box.innerHTML=`<div class="prec" style="padding-bottom:14px"><p style="margin:0">${ME.ebd?'Escolha o mês e toque em cada domingo para escolher os professores. Quando terminar, envie para o pastor aprovar.':'Escolha a congregação e o mês. Toque em cada culto para escolher os escalados e o louvor. Tudo fica salvo como rascunho até você publicar.'}</p></div>
   ${pendE?'<div class="mecxw" style="background:#fff4d6;color:#8a5a00">⏳ A escala deste mês já foi enviada e está esperando o pastor aprovar. Se enviar de novo, ela substitui o envio anterior.</div>':''}
@@ -3099,7 +3106,7 @@ const meMin=h=>{const m=/^(\d{1,2}):(\d{2})/.exec(h||'');return m?(+m[1])*60+(+m
 const meHoraPerto=(a,b)=>{const x=meMin(a),y=meMin(b);return x===null||y===null?true:Math.abs(x-y)<120};
 function meOutros(data){const mes=data.slice(0,7),out=[];const rasc=(ME.row&&ME.row.dados.rasc)||{};
   for(const c of (cfg().congs||[])){if(c===ME.cong)continue;const r=rasc[c+'|'+mes];
-    const L=(r&&Array.isArray(r.itens))?r.itens.filter(x=>!x.nh).map(x=>({cong:c,data:x.data,hora:x.hora,pessoas:x.pessoas||[],grupo:x.grupo||''}))
+    const L=(r&&Array.isArray(r.itens))?r.itens.filter(x=>!x.nh).map(x=>({cong:c,data:x.data,hora:x.hora,pessoas:mePs(x),grupo:x.grupo||''}))
       :(ALL.escalas||[]).filter(x=>x.cong===c&&x.data===data&&!/n[ãa]o haver/i.test(x.culto||'')).map(x=>({cong:c,data:x.data,hora:x.hora,pessoas:x.pessoas||[],grupo:x.grupo||''}));
     for(const x of L)if(x.data===data)out.push(x)}
   return out}
@@ -3109,16 +3116,17 @@ function meChoque(i,nome,grupo){if(!i||i.nh)return null;const o=meOutros(i.data)
   if(grupo){const g=meNorm(grupo);const hit=o.find(x=>meGrTok(x.grupo).some(t=>t===g||(t.length>3&&g.length>3&&(t.includes(g)||g.includes(t)))));return hit?{cong:hit.cong,hora:hit.hora}:null}
   return null}
 const meChoqueTxt=c=>'Já está na '+c.cong+(c.hora?' às '+c.hora:'')+' neste dia';
-function meChoquesItem(i){if(!i||i.nh)return [];const r=[];for(const p of (i.pessoas||[])){const c=meChoque(i,p);if(c)r.push(p+' · '+meChoqueTxt(c))}
+function meChoquesItem(i){if(!i||i.nh)return [];const r=[];for(const p of mePs(i)){const c=meChoque(i,p);if(c)r.push(p+' · '+meChoqueTxt(c))}
   for(const g of String(i.grupo||'').split(' / ').filter(Boolean)){const c=meChoque(i,null,g);if(c)r.push(g+' · '+meChoqueTxt(c))}return r}
 function meItem(k){return ME.itens.find(x=>x.k===k)}
 function meFreq(){const f={};for(const s of (ALL.escalas||[]))if(s.cong===ME.cong)for(const p of (s.pessoas||[]))f[p]=(f[p]||0)+1;return f}
 function meEditar(k){const i=meItem(k);if(!i)return;ME.edit=k;let d=$('#meS');if(!d){d=document.createElement('div');d.id='meS';document.body.appendChild(d);document.body.style.overflow='hidden';try{history.pushState({mes:1},'')}catch(_){}}
   const q=(d.querySelector('#meQ')||{}).value||'';const fr=meFreq();const outros={};
-  for(const x of ME.itens)if(x.k!==k)for(const p of (x.pessoas||[]))(outros[p]=outros[p]||[]).push(x.data.slice(8,10));
-  const L=meNomes().map(x=>x.n);(i.pessoas||[]).forEach(p=>{if(!L.includes(p))L.push(p)});
+  for(const x of ME.itens)if(x.k!==k)for(const p of mePs(x))(outros[p]=outros[p]||[]).push(x.data.slice(8,10));
+  if(!ME.slot||ME.ebd)ME.slot=ME.ebd?'out':(!i.dir?'dir':!i.preg?'preg':'out');const SL=ME.slot;
+  const L=meNomes().map(x=>x.n);mePs(i).forEach(p=>{if(!L.includes(p))L.push(p)});
   const qn=q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const sel=new Set(i.pessoas||[]);const cg=n=>{const o=meNomes().find(x=>x.n===n);return o?o.c:''};
+  const sel=new Set(SL==='dir'?[i.dir].filter(Boolean):SL==='preg'?[i.preg].filter(Boolean):(i.pessoas||[]));const papelDe=n=>n&&n===i.dir&&SL!=='dir'?'é o dirigente':n&&n===i.preg&&SL!=='preg'?'é o pregador':(SL!=='out'&&(i.pessoas||[]).includes(n))?'está em outros':'';const cg=n=>{const o=meNomes().find(x=>x.n===n);return o?o.c:''};
   let lst=L.filter(n=>!qn||n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(qn));
   lst.sort((a,b)=>(sel.has(b)-sel.has(a))||((cg(b)===ME.cong)-(cg(a)===ME.cong))||((fr[b]||0)-(fr[a]||0))||a.localeCompare(b));
   const grs=meGrupos();const gsel=new Set(String(i.grupo||'').split(' / ').map(s=>s.trim()).filter(Boolean));gsel.forEach(g=>{if(!grs.includes(g))grs.push(g)});
@@ -3126,10 +3134,10 @@ function meEditar(k){const i=meItem(k);if(!i)return;ME.edit=k;let d=$('#meS');if
   <div class="two"><label>Culto<input id="meCu" value="${esc(i.culto)}" maxlength="60" list="cultos"></label><label>Hora<input id="meHo" type="time" value="${esc(i.hora)}"></label></div>
   <label class="ck"><input type="checkbox" id="meNh" ${i.nh?'checked':''}> Não haverá culto neste dia</label>
   <div id="meBody" ${i.nh?'hidden':''}>
-  <div class="mesh">Escalados${sel.size?' · '+sel.size:''}</div>
+  ${ME.ebd?`<div class="mesh">Professor${sel.size?' · '+sel.size:''}</div>`:`<div class="mesh">Quem vai servir</div><div class="meslots"><button type="button" class="${SL==='dir'?'on':''}" data-meslot="dir"><small>🎤 Dirigente</small><b>${esc(i.dir||'Escolher')}</b></button><button type="button" class="${SL==='preg'?'on':''}" data-meslot="preg"><small>📖 Pregador</small><b>${esc(i.preg||'Escolher')}</b></button><button type="button" class="${SL==='out'?'on':''}" data-meslot="out"><small>＋ Outros</small><b>${(i.pessoas||[]).length?esc((i.pessoas||[]).length+' escolhido'+((i.pessoas||[]).length>1?'s':'')):'Opcional'}</b></button></div><p class="meslh">${SL==='dir'?'Toque no nome de quem vai <b>dirigir</b> o culto:':SL==='preg'?'Toque no nome de quem vai <b>pregar</b>:':'Outros escalados (opcional), por exemplo quem faz a abertura ou a oração:'}</p>`}
   <input id="meQ" placeholder="🔍 Procurar ou escrever um nome novo" value="${esc(q)}" autocomplete="off">
   ${q.trim()&&!L.some(n=>n.toLowerCase()===q.trim().toLowerCase())?`<button type="button" class="menew" data-menew="1">＋ Adicionar “${esc(q.trim())}” na lista</button>`:''}
-  <div class="melst">${lst.slice(0,60).map(n=>`<button type="button" class="mer${sel.has(n)?' on':''}" data-mep="${esc(n)}"><span>${esc(n)}${outros[n]&&!sel.has(n)?`<i>escalado dia ${esc(outros[n].join(', '))}</i>`:''}${(()=>{const c=meChoque(i,n);return c?`<i class="cx">⚠ ${esc(meChoqueTxt(c))}</i>`:''})()}</span><b>${sel.has(n)?'✓':''}</b></button>`).join('')||'<p class="note">Nenhum nome encontrado.</p>'}</div>
+  <div class="melst">${lst.slice(0,60).map(n=>`<button type="button" class="mer${sel.has(n)?' on':''}" data-mep="${esc(n)}"><span>${esc(n)}${papelDe(n)?`<i class="pp">${esc(papelDe(n))}</i>`:''}${outros[n]&&!sel.has(n)?`<i>escalado dia ${esc(outros[n].join(', '))}</i>`:''}${(()=>{const c=meChoque(i,n);return c?`<i class="cx">⚠ ${esc(meChoqueTxt(c))}</i>`:''})()}</span><b>${sel.has(n)?'✓':''}</b></button>`).join('')||'<p class="note">Nenhum nome encontrado.</p>'}</div>
   <div class="mesh">Louvor / grupo</div>
   <div class="megr">${grs.map(g=>{const c=meChoque(i,null,g);return `<button type="button" class="${gsel.has(g)?'on':''}${c?' cx':''}" data-meg="${esc(g)}"${c?` title="${esc(meChoqueTxt(c))}"`:''}>${c?'⚠ ':''}${esc(g)}</button>`}).join('')}</div>${(()=>{const l=[...gsel].map(g=>[g,meChoque(i,null,g)]).filter(x=>x[1]);return l.length?l.map(([g,c])=>`<p class="mecxp">⚠ ${esc(g)}: ${esc(meChoqueTxt(c))}</p>`).join(''):''})()}
   </div>
@@ -3142,7 +3150,7 @@ addEventListener('popstate',()=>{if($('#meS'))meFecharS()});
 async function meAddNome(n){n=n.replace(/\s+/g,' ').trim().slice(0,60);if(!n)return;const L=ME.row.dados.lista;if(!L.some(x=>x.n.toLowerCase()===n.toLowerCase()))L.push(ME.ebd?{n,c:ME.cong,extra:1}:{n,c:ME.cong});meSalvar();return n}
 async function meEnviarEbd(btn){const m=$('#meM');const [y,mo]=ME.mes.split('-').map(Number);const it=ME.itens.filter(i=>i.nh||(i.culto&&/^\d{4}-\d{2}-\d{2}$/.test(i.data)));if(!it.length){m.textContent='Não tem nenhum domingo para enviar.';return}
   const falta=it.filter(i=>!mePronto(i)).length;if(!confirm(`Enviar a escala da EBD de ${MES[mo-1]} (${it.length} domingos) para o pastor aprovar?${falta?`\n\nAtenção: ${falta} domingo${falta>1?'s ainda estão':' ainda está'} sem professor.`:''}`))return;
-  btn.disabled=true;m.textContent='Enviando…';try{const r=await SB.rpc('ebd_enviar_escala',{p_mes:ME.mes,p_itens:it.map(i=>({data:i.data,hora:i.hora||'09:00',culto:i.culto||'EBD',pessoas:i.pessoas||[],nh:!!i.nh}))});if(r.error)throw r.error;
+  btn.disabled=true;m.textContent='Enviando…';try{const r=await SB.rpc('ebd_enviar_escala',{p_mes:ME.mes,p_itens:it.map(i=>({data:i.data,hora:i.hora||'09:00',culto:i.culto||'EBD',pessoas:mePs(i),nh:!!i.nh}))});if(r.error)throw r.error;
     m.textContent=`Enviado! ${r.data&&r.data.n||it.length} domingos esperando o pastor aprovar. Ele já foi avisado.`;try{refresh('escalas')}catch(_){}}
   catch(_){m.textContent='Não deu certo. Tente de novo.'}btn.disabled=false}
 async function mePublicar(btn){if(ME.ebd)return meEnviarEbd(btn);const m=$('#meM');const cn=ME.cong,mes=ME.mes;const [y,mo]=mes.split('-').map(Number);
@@ -3150,7 +3158,7 @@ async function mePublicar(btn){if(ME.ebd)return meEnviarEbd(btn);const m=$('#meM
   const falta=it.filter(i=>!mePronto(i)).length;
   if(!confirm(`Publicar a escala de ${MES[mo-1]} da ${cn} (${it.length} cultos)?${falta?`\n\nAtenção: ${falta} culto${falta>1?'s ainda estão':' ainda está'} sem escalados.`:''}\n\nSe já existir escala da ${cn} nesse mês, ela será substituída por esta.`))return;
   btn.disabled=true;m.textContent='Publicando…';const lote='mont'+Date.now().toString(36),agora=new Date().toISOString();
-  const lista=it.map(i=>({...stamp({cong:cn,data:i.data,hora:i.hora||'',culto:i.nh?'Não haverá':i.culto,pessoas:i.nh?[]:(i.pessoas||[]).slice(0,30),grupo:i.nh?'':(i.grupo||''),destaque:false,lote}),criado:agora}));
+  const lista=it.map(i=>({...stamp({cong:cn,data:i.data,hora:i.hora||'',culto:i.nh?'Não haverá':i.culto,pessoas:i.nh?[]:mePs(i).slice(0,30),...((!i.nh&&(i.dir||i.preg))?{funcoes:{dir:i.dir||'',preg:i.preg||''}}:{}),grupo:i.nh?'':(i.grupo||''),destaque:false,lote}),criado:agora}));
   try{for(const s of (ALL.escalas||[]).filter(x=>x.cong===cn&&typeof x.data==='string'&&x.data.startsWith(mes)))await db.doc('escalas/'+s.id).delete();
     await db.collection('escalas').addMany(lista);
     if(ME.msg){const id=(cn+'-'+mes).normalize('NFD').replace(/[^A-Za-z0-9-]/g,'');try{await db.doc('meses/'+id).set({cong:cn,mes,texto:ME.msg})}catch(_){}}
@@ -3179,7 +3187,7 @@ async function mePdf(btn){const m=$('#meM');btn.disabled=true;m.textContent='Ger
     {const tp=mePdfTopo(),tw=W-28,th=tw*tp.ratio;doc.addImage(tp.img,'PNG',14,yy,tw,th);yy+=th+8}
     doc.setTextColor(192,22,29);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(((ME.ebd?'ESCALA DA EBD · ':'ESCALA · ')+cn+' · '+MES[mo-1]+' '+y).toUpperCase(),14,yy+2);yy+=8;
     if(ME.msg){doc.setFont('helvetica','italic');doc.setFontSize(9.5);doc.setTextColor(60);const t=doc.splitTextToSize(ME.msg,W-28);doc.text(t,14,yy);yy+=t.length*4.4+3;doc.setFont('helvetica','normal')}
-    const body=ME.itens.map(i=>[i.data.slice(8,10)+'/'+i.data.slice(5,7),meDiaLongo(i.data),i.hora||'',(i.nh?'NÃO HAVERÁ':(i.culto||'').toUpperCase()+((i.pessoas||[]).length?'  ·  '+i.pessoas.join('  ·  ').toUpperCase():'')),i.nh?'':(i.grupo||'').toUpperCase()]);
+    const body=ME.itens.map(i=>[i.data.slice(8,10)+'/'+i.data.slice(5,7),meDiaLongo(i.data),i.hora||'',(i.nh?'NÃO HAVERÁ':(i.culto||'').toUpperCase()+[i.dir?'DIRIGE: '+i.dir:'',i.preg?'PREGA: '+i.preg:'',...(i.pessoas||[])].filter(Boolean).map(x=>'  ·  '+x.toUpperCase()).join('')),i.nh?'':(i.grupo||'').toUpperCase()]);
     doc.autoTable({startY:yy,head:[['DATA','DIA','HORA','CULTO / ESCALADOS','LOUVOR']],body,theme:'grid',margin:{left:14,right:14},
       styles:{font:'helvetica',fontSize:8.6,cellPadding:2.2,lineColor:[200,204,214],lineWidth:.2,textColor:20,valign:'middle'},
       headStyles:{fillColor:[11,33,96],textColor:255,fontStyle:'bold'},columnStyles:{0:{cellWidth:15},1:{cellWidth:20},2:{cellWidth:13},4:{cellWidth:38,textColor:[192,22,29],fontStyle:'bold'}},
@@ -3200,15 +3208,19 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
   let b;
   if(b=t.closest('[data-mecong]')){ME.cong=b.dataset.mecong;ME.ld=false;rMont();return}
   if(b=t.closest('[data-memes]')){const [y,m]=ME.mes.split('-').map(Number);const d=new Date(y,m-1+(+b.dataset.memes),1);ME.mes=meIso(d).slice(0,7);ME.ld=false;rMont();return}
-  if(b=t.closest('[data-mek]')){meEditar(b.dataset.mek);return}
+  if(b=t.closest('[data-mek]')){ME.slot='';meEditar(b.dataset.mek);return}
   if(t.closest('[data-meadd]')){const [y,m]=ME.mes.split('-');const i={k:meK(),data:`${y}-${m}-01`,hora:ME.ebd?'09:00':'19:30',culto:ME.ebd?'EBD especial':'Culto especial',pessoas:[],grupo:'',nh:false};ME.itens.push(i);meOrd(ME.itens);meSalvar();rMont();meEditar(i.k);return}
   if(t.closest('[data-mereset]')){if(!confirm(ME.ebd?'Começar de novo este mês? Os professores escolhidos aqui serão apagados.':'Começar de novo este mês? Os nomes escolhidos aqui serão apagados e os cultos fixos voltam vazios.'))return;ME.itens=meGerar(ME.cong,ME.mes);ME.origem='novo';meSalvar();rMont();return}
   if(b=t.closest('[data-mepub]')){mePublicar(b);return}
   if(b=t.closest('[data-mepdf]')){mePdf(b);return}
   const i=meItem(ME.edit);if(!i)return;
   if(t.closest('[data-mesok]')||t.id==='meS'){meX();return}
-  if(b=t.closest('[data-mep]')){const n=b.dataset.mep;i.pessoas=i.pessoas||[];const ix=i.pessoas.indexOf(n);if(ix>=0)i.pessoas.splice(ix,1);else i.pessoas.push(n);meEditar(i.k);return}
-  if(t.closest('[data-menew]')){const q=$('#meQ');meAddNome(q.value).then(n=>{if(n&&!i.pessoas.includes(n))i.pessoas.push(n);q.value='';meEditar(i.k)});return}
+  if(b=t.closest('[data-meslot]')){ME.slot=b.dataset.meslot;meEditar(i.k);return}
+  if(b=t.closest('[data-mep]')){const n=b.dataset.mep;i.pessoas=i.pessoas||[];const SL=ME.ebd?'out':(ME.slot||'dir');
+    if(SL==='dir'||SL==='preg'){const ja=i[SL]===n;i[SL]=ja?'':n;if(!ja){i.pessoas=i.pessoas.filter(x=>x!==n);if(SL==='dir'&&i.preg===n)i.preg='';if(SL==='preg'&&i.dir===n)i.dir='';if(SL==='dir'&&!i.preg)ME.slot='preg'}}
+    else{const ix=i.pessoas.indexOf(n);if(ix>=0)i.pessoas.splice(ix,1);else{i.pessoas.push(n);if(i.dir===n)i.dir='';if(i.preg===n)i.preg=''}}
+    const q=$('#meQ');if(q)q.value='';meEditar(i.k);return}
+  if(t.closest('[data-menew]')){const q=$('#meQ');meAddNome(q.value).then(n=>{if(!n)return;const SL=ME.ebd?'out':(ME.slot||'dir');if(SL==='dir'||SL==='preg'){i[SL]=n;if(SL==='dir'&&!i.preg)ME.slot='preg'}else if(!i.pessoas.includes(n))i.pessoas.push(n);q.value='';meEditar(i.k)});return}
   if(b=t.closest('[data-meg]')){const g=b.dataset.meg;const s=String(i.grupo||'').split(' / ').map(x=>x.trim()).filter(Boolean);const ix=s.indexOf(g);if(ix>=0)s.splice(ix,1);else s.push(g);i.grupo=s.join(' / ');meEditar(i.k);return}
   if(t.closest('[data-medel]')){if(!confirm('Tirar este culto da escala deste mês?'))return;ME.itens=ME.itens.filter(x=>x.k!==i.k);meX();return}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='meQ'){const v=t.value;clearTimeout(t._t);t._t=setTimeout(()=>{if(ME.edit)meEditar(ME.edit)},250);return}
