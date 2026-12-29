@@ -409,7 +409,7 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .tiles a span{color:#fff!important}
 
 
-.mec.cx{box-shadow:var(--sh),inset 4px 0 0 #dc2626}.mecx{display:block;margin-top:6px;font:700 12.5px Manrope,system-ui,sans-serif;color:#dc2626}
+.mec.cx,.mec.ok.cx{box-shadow:var(--sh),inset 4px 0 0 #dc2626}.mecx{display:block;margin-top:6px;font:700 12.5px Manrope,system-ui,sans-serif;color:#dc2626}
 .mecxw{margin:-4px 2px 12px;padding:10px 12px;border-radius:12px;background:#fdecec;color:#b91c1c;font:700 13px Manrope,system-ui,sans-serif}
 .mer i.cx{color:#dc2626}.megr button.cx{border-color:#f3a3a3;color:#b91c1c}.megr button.cx.on{background:#fde2e2;border-color:#dc2626;color:#b91c1c}
 .mecxp{margin:8px 2px 0;font:700 13px Manrope,system-ui,sans-serif;color:#dc2626}
@@ -2182,7 +2182,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='208';
+const APPV='209';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
