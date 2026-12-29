@@ -407,6 +407,30 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .edg{display:flex;justify-content:space-between;font:800 11.5px Manrope,system-ui;letter-spacing:.06em;color:var(--mut);margin:16px 2px 8px}.edg em{font-style:normal;letter-spacing:0;color:#b07d0e}
 /* mais tiles coloridos */
 .tiles a span{color:#fff!important}
+.tiles a.ytile span{background:linear-gradient(135deg,#ff2d2d,#c4001a)!important}
+.ytcanal{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 16px;padding:15px;border-radius:18px;background:linear-gradient(135deg,#ff2d2d,#c4001a);color:#fff;font:800 16px Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 26px -12px #c4001a}.ytcanal .ic{width:22px;height:22px}
+.ytv{position:relative;aspect-ratio:16/9;background:#0b1430 center/cover;overflow:hidden}
+.ytv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ytv .pl{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#ff1a1a;display:grid;place-items:center;box-shadow:0 6px 18px #0007}
+.ytv .pl:after{content:'';border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.ytv .nv{position:absolute;left:12px;top:12px;background:#f5a700;color:#3b2600;font:900 12px Manrope,system-ui,sans-serif;padding:5px 10px;border-radius:99px}
+.ytf{display:block;width:100%;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--sh);margin-bottom:16px}
+.ytin{padding:14px 16px 16px}.ytin b{display:block;font:800 18px/1.2 Archivo,Manrope,system-ui,sans-serif;color:var(--ink)}.ytin small{display:block;margin-top:5px;color:var(--mut);font:600 13.5px Manrope,system-ui,sans-serif}
+.yth{font:800 13px Manrope,system-ui,sans-serif;color:var(--mut);margin:6px 2px 10px;text-transform:uppercase;letter-spacing:.06em}
+.ytr{display:flex;gap:12px;align-items:center;width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border-radius:18px;padding:10px;margin-bottom:10px;box-shadow:var(--sh)}
+.ytr .ytv,.ythm .ytv{width:132px;flex:none;border-radius:12px}.ytr .ytv .pl,.ythm .ytv .pl{width:38px;height:27px;margin:-13px 0 0 -19px;border-radius:8px}.ytr .ytv .pl:after,.ythm .ytv .pl:after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}
+.ytr b{display:block;font:800 15px/1.25 Manrope,system-ui,sans-serif;color:var(--ink)}.ytr small{display:block;margin-top:4px;color:var(--mut);font:600 12.5px Manrope,system-ui,sans-serif}
+.ythm{display:flex;gap:12px;align-items:center;width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;margin:14px 0 4px;padding:12px;border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.ythm .ytv{width:118px}.ythm i{display:block;font:900 11px Manrope,system-ui,sans-serif;font-style:normal;color:#e0202f;letter-spacing:.08em}.ythm b{display:block;font:800 15.5px/1.2 Manrope,system-ui,sans-serif;color:var(--ink);margin-top:3px}.ythm small{display:block;color:var(--mut);font:600 12.5px Manrope,system-ui,sans-serif;margin-top:3px}
+#ytP{position:fixed;inset:0;z-index:9000;background:rgb(6 12 30/.82);display:flex;align-items:flex-end;justify-content:center}
+#ytP>div{width:100%;max-width:640px;background:var(--card);border-radius:26px 26px 0 0;padding:14px 16px calc(22px + env(safe-area-inset-bottom))}
+#ytP .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+#ytP .fr{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}#ytP iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ytP .ytin{padding:14px 2px 0}
+#ytP .ac{display:flex;gap:10px;margin-top:14px}#ytP .ac>*{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;background:var(--rose);color:var(--wine);font:800 14.5px Manrope,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+#ytP .ac .ic{width:18px;height:18px}
+#ytP .fx{position:absolute;right:14px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--rose);color:var(--ink);display:grid;place-items:center;cursor:pointer}#ytP .fx .ic{width:18px;height:18px}
+#ytP>div{position:relative}
 .tiles a:nth-child(1) span{background:#b8432f}.tiles a:nth-child(2) span{background:#1546b8}.tiles a:nth-child(3) span{background:#c48a12}.tiles a:nth-child(4) span{background:#0f9d7a}.tiles a:nth-child(5) span{background:#7c3aed}.tiles a:nth-child(6) span{background:#be185d}.tiles a:nth-child(7) span{background:#0e7490}
 /* oração */
 .orh{margin:4px 0 0!important;border-radius:24px!important;padding:24px 18px!important;background:linear-gradient(160deg,#7c3aed,#1546b8)!important}
@@ -1244,6 +1268,7 @@ html,body{overscroll-behavior-y:contain}
       <a href="#calendario"><span><svg class="ic"><use href="#i-cal"/></svg></span>Calendário</a>
       <a href="#mais" id="pushM" data-push="1" hidden><span><svg class="ic"><use href="#i-bell"/></svg></span>Notificações<small id="pushMs" style="display:none">…</small></a>
       <a href="#mais" data-vol="1" style="color:#7a5200;background:linear-gradient(135deg,#fff7e0,#ffe9a8);box-shadow:0 10px 24px -12px #d9a52b,inset 0 0 0 2px #f5a700"><span style="background:linear-gradient(135deg,#f5a700,#ffb21e)"><svg class="ic"><use href="#i-users"/></svg></span>Quero servir<small style="color:#b07d0e;font-weight:800">Mídia · Diaconal</small></a>
+      <a href="#videos" class="ytile"><span><svg class="ic"><use href="#i-play"/></svg></span>Vídeos<small style="color:#c4001a;font-weight:800">Nosso YouTube</small></a>
     </div>
     <a class="lid" href="#admin"><svg class="ic"><use href="#i-shield"/></svg><div><b>Área da liderança</b><small>Publicar avisos, eventos e escalas</small></div></a>
     <a class="shr tmr" href="#mais" id="temaM"><span class="tmi"><svg class="ic"><use href="#i-sun"/></svg></span><div><b>Tema da tela</b><small id="temaMs">Claro</small></div></a>
@@ -1284,6 +1309,12 @@ html,body{overscroll-behavior-y:contain}
     </form>
     <div id="orOk"></div>
     <div id="minhasOr"></div>
+  </section>
+  <section id="videos">
+    <a class="back" href="#mais"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg>Mais</a>
+    <div class="ph"><h2>Vídeos</h2><p>Cultos e pregações do nosso canal.</p></div>
+    <a class="ytcanal" id="ytCanal" href="https://www.youtube.com/@adcarlosbarbosaoficial" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg>Abrir nosso canal no YouTube</a>
+    <div id="ytL"></div>
   </section>
   <section id="admin">
     <a class="back" href="#mais"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg>Mais</a>
@@ -1372,7 +1403,7 @@ html,body{overscroll-behavior-y:contain}
         <button class="btn">Salvar</button><div class="msg"></div>
       </form>
       <datalist id="mins"></datalist>
-      <div id="rcL" hidden></div><div id="apL" hidden></div><div id="eqL" hidden></div><div id="dvL" hidden></div><div id="paL" hidden></div><div id="viL" hidden></div>
+      <div id="rcL" hidden></div><div id="apL" hidden></div><div id="eqL" hidden></div><div id="dvL" hidden></div><div id="paL" hidden></div><div id="viL" hidden></div><div id="ytA" hidden></div>
       <div class="h2">Publicados</div>
       <div id="admL"></div><input type="file" accept="image/*" id="fotoTroca" hidden>
     </div>
@@ -1394,7 +1425,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const SB_URL='https://ospxutgttdefnodvmcis.supabase.co';
 const SB=window.supabase.createClient(SB_URL,'sb_publishable_ilYg80GeUVYzzWEO4f0YuQ_EmxvXWX8',{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const MIDIA=SB_URL+'/storage/v1/object/public/midia/';
-const CT=['banners','eventos','escalas','avisos','meses','palavras','videos'];
+const CT=['banners','eventos','escalas','avisos','meses','palavras','videos','youtube'];
 const PRIV=['oracoes','ausencias','equipe','liberacoes'];
 const subs={};
 let eu={email:null,nome:'',papel:null},escValid=false;
@@ -1418,7 +1449,7 @@ async function fetchCol(c){
   return[];
 }
 /* ===== guardar no celular: abre sem internet e não baixa de novo o que não mudou ===== */
-const CXC=['banners','eventos','escalas','avisos','meses','config','palavras','videos'];
+const CXC=['banners','eventos','escalas','avisos','meses','config','palavras','videos','youtube'];
 const cxK=c=>'cx1:'+((typeof eu!=='undefined'&&eu&&eu.papel)||'m')+':'+c+(c==='escalas'?':'+(typeof escValid!=='undefined'&&escValid?1:0):'');
 function cxLer(c){try{return JSON.parse(localStorage.getItem(cxK(c))||'null')}catch(_){return null}}
 function cxSalvar(c,list,v){try{localStorage.setItem(cxK(c),JSON.stringify({v,t:Date.now(),list}))}catch(_){}}
@@ -1524,13 +1555,13 @@ function rLock(){const L=$('#lock');
 
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const PAL=['#1546b8','#c2410c','#0f766e','#7c3aed','#b45309','#be185d','#0b2160','#4d7c0f'];
-const S={banners:[],eventos:[],escalas:[],meses:[],avisos:[],equipe:[],config:null,palavras:[],videos:[]};
+const S={banners:[],eventos:[],escalas:[],meses:[],avisos:[],equipe:[],config:null,palavras:[],videos:[],youtube:[]};
 const ALL={banners:[],eventos:[],escalas:[],avisos:[]};
 const pub=x=>!x.status||x.status==='publicado';
 function setCol(c,arr){if(c in ALL){ALL[c]=arr;S[c]=arr.filter(x=>pub(x)&&!(c==='banners'&&x.inicio&&x.inicio>TODAY))}else S[c]=arr}
 let papel='admin';
 const PAPEIS={admin:{nome:'Administrador',autor:'Administrador (Mídia)',info:'Você cuida do app: publica direto, aprova, cadastra a equipe e configura a igreja.'},pastor:{nome:'Pastor',autor:'Pastor Ageu Ozório',info:'O pastor publica direto e aprova ou recusa o que os líderes enviam.'},midia:{nome:'Mídia da congregação',autor:'Mídia',info:'A mídia da congregação recebe pedidos de cartaz e envia o cartaz para aprovação.'},lider:{nome:'Líder de departamento',autor:'Líder do Asafe',info:'O líder envia avisos, eventos, banners e escalas. Nada aparece para os membros até o pastor aprovar.'}};
-const TABS={admin:['av','ev','ba','es','pa','vi','ap','ig','eq','dv','rc'],pastor:['av','ev','ba','es','pa','vi','ap','rc'],lider:['ba']};
+const TABS={admin:['av','ev','ba','es','pa','vi','yt','ap','ig','eq','dv','rc'],pastor:['av','ev','ba','es','pa','vi','yt','ap','rc'],lider:['ba']};
 const DEFCFG={nome:'AD Carlos Barbosa',congs:['Sede','Congregação 1','Congregação 2','Congregação 3']};
 const DN=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const cfg=()=>({...DEFCFG,...(S.config||{}),congs:(S.config&&Array.isArray(S.config.congs)&&S.config.congs.length)?S.config.congs:DEFCFG.congs});
@@ -2121,7 +2152,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='201';
+const APPV='202';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2975,6 +3006,64 @@ async function vidEscolher(file){vidLimpar();VR.msg='';
   const m=await vidMeta(file);
   if(m.dur>VID_MAXSEG){VR.st='idle';VR.err='Este vídeo tem '+mmss(m.dur)+'. O máximo é '+mmss(VID_MAXSEG)+'.';rVidAdm();return}
   VR.file=file;VR.url=URL.createObjectURL(file);VR.capa=m.capa;VR.dur=m.dur;VR.st='ok';rVidAdm()}
+
+/* v202: vídeos do canal do YouTube (só o link; o vídeo continua no YouTube e não pesa no app) */
+const YT_CANAL='https://www.youtube.com/@adcarlosbarbosaoficial';
+const ytList=()=>[...(S.youtube||[])].filter(x=>ytId(x.url)).sort((a,b)=>(String(b.data||'')+String(b.criado||'')).localeCompare(String(a.data||'')+String(a.criado||'')));
+const ytThumb=x=>'https://i.ytimg.com/vi/'+ytId(x.url)+'/hqdefault.jpg';
+const ytQuando=x=>{try{return x.data?fmt(x.data,{weekday:'long',day:'numeric',month:'long'}):''}catch(_){return ''}};
+const ytCurto=x=>{try{return x.data?fmt(x.data,{day:'numeric',month:'long'}):''}catch(_){return ''}};
+const ytNovo=x=>x&&x.data&&(Date.now()-toD(x.data).getTime())<14*864e5;
+function ytCapa(x,nv){return `<div class="ytv"><img src="${ytThumb(x)}" alt="" loading="lazy" onerror="this.style.display='none'">${nv?'<span class="nv">NOVO</span>':''}<span class="pl"></span></div>`}
+function rYt(){const box=$('#ytL');if(!box)return;const c=$('#ytCanal');if(c)c.href=(cfg().canal&&/^https:\/\//.test(cfg().canal))?cfg().canal:YT_CANAL;
+  const L=ytList();
+  if(!L.length){box.innerHTML='<div class="card"><p class="note" style="margin:0">Ainda não tem vídeos aqui. Toque no botão acima para ver o canal.</p></div>';return}
+  const [a,...r]=L;
+  box.innerHTML=`<button class="ytf" data-ytp="${esc(a.id)}">${ytCapa(a,ytNovo(a))}<div class="ytin"><b>${esc(a.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(a))}</small></div></button>`
+   +(r.length?`<div class="yth">Vídeos anteriores</div>`+r.map(x=>`<button class="ytr" data-ytp="${esc(x.id)}">${ytCapa(x)}<div><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytCurto(x))}</small></div></button>`).join(''):'')}
+function rYtHome(){const hero=$('#hero');if(!hero)return;let h=$('#ytH');
+  const u=ytList()[0];const ok=u&&ytNovo(u);
+  if(!ok){if(h)h.remove();return}
+  if(!h){h=document.createElement('button');h.id='ytH';h.className='ythm';hero.after(h)}
+  if(h.dataset.ytp===String(u.id))return;
+  h.dataset.ytp=String(u.id);h.innerHTML=`${ytCapa(u)}<div><i>🎬 NOVO VÍDEO</i><b>${esc(u.titulo||'Vídeo da igreja')}</b><small>Toque para assistir</small></div>`}
+function ytAbrir(id){const x=(S.youtube||[]).find(y=>String(y.id)===String(id));if(!x)return;const v=ytId(x.url);if(!v)return;ytFechar();
+  const d=document.createElement('div');d.id='ytP';
+  d.innerHTML=`<div><button class="fx" data-ytx="1" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button><div class="grab"></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0" title="${esc(x.titulo||'Vídeo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytin"><b>${esc(x.titulo||'Vídeo da igreja')}</b><small>${esc(ytQuando(x))}</small></div><div class="ac"><button data-ytsh="${esc(x.id)}"><svg class="ic"><use href="#i-share"/></svg>Compartilhar</button><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg>Abrir no YouTube</a></div></div>`;
+  document.body.appendChild(d);document.body.style.overflow='hidden'}
+function ytFechar(){const d=$('#ytP');if(d){d.remove();document.body.style.overflow=''}}
+addEventListener('hashchange',ytFechar);
+async function ytCompartilhar(id){const x=(S.youtube||[]).find(y=>String(y.id)===String(id));if(!x)return;const url='https://www.youtube.com/watch?v='+ytId(x.url);const t=(x.titulo||'Vídeo da igreja')+' · AD Carlos Barbosa';
+  try{if(navigator.share){await navigator.share({title:t,text:t,url});return}}catch(_){return}
+  try{await navigator.clipboard.writeText(t+'\n'+url);alert('Link copiado!')}catch(_){prompt('Copie o link:',url)}}
+function rYtAdm(){const box=$('#ytA');if(!box)return;const L=ytList();
+  const f=box.querySelector('form');const keep=f?{u:f.elements.yurl.value,t:f.elements.ytit.value,d:f.elements.ydat.value}:{u:'',t:'',d:TODAY};
+  const lst=L.length?L.map(x=>`<div class="prw"><img src="${ytThumb(x)}" alt="" style="width:64px;height:36px;object-fit:cover;border-radius:8px;flex:none"><div><b>${esc(x.titulo||'Vídeo')}</b><small>${esc(ytCurto(x))}</small></div><button class="pdl" data-ytdel="${esc(x.id)}" aria-label="Tirar do app"><svg class="ic"><use href="#i-del"/></svg></button></div>`).join(''):'<div class="lim" style="text-align:center">Nenhum vídeo ainda.</div>';
+  box.innerHTML=`<div class="prec"><p>Cole o link de um vídeo do canal da igreja. O vídeo continua no YouTube, então não pesa nada no app.</p>
+  <form class="pf" id="ytF"><label>Link do vídeo no YouTube<input type="url" name="yurl" required maxlength="300" inputmode="url" placeholder="https://youtu.be/..." value="${esc(keep.u)}"></label>
+  <label>Título<input type="text" name="ytit" required maxlength="80" placeholder="Ex.: Culto de Santa Ceia" value="${esc(keep.t)}"></label>
+  <label>Data do culto<input type="date" name="ydat" required value="${esc(keep.d||TODAY)}"></label>
+  <label class="ck"><input type="checkbox" name="yav"> Avisar os membros com notificação</label>
+  <button class="pbtn">Colocar no app</button><div class="msg" id="ytM"></div></form></div>
+  <div class="h2" style="margin-top:18px">No app</div><div class="card pls">${lst}</div>`}
+document.addEventListener('submit',async e=>{if(e.target.id!=='ytF')return;e.preventDefault();const f=e.target,m=$('#ytM');
+  if(!['admin','pastor'].includes(papel)){m.textContent='Só o administrador e o pastor colocam vídeos.';return}
+  const url=f.elements.yurl.value.trim(),titulo=f.elements.ytit.value.trim(),data=f.elements.ydat.value;
+  if(!ytId(url)){m.textContent='Esse link não é de um vídeo do YouTube. Copie o link pelo botão Compartilhar do vídeo.';return}
+  if((S.youtube||[]).some(x=>ytId(x.url)===ytId(url))){m.textContent='Esse vídeo já está no app.';return}
+  const b=f.querySelector('button');b.disabled=true;m.textContent='Colocando…';
+  try{await db.collection('youtube').add({url,titulo,data,criado:new Date().toISOString()});
+    if(f.elements.yav.checked)notificar({titulo:'Novo vídeo no canal',corpo:titulo+' — toque para assistir.',url:'./#videos',cong:''});
+    f.reset();f.elements.ydat.value=TODAY;m.textContent='Pronto! Já aparece em Vídeos.';setTimeout(()=>{if(m)m.textContent=''},6000)}
+  catch(err){m.textContent='Não deu certo. Tente de novo.'}
+  b.disabled=false;try{rYtAdm()}catch(_){}});
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+  const p=t.closest('[data-ytp]');if(p){e.preventDefault();ytAbrir(p.dataset.ytp);return}
+  if(t.closest('[data-ytx]')||t.id==='ytP'){e.preventDefault();ytFechar();return}
+  const sh=t.closest('[data-ytsh]');if(sh){e.preventDefault();ytCompartilhar(sh.dataset.ytsh);return}
+  const dl=t.closest('[data-ytdel]');if(dl){e.preventDefault();if(!['admin','pastor'].includes(papel))return;
+    if(dl.dataset.ok){db.doc('youtube/'+dl.dataset.ytdel).delete().then(()=>rYtAdm()).catch(()=>{})}
+    else{dl.dataset.ok='1';dl.classList.add('cf');dl.innerHTML='Tirar?'}}});
 function rVidAdm(){const box=$('#viL');if(!box)return;const L=vidList();
   const ti=(box.querySelector('[name=vti]')||{}).value;const av=box.querySelector('[name=vav]');const avOn=av?av.checked:true;
   let top='';
@@ -3044,7 +3133,7 @@ function rEquipe(){const eq=S.equipe||[];
   $('#feq').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');const papel0=f.elements.papel.value,cong0=f.elements.cong.value;if(papel0==='midia'&&!cong0){m.textContent='Escolha a congregação da Mídia.';return}const o={nome:f.elements.nome.value.trim(),email:f.elements.email.value.trim().toLowerCase(),papel:papel0==='midia'?'lider':papel0,departamento:papel0==='midia'?'Mídia '+cong0:(f.elements.departamento.value||'').trim()};
     try{if(db)await db.collection('equipe').add(o);else S.equipe=[...(S.equipe||[]),{...o,id:'q'+Date.now()}];rEquipe()}catch(_){m.textContent='Não deu certo.'}})}
 
-const ADT={pa:'Palavra do Pastor',vi:'Enviar vídeo',av:'Novo aviso',ev:'Novo evento',ba:'Novo banner',es:'Escala',ap:'Para aprovar',ig:'Dados da igreja',eq:'Equipe',dv:'Aparelhos conectados',rc:'Recebidos'};
+const ADT={pa:'Palavra do Pastor',vi:'Enviar vídeo',yt:'Vídeos do YouTube',av:'Novo aviso',ev:'Novo evento',ba:'Novo banner',es:'Escala',ap:'Para aprovar',ig:'Dados da igreja',eq:'Equipe',dv:'Aparelhos conectados',rc:'Recebidos'};
 const DEPS=['Jovens','Louvor','Infantil','Mídia','Recepção','Tesouraria','Missões','Senhoras','Homens','Adolescentes','Secretaria','Diaconia'];
 const DEPI={jovens:'🔥',louvor:'🎵',infantil:'🧸','mídia':'🎥',midia:'🎥','recepção':'🤝',recepcao:'🤝',tesouraria:'💰','missões':'🌎',missoes:'🌎',senhoras:'🌷',homens:'👔',adolescentes:'⚡',secretaria:'📋',diaconia:'🙌'};
 const depIc=d=>DEPI[String(d||'').trim().toLowerCase()]||'⛪';
@@ -3344,7 +3433,7 @@ function rAdmHome(){if(papel==='lider')return rLiderHome();{const p=document.que
   const chips=[T.includes('ap')?chip(np,np===1?'para aprovar':'para aprovar','data-ad="ap"'):'',T.includes('rc')?chip(oPend,oPend===1?'oração':'orações','data-ad="rc" data-rcf="oracao"'):'',T.includes('rc')?chip(nFal,nFal===1?'falta':'faltas','data-ad="rc" data-rcf="falta"'):'',(papel==='admin'||papel==='pastor')?chip(SG.length,SG.length===1?'sugestão':'sugestões','data-sgl="1"'):''].filter(Boolean);
   const g=(k,ic,bg,cor,ti,attr)=>(k==='*'||T.includes(k))?`<button type="button" ${attr||`data-ad="${k}"`}><span class="e" style="background:${bg};color:${cor}">${IC(ic)}</span>${ti}</button>`:'';
   const pcM=PC.filter(x=>String(x.autor_email).toLowerCase()===pcEu()&&x.status!=='publicado'),pcPr=pcM.filter(x=>x.status==='pronto').length;
-  const grid=g('av','mega','#e8efff','#1546b8','Aviso')+g('ev','cal','#fff4d6','#b07400','Evento')+g('es','users','#e6f6ef','#1f7a4d','Escala')+g('ba','poster','#fde8e4','#b8432f','Cartaz')+g('pa','mic','#fff4d6','#c98a1c','Palavra')+g('vi','play','#e8efff','#1546b8','Vídeo')+((papel==='pastor'||papel==='admin')?`<button type="button" data-pcn="1"><span class="e" style="background:#f1eafe;color:#7c3aed">${IC('poster')}${pcPr?`<i class="bdg">${pcPr}</i>`:''}</span>Pedir cartaz</button>`:'');
+  const grid=g('av','mega','#e8efff','#1546b8','Aviso')+g('ev','cal','#fff4d6','#b07400','Evento')+g('es','users','#e6f6ef','#1f7a4d','Escala')+g('ba','poster','#fde8e4','#b8432f','Cartaz')+g('pa','mic','#fff4d6','#c98a1c','Palavra')+g('vi','play','#e8efff','#1546b8','Vídeo')+g('yt','play','#fde8e8','#c4001a','YouTube')+((papel==='pastor'||papel==='admin')?`<button type="button" data-pcn="1"><span class="e" style="background:#f1eafe;color:#7c3aed">${IC('poster')}${pcPr?`<i class="bdg">${pcPr}</i>`:''}</span>Pedir cartaz</button>`:'');
   const pend0=(()=>{const p=[];{const pcA=PC.filter(x=>['novo','fazendo','ajuste','aprovacao','aprovado'].includes(x.status)).length,pcP=PC.filter(x=>['pronto','aprovacao','aprovado'].includes(x.status)&&(String(x.autor_email).toLowerCase()===pcEu()||(pcSol(x)&&pcAprov()))).length;if(pcAprov()&&pcA)p.push(`<button data-pcl="1">🎨 <b>${pcA}</b> ${pcA>1?'pedidos':'pedido'} de cartaz pendentes</button>`);if(pcP)p.push(`<button data-pcl="1">🎨 <b>${pcP}</b> ${pcP>1?'cartazes prontos':'cartaz pronto'} para você ver</button>`)}if((papel==='admin'||papel==='pastor')&&SG.length)p.push(`<button data-sgl="1">💡 <b>${SG.length}</b> ${SG.length>1?'sugestões':'sugestão'} para o app</button>`);if((papel==='admin'||papel==='pastor')&&VOL.length)p.push(`<button data-voll="1">🤝 <b>${VOL.length}</b> ${VOL.length>1?'querem servir':'quer servir'}</button>`);if(oPend)p.push(`<button data-ad="rc" data-rcf="oracao">🙏 <b>${oPend}</b> ${oPend>1?'orações':'oração'} para responder</button>`);if(np)p.push(`<button data-ad="ap">✅ <b>${np}</b> para aprovar</button>`);if(nFal)p.push(`<button data-ad="rc" data-rcf="falta">👥 <b>${nFal}</b> ${nFal>1?'faltas avisadas':'falta avisada'}</button>`);const nLib=(S.liberacoes||[]).length;if(nLib)p.push(`<button data-ad="rc" data-rcf="falta">🔓 <b>${nLib}</b> ${nLib>1?'pedidos':'pedido'} de liberação de nome</button>`);return p})();
   const dt=d=>d?fmt(d,{day:'2-digit',month:'2-digit'}):'';
   const noAr=[];for(const a of ALL.avisos||[])if(pub(a)&&vivo(a)&&!pubFut(a))noAr.push(`<button type="button" data-ad="av"><span class="ni">📣</span><b>${esc(a.titulo||String(a.texto||'Aviso').slice(0,50))}</b><small>aviso${a.ate?' · até '+dt(a.ate):''}</small></button>`);
@@ -3379,8 +3468,9 @@ function rAdmin(){
    $('#admT').textContent=(papel==='lider'&&adTab==='ba')?'Novo cartaz':(ADT[adTab]||'')}
   $$('.seg [data-ad]').forEach(b=>b.hidden=!TABS[papel].includes(b.dataset.ad));
   const np=pend().length;$('#apN').textContent=np?String(np):'';
-  $('#apL').hidden=adTab!=='ap';$('#eqL').hidden=adTab!=='eq';$('#dvL').hidden=adTab!=='dv';$('#paL').hidden=adTab!=='pa';$('#viL').hidden=adTab!=='vi';
+  $('#apL').hidden=adTab!=='ap';$('#eqL').hidden=adTab!=='eq';$('#dvL').hidden=adTab!=='dv';$('#paL').hidden=adTab!=='pa';$('#viL').hidden=adTab!=='vi';$('#ytA').hidden=adTab!=='yt';
   if(adTab==='pa'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rPalAdm();return}
+  if(adTab==='yt'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rYtAdm();return}
   if(adTab==='vi'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rVidAdm();return}
   if(adTab==='dv'){$$('#adm form.adm').forEach(f=>f.hidden=true);$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rAparelhos();return}
   if(adTab==='ap'||adTab==='eq'){$$('#adm form.adm').forEach(f=>{if(f.id!=='feq')f.hidden=true});$('#orsep').hidden=true;$('#rcL').hidden=true;$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;$$('.seg [data-ad]').forEach(b=>b.classList.toggle('on',b.dataset.ad===adTab));adTab==='ap'?rAprovar():rEquipe();return}
@@ -3533,7 +3623,7 @@ function abrirNome(){
     closeM();render()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nome]');if(!b)return;e.preventDefault();abrirNome()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-pedlib]');if(!b)return;e.preventDefault();b.disabled=true;b.textContent='Enviando…';const ok=await pedirLib(me);b.textContent=ok?'Pedido enviado ✓':'Não foi possível enviar';if(!ok)b.disabled=false});
-const R={agenda:rAgenda,avisos:rAvisos,inicio:rInicio,eventos:rEventos,calendario:rCal,escalas:rEscalas,mais:()=>{},igreja:rIgreja,programacao:rProg,oracao:()=>{try{minhasOrLoad()}catch(_){}},admin:rAdmin};
+const R={videos:()=>{try{rYt()}catch(_){}},agenda:rAgenda,avisos:rAvisos,inicio:()=>{rInicio();try{rYtHome()}catch(_){}},eventos:rEventos,calendario:rCal,escalas:rEscalas,mais:()=>{},igreja:rIgreja,programacao:rProg,oracao:()=>{try{minhasOrLoad()}catch(_){}},admin:rAdmin};
 const VIEWS=Object.keys(R);
 function cur(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 
@@ -3571,7 +3661,7 @@ function rHead(){try{rCongCard();visConvite();{const he=document.getElementById(
   $('#cnome').textContent=cong||'Todas';{const mc=$('#mcg');if(mc)mc.innerHTML=`<span>📍 ${localStorage.getItem('visitante')==='1'?'Visitante':('Minha: <b>'+esc(congAv||'Todas')+'</b>')}</span><i>${PEN}</i>`;const cb=$('#cbtn');if(cb){const outra=ncg(cong)!==ncg(congAv);cb.classList.toggle('vendo',outra);cb.innerHTML=outra?`<span>Vendo: <b>${esc(cong||'Todas')}</b></span><i class="cbx" data-cong="${esc(congAv)}" role="button" aria-label="Voltar para a minha">✕</i>`:'<span>Ver outra agenda</span><svg class="ic chev"><use href="#i-down"/></svg>'}}setCapa();const hh=new Date().getHours();{const g=hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite';const ws=me.trim().split(/\s+/).filter(w=>w.length>2&&!/^(pr|pb|dc|ev|pra|irm[aã]?|miss)\.?$/i.test(w));const nm=ws[0]?ws[0][0].toUpperCase()+ws[0].slice(1).toLowerCase():'';$('#hi').innerHTML=esc(nm?`${g}, ${nm}!`:g+'!')+`<button class="hiEd" data-nome="1" aria-label="Mudar meu nome">${PEN}</button>`}$('#hoje').textContent=cap(now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
   $$('.selC').forEach(sl=>{const v0=sl.value;sl.innerHTML=(sl.dataset.all?['Todas',...c.congs]:c.congs).map(x=>`<option>${esc(x)}</option>`).join('');if(v0&&[...sl.options].some(o=>o.value===v0))sl.value=v0});
   const f=$('#fig');if(f.hidden||!f.dataset.filled){f.elements.fotos.value=JSON.stringify(c.fotos||{});rFotL();f.elements.nome.value=c.nome;f.elements.aoVivo.value=c.aoVivo||'';f.elements.congs.value=c.congs.join('\n');f.elements.info.value=Object.entries(c.info||{}).map(([k,v])=>[k,v.end||'',v.resp||''].join('; ')).join('\n');f.elements.codigo.value=c.codigo||'';if(f.elements.grupos)f.elements.grupos.value=(Array.isArray(c.grupos)&&c.grupos.length?c.grupos:GDEF).join('\n');f.elements.deps.value=(Array.isArray(c.deps)?c.deps:[]).map(d=>[d.nome,d.lid||'',d.onde||'',d.tel||''].filter((x,i,a)=>i<3||x).join('; ')).join('\n');f.elements.prog.value=(c.prog||[]).map(x=>[x.cong,DN[x.dia],x.hora,x.nome].join('; ')).join('\n');f.dataset.filled='1'}}
-function render(){try{gateVer()}catch(_){}try{orParaUpd()}catch(_){}if(loaded)hideSplash();try{rHead()}catch(_){}try{orcUpd()}catch(_){}try{rBadge()}catch(_){}const v=cur();$('.app').classList.toggle('home',v==='inicio');$$('main section').forEach(s=>s.classList.toggle('on',s.id===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='mais'&&['igreja','programacao','oracao','admin','avisos','eventos','calendario'].includes(v))));try{agDotUpd(v)}catch(_){}R[v]()}
+function render(){try{gateVer()}catch(_){}try{orParaUpd()}catch(_){}if(loaded)hideSplash();try{rHead()}catch(_){}try{orcUpd()}catch(_){}try{rBadge()}catch(_){}const v=cur();$('.app').classList.toggle('home',v==='inicio');$$('main section').forEach(s=>s.classList.toggle('on',s.id===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='mais'&&['igreja','programacao','oracao','admin','avisos','eventos','calendario','videos'].includes(v))));try{agDotUpd(v)}catch(_){}R[v]()}
 addEventListener('hashchange',()=>{$('#modal').classList.remove('on');render();scrollTo(0,0)});
 
 function openEv(id,dt){const b0=S.eventos.find(x=>x.id===id);if(!b0)return;const b=comLocal(b0);const e=dt?{...b,data:dt}:b;
@@ -3955,6 +4045,7 @@ render();setTimeout(rPush,1500);
   db.collection('avisos').onSnapshot(sn=>{setCol('avisos',sn.docs.map(d=>({...d.data(),id:d.id})));render()},()=>{});
   let vidA=[],vidB=[];const vidMerge=()=>{const m=new Map();[...vidA,...vidB].forEach(x=>m.set(String(x.id),x));S.videos=[...m.values()]};
   db.collection('palavras').onSnapshot(sn=>{const all=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');S.palavras=all.filter(x=>!x.video);vidB=all.filter(x=>x.video&&x.url);vidMerge();render()},()=>{});
+  db.collection('youtube').onSnapshot(sn=>{S.youtube=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');render()},()=>{});
   db.collection('videos').onSnapshot(sn=>{vidA=sn.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.status||x.status==='publicado');vidMerge();render()},()=>{});
   db.collection('meses').onSnapshot(sn=>{S.meses=sn.docs.map(d=>({...d.data(),id:d.id})).map(x=>({...x,id:x.chave||x.id}));render()},()=>{});
   db.doc('config/igreja').onSnapshot(d=>{S.config=d.exists?d.data():null;render()},()=>{});
