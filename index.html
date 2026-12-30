@@ -2194,7 +2194,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='216';
+const APPV='217';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3273,7 +3273,8 @@ const PS_TESTE='https://play.google.com/apps/testing/br.com.adcarlosbarbosa.app'
 function psFeito(){try{return localStorage.getItem('psPedido')||''}catch(_){return ''}}
 function rPs(){const b=$('#psB');if(!b)return;
   const and=typeof ehAndroid==='function'&&ehAndroid(),ios=typeof ehIOS==='function'&&ehIOS();
-  if(typeof ehAppLoja==='function'&&ehAppLoja()){b.innerHTML=`<div class="psx"><div class="psok">✓</div><h3>Você já está no app!</h3><p>Tudo certo por aqui. Pode fechar esta página.</p><a class="btn" href="#inicio">Ir para o início</a></div>`;return}
+  const noApp=(()=>{try{return /^android-app:\/\/br\.com\.adcarlosbarbosa\.app/.test(document.referrer||'')||sessionStorage.getItem('emApp')==='1'}catch(_){return false}})();
+  if(noApp){b.innerHTML=`<div class="psx"><div class="psok">✓</div><h3>Você já está no app!</h3><p>Tudo certo por aqui. Pode fechar esta página.</p><a class="btn" href="#inicio">Ir para o início</a></div>`;return}
   const iph=`<div class="psx"><h3>🍎 No iPhone</h3><ol><li>Abra este link no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e depois <b>Adicionar</b>.</li></ol><p>Não precisa de e-mail.</p></div>`;
   const f=psFeito();
   const pronto=`<div class="psx"><div class="psok">✓</div><h3>Pedido enviado!</h3><p>Assim que for liberado (pode levar algumas horas), siga os 2 passos:</p><ol><li>Toque em <b>Abrir na Play Store</b> e depois em <b>Tornar-se testador</b>.</li><li>Toque em <b>baixar na Google Play</b> e instale.</li></ol><a class="btn psgold" href="${PS_TESTE}" target="_blank" rel="noopener">Abrir na Play Store</a>${f?`<p class="pssm">Pedido feito com: <b>${esc(f)}</b> · <a href="#" data-psnovo="1">usar outro Gmail</a></p>`:''}</div>`;
