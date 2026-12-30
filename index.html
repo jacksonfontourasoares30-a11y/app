@@ -1186,6 +1186,7 @@ html,body{overscroll-behavior-y:contain}
 #ptrOk.on{opacity:1;transform:translate(-50%,0)}
 .psx{background:var(--card,#fff);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(11,20,48,.06)}.psx h3{font-size:19px;margin:0 0 6px}.psx p{font-size:15px;line-height:1.45;opacity:.85;margin:4px 0}.psx ol{margin:8px 0 4px 20px;font-size:15px;line-height:1.55}.psx input{width:100%;font-size:17px;padding:13px;border-radius:14px;border:1.5px solid #cfd6e6;margin-bottom:4px}.psx .btn{margin-top:12px;width:100%}.pslb{display:block;font-size:13px;font-weight:700;opacity:.7;margin:12px 0 5px}.psok{width:64px;height:64px;border-radius:50%;background:#1f9d55;color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:6px auto 10px}.psx .psgold{background:#f2b705;color:#0b1430}.psx a.btn{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:16px;font-weight:700;font-size:17px}.pssm{font-size:13px!important;margin-top:12px!important;text-align:center}.ppnv{background:#f2b705;color:#0b1430;font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px;flex:none}.ppok{color:#137333;font-size:12px;font-weight:700;flex:none}
 html.psmode body header .bell:not(#zz),.psmode nav,.psmode #appb,.psmode #pushC,.psmode .fab{display:none!important}.psmode main{padding-bottom:30px!important}
+.psx .psoff{background:#e4e9f5;color:#7a86a8;text-align:center;padding:15px;border-radius:16px;font-weight:700;font-size:17px;margin-top:12px}.pswait{background:#f2b705!important;color:#0b1430!important;font-size:32px!important}.psav{font-size:13.5px!important;background:#fff7dd;border-radius:12px;padding:10px 12px;margin-top:12px!important;color:#6b5200;opacity:1!important}
 </style>
 </head>
 <body>
@@ -2075,7 +2076,9 @@ return I}
 
 let onbP=0,onbN='',onbC='',onbM='',sessPronta=false,onbG=[],onbUso='',onbBloqF=false;
 function onbPassos(){let app=false,pz=false;try{app=new URLSearchParams(location.search).has('fcm')||!!localStorage.getItem('fcmToken')||emApp()}catch(_){}try{pz=(app?('Notification' in window):(typeof pushOk==='function'&&pushOk()))&&Notification.permission!=='granted'}catch(_){}return pz?3:2}
-function onbIni(){if((location.hash||'').split('?')[0]==='#playstore')return;let ok=false;try{ok=localStorage.getItem('onbOk')==='1'}catch(_){ok=true}if(ok)return;onbN=me;onbC=cong;let ld=false;try{ld=localStorage.getItem('onbLider')==='1'}catch(_){}onbM=ld?'esp':'';const el=document.createElement('div');el.id='onb';document.body.append(el);onbR();if(ld){if(sessPronta)onbLidChk();setTimeout(()=>{if(onbM==='esp'){try{localStorage.removeItem('onbLider')}catch(_){}onbM='';onbR()}},20000)}}
+function onbIni(){if((location.hash||'').split('?')[0]==='#playstore')return;let ok=false;try{ok=localStorage.getItem('onbOk')==='1'}catch(_){ok=true}
+  try{const ps=!!localStorage.getItem('psPedido');if(ps&&!emApp())return;if(ps&&emApp()&&localStorage.getItem('psOnbApp')!=='1'&&!localStorage.getItem('onbFeitoApp')){localStorage.setItem('psOnbApp','1');ok=false}}catch(_){}
+  if(ok)return;onbN=me;onbC=cong;let ld=false;try{ld=localStorage.getItem('onbLider')==='1'}catch(_){}onbM=ld?'esp':'';const el=document.createElement('div');el.id='onb';document.body.append(el);onbR();if(ld){if(sessPronta)onbLidChk();setTimeout(()=>{if(onbM==='esp'){try{localStorage.removeItem('onbLider')}catch(_){}onbM='';onbR()}},20000)}}
 function onbLogo(){const P=AD_P;return `<svg class="onbl" viewBox="0 0 1028 619" aria-hidden="true"><defs><linearGradient id="onbG" x1="380" y1="0" x2="720" y2="619" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7d77e"/><stop offset=".45" stop-color="#e2b23e"/><stop offset="1" stop-color="#c28d22"/></linearGradient></defs><path fill="#fff" fill-rule="evenodd" d="${P.A}"/><path fill="#fff" fill-rule="evenodd" d="${P.D}"/><path fill="url(#onbG)" fill-rule="evenodd" d="${P.flame}"/></svg>`}
 async function onbGoogle(){try{localStorage.setItem('onbLider','1');localStorage.setItem('voltar','admin')}catch(_){}
   try{await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})}catch(_){try{localStorage.removeItem('onbLider')}catch(_){}onbM='';onbR()}}
@@ -2195,7 +2198,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='218';
+const APPV='219';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3271,6 +3274,10 @@ async function ytCompartilhar(id){const x=(S.youtube||[]).find(y=>String(y.id)==
 
 /* ===== v216: convite Play Store (pedido de acesso ao teste) ===== */
 const PS_TESTE='https://play.google.com/apps/testing/br.com.adcarlosbarbosa.app';
+let psSt='',psTm=0;
+async function psChecar(){const e=psFeito();let n='';try{n=localStorage.getItem('psNome')||''}catch(_){}if(!e||psSt==='aut')return;try{const r=await SB.rpc('pedido_play_status',{p_email:e,p_nome:n});if(!r.error&&r.data&&r.data!==psSt){psSt=r.data;if(cur()==='playstore')rPs()}}catch(_){}}
+function psLoop(){clearInterval(psTm);if(cur()!=='playstore'||!psFeito())return;psChecar();psTm=setInterval(()=>{if(cur()!=='playstore'||document.hidden)return;psChecar()},20000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur()==='playstore')psChecar()});
 function psFeito(){try{return localStorage.getItem('psPedido')||''}catch(_){return ''}}
 function rPs(){const b=$('#psB');if(!b)return;
   const and=typeof ehAndroid==='function'&&ehAndroid(),ios=typeof ehIOS==='function'&&ehIOS();
@@ -3278,17 +3285,19 @@ function rPs(){const b=$('#psB');if(!b)return;
   if(noApp){b.innerHTML=`<div class="psx"><div class="psok">✓</div><h3>Você já está no app!</h3><p>Tudo certo por aqui. Pode fechar esta página.</p><a class="btn" href="#inicio">Ir para o início</a></div>`;return}
   const iph=`<div class="psx"><h3>🍎 No iPhone</h3><ol><li>Abra este link no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e depois <b>Adicionar</b>.</li></ol><p>Não precisa de e-mail.</p></div>`;
   const f=psFeito();
-  const pronto=`<div class="psx"><div class="psok">✓</div><h3>Pedido enviado!</h3><p>Assim que for liberado (pode levar algumas horas), siga os 2 passos:</p><ol><li>Toque em <b>Abrir na Play Store</b> e depois em <b>Tornar-se testador</b>.</li><li>Toque em <b>baixar na Google Play</b> e instale.</li></ol><a class="btn psgold" href="${PS_TESTE}" target="_blank" rel="noopener">Abrir na Play Store</a>${f?`<p class="pssm">Pedido feito com: <b>${esc(f)}</b> · <a href="#" data-psnovo="1">usar outro Gmail</a></p>`:''}</div>`;
+  const st=psSt;const lib=st==='aut';
+  const pronto=lib?`<div class="psx"><div class="psok">✓</div><h3>Liberado! 🎉</h3><p>Seu acesso foi autorizado. Agora siga os 2 passos:</p><ol><li>Toque em <b>Abrir na Play Store</b> e depois em <b>Tornar-se testador</b>.</li><li>Toque em <b>baixar na Google Play</b> e instale.</li></ol><a class="btn psgold" href="${PS_TESTE}" target="_blank" rel="noopener">Abrir na Play Store</a><p class="psav">Se aparecer <b>"Aplicativo não disponível"</b>, a Play Store ainda está atualizando: espere uns 5 minutos e toque de novo.</p>${f?`<p class="pssm">Pedido feito com: <b>${esc(f)}</b></p>`:''}</div>`
+   :`<div class="psx"><div class="psok pswait">⏳</div><h3>Pedido enviado!</h3><p>Agora é só <b>aguardar a liberação</b>. Pode levar algumas horas.</p><p>Esta página confere sozinha: quando for liberado, o botão abaixo acende. Se fechar, é só abrir este link de novo mais tarde.</p><div class="btn psoff">Aguardando liberação…</div>${f?`<p class="pssm">Pedido feito com: <b>${esc(f)}</b> · <a href="#" data-psnovo="1">usar outro Gmail</a></p>`:''}</div>`;
   const form=`<div class="psx"><h3>🤖 No Android</h3><p>Enquanto o app está em teste, a Play Store só libera para quem for autorizado. Coloque o <b>Gmail que você usa na Play Store</b>:</p><form id="psF" autocomplete="on"><label class="pslb">Seu nome</label><input name="nome" maxlength="60" required placeholder="Ex.: Maria Silva" autocomplete="name"><label class="pslb">Seu Gmail</label><input name="email" type="email" required placeholder="seunome@gmail.com" autocomplete="email" inputmode="email"><button class="btn">Enviar pedido</button><div class="msg"></div></form></div>`;
   b.innerHTML=(ios?iph:(f?pronto:form)+(and?'':iph));
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-psnovo]')){e.preventDefault();try{localStorage.removeItem('psPedido')}catch(_){}rPs()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-psnovo]')){e.preventDefault();try{localStorage.removeItem('psPedido');localStorage.removeItem('psNome')}catch(_){}psSt='';clearInterval(psTm);rPs()}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='psF')return;e.preventDefault();const f=e.target,m=f.querySelector('.msg'),bt=f.querySelector('.btn');
   const nome=f.elements.nome.value.trim(),email=f.elements.email.value.trim().toLowerCase();
   if(!/^[a-z0-9._%+-]+@(gmail|googlemail)\.com$/.test(email)){m.textContent='Use um e-mail do Gmail (termina em @gmail.com).';return}
   bt.disabled=true;m.textContent='Enviando…';
   try{const r=await SB.rpc('pedir_play',{p_nome:nome,p_email:email});if(r.error)throw r.error;
-    try{localStorage.setItem('psPedido',email);localStorage.setItem('pushFechado','1');localStorage.setItem('onbOk','1')}catch(_){}rPs()}
+    try{localStorage.setItem('psPedido',email);localStorage.setItem('psNome',nome)}catch(_){}psSt='pend';rPs();psLoop()}
   catch(err){bt.disabled=false;m.textContent=/email/.test(err&&err.message||'')?'Confira o Gmail.':/nome/.test(err&&err.message||'')?'Escreva seu nome.':'Não deu certo. Tente de novo.'}});
 /* ADM: pedidos */
 let PP=null;
@@ -3303,7 +3312,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-ppcp
   if(t.dataset.pplink){const ok=await ppCopia('https://adcarlosbarbosa.github.io/#playstore');t.textContent=ok?'Copiado ✓':'Não copiou';return}
   const nv=(PP||[]).filter(x=>!x.aut);
   if(t.dataset.ppcp){const ok=await ppCopia(nv.map(x=>x.email).join(', '));if(m)m.textContent=ok?'Copiado ✓ Agora cole no Play Console e salve.':'Não deu para copiar.';return}
-  if(t.dataset.ppok){if(!confirm('Já colou e salvou esses e-mails no Play Console?'))return;t.disabled=true;try{const r=await SB.rpc('pedidos_play_marcar',{p_emails:nv.map(x=>x.email)});if(r.error)throw r.error;PP=null;rPpAdm()}catch(_){t.disabled=false;if(m)m.textContent='Não deu certo.'}}});
+  if(t.dataset.ppok){if(!confirm('Já colou e SALVOU esses e-mails no Play Console? Ao confirmar, a página dessas pessoas muda para "Liberado".'))return;t.disabled=true;try{const r=await SB.rpc('pedidos_play_marcar',{p_emails:nv.map(x=>x.email)});if(r.error)throw r.error;PP=null;rPpAdm()}catch(_){t.disabled=false;if(m)m.textContent='Não deu certo.'}}});
 
 function rYtAdm(){const box=$('#ytA');if(!box)return;const L=ytList();
   const f=box.querySelector('form');const keep=f?{u:f.elements.yurl.value,t:f.elements.ytit.value,d:f.elements.ydat.value}:{u:'',t:'',d:TODAY};
@@ -3894,7 +3903,7 @@ function abrirNome(){
     closeM();render()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nome]');if(!b)return;e.preventDefault();abrirNome()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-pedlib]');if(!b)return;e.preventDefault();b.disabled=true;b.textContent='Enviando…';const ok=await pedirLib(me);b.textContent=ok?'Pedido enviado ✓':'Não foi possível enviar';if(!ok)b.disabled=false});
-const R={playstore:()=>{try{rPs()}catch(_){}},videos:()=>{try{rYt()}catch(_){}},agenda:rAgenda,avisos:rAvisos,inicio:()=>{rInicio();try{rYtHome()}catch(_){}},eventos:rEventos,calendario:rCal,escalas:rEscalas,mais:()=>{},igreja:rIgreja,programacao:rProg,oracao:()=>{try{minhasOrLoad()}catch(_){}},admin:rAdmin};
+const R={playstore:()=>{try{rPs();psLoop()}catch(_){}},videos:()=>{try{rYt()}catch(_){}},agenda:rAgenda,avisos:rAvisos,inicio:()=>{rInicio();try{rYtHome()}catch(_){}},eventos:rEventos,calendario:rCal,escalas:rEscalas,mais:()=>{},igreja:rIgreja,programacao:rProg,oracao:()=>{try{minhasOrLoad()}catch(_){}},admin:rAdmin};
 const VIEWS=Object.keys(R);
 function cur(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 
