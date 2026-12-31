@@ -1593,7 +1593,7 @@ async function carregarSessao(){eu={email:null,nome:'',papel:null};
   try{const {data:{session}}=await SB.auth.getSession();
     if(session&&session.user){eu.email=String(session.user.email||'').toLowerCase();eu.nome=(session.user.user_metadata&&(session.user.user_metadata.full_name||session.user.user_metadata.name))||eu.email;
       const r=await SB.from('equipe').select('*').eq('email',eu.email).maybeSingle();if(r.data){eu.papel=r.data.papel;eu.nome=r.data.nome||eu.nome;eu.dep=r.data.departamento||'';eu.dirige=String(r.data.dirige||'').trim()}try{const tk=localStorage.getItem('fcmToken');if(tk)SB.rpc('fcm_email',{p_token:tk}).then(()=>{},()=>{})}catch(_){}}}catch(_){}
-  canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=(eu.dirige?['ba','rc']:['ba']).concat(ebdDono()?['me']:[]);sessPronta=true;if(typeof onbLidChk==='function')onbLidChk()}
+  canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=(eu.dirige?['ba','rc']:['ba']).concat((ebdDono()||eu.dirige)?['me']:[]);sessPronta=true;if(typeof onbLidChk==='function')onbLidChk()}
 async function entrarGoogle(){try{localStorage.setItem('voltar','admin')}catch(_){}
   await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}
 
@@ -2223,7 +2223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='224';
+const APPV='225';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -3082,9 +3082,11 @@ async function vidEscolher(file){vidLimpar();VR.msg='';
 
 
 /* v207: Montador de escala — por enquanto só o administrador usa; o pastor vê "Em breve" */
-const ME={cong:'',mes:'',itens:[],msg:'',row:null,ld:false,err:'',edit:null,ebd:false};
+const ME={cong:'',mes:'',itens:[],msg:'',row:null,ld:false,err:'',edit:null,ebd:false,dir:false};
+const meRestr=()=>ME.ebd||ME.dir;
 const meEhEbd=t=>/(\bebd\b|escola b)/i.test(String(t||''));
-const meLocal=()=>{try{return JSON.parse(localStorage.getItem('meEbd')||'{}')||{}}catch(_){return {}}};
+const meLKey=()=>ME.dir?'meDir':'meEbd';
+const meLocal=()=>{try{return JSON.parse(localStorage.getItem(meLKey())||'{}')||{}}catch(_){return {}}};
 const meIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const meProxMes=()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+1);return meIso(d).slice(0,7)};
 const meOrd=l=>l.sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||'')));
@@ -3095,43 +3097,43 @@ const mePs=i=>{const o=[];for(const p of [i&&i.dir,i&&i.preg,...((i&&i.pessoas)|
 const mePronto=i=>i.nh||mePs(i).length||i.grupo;
 const meNomes=()=>((ME.row&&ME.row.dados.lista)||[]);
 const meGrupos=()=>{const g=new Set(((ME.row&&ME.row.dados.grupos)||[]));(cfg().grupos||[]).forEach(x=>g.add(String(x).split('|')[0]));return [...g].filter(Boolean)};
-async function meCarregar(){if(ME.row)return;if(ME.ebd){const r=await SB.rpc('escala_nomes');if(r.error)throw r.error;const L=meLocal();const d={lista:[...((r.data&&r.data.lista)||[]),...(L.extra||[])],grupos:(r.data&&r.data.grupos)||[],rasc:L.rasc||{}};ME.row={id:null,dados:d};return}const r=await SB.from('conteudo').select('id,dados').eq('tipo','escnomes').limit(1).maybeSingle();if(r.error)throw r.error;
+async function meCarregar(){if(ME.row)return;if(meRestr()){const r=await SB.rpc('escala_nomes');if(r.error)throw r.error;const L=meLocal();const d={lista:[...((r.data&&r.data.lista)||[]),...(L.extra||[])],grupos:(r.data&&r.data.grupos)||[],rasc:L.rasc||{}};ME.row={id:null,dados:d};return}const r=await SB.from('conteudo').select('id,dados').eq('tipo','escnomes').limit(1).maybeSingle();if(r.error)throw r.error;
   if(!r.data)throw new Error('lista');const d=r.data.dados||{};d.lista=Array.isArray(d.lista)?d.lista:[];d.grupos=Array.isArray(d.grupos)?d.grupos:[];d.rasc=(d.rasc&&typeof d.rasc==='object')?d.rasc:{};ME.row={id:r.data.id,dados:d}}
 let meT=null;
 function meSalvar(){clearTimeout(meT);const s=$('#meSv');if(s)s.textContent='Salvando…';meT=setTimeout(async()=>{try{const d=ME.row.dados;d.rasc[ME.cong+'|'+ME.mes]={itens:ME.itens,msg:ME.msg,em:new Date().toISOString()};
-    if(ME.ebd){const L=meLocal();L.rasc=d.rasc;L.extra=(d.lista||[]).filter(x=>x.extra);localStorage.setItem('meEbd',JSON.stringify(L));const s3=$('#meSv');if(s3)s3.textContent='Rascunho salvo neste celular ✓';return}
+    if(meRestr()){const L=meLocal();L.rasc=d.rasc;L.extra=(d.lista||[]).filter(x=>x.extra);localStorage.setItem(meLKey(),JSON.stringify(L));const s3=$('#meSv');if(s3)s3.textContent='Rascunho salvo neste celular ✓';return}
     const r=await SB.from('conteudo').update({dados:d}).eq('id',ME.row.id);if(r.error)throw r.error;const s2=$('#meSv');if(s2)s2.textContent='Rascunho salvo ✓'}
   catch(_){const s2=$('#meSv');if(s2)s2.textContent='Não deu para salvar o rascunho (sem internet?)'}},700)}
 function meGerar(cong,mes){const [y,m]=mes.split('-').map(Number);const P=(cfg().prog||[]).filter(p=>p&&p.cong===cong&&(!ME.ebd||meEhEbd(p.nome)));const out=[];const d=new Date(y,m-1,1);
   while(d.getMonth()===m-1){for(const p of P)if(+p.dia===d.getDay())out.push({k:meK(),data:meIso(d),hora:p.hora||'',culto:p.nome||'Culto',pessoas:[],grupo:'',nh:false});d.setDate(d.getDate()+1)}return meOrd(out)}
-function mePublicadas(cong,mes){return (ALL.escalas||[]).filter(s=>s.cong===cong&&typeof s.data==='string'&&s.data.startsWith(mes)&&(!ME.ebd||meEhEbd(s.culto)||s.origem==='ebd')&&(s.status!=='pendente'||ME.ebd)).map(s=>({k:meK(),data:s.data,hora:s.hora||'',culto:/n[ãa]o haver/i.test(s.culto||'')?'':(s.culto||''),...(()=>{const f=s.funcoes||{},P=Array.isArray(s.pessoas)?[...s.pessoas]:[];return {dir:f.dir||'',preg:f.preg||f.prof||'',pessoas:P.filter(x=>x!==f.dir&&x!==f.preg&&x!==f.prof)}})(),grupo:s.grupo||'',nh:/n[ãa]o haver/i.test(s.culto||''),_p:s.status==='pendente'}))}
-function meRowsEbd(l){return (ME.ebd&&l.some(x=>x._p))?l.filter(x=>x._p):l.filter(x=>!x._p)}
+function mePublicadas(cong,mes){return (ALL.escalas||[]).filter(s=>s.cong===cong&&typeof s.data==='string'&&s.data.startsWith(mes)&&(!ME.ebd||meEhEbd(s.culto)||s.origem==='ebd')&&(s.status!=='pendente'||ME.ebd||(ME.dir&&s.origem==='dir'))).map(s=>({k:meK(),data:s.data,hora:s.hora||'',culto:/n[ãa]o haver/i.test(s.culto||'')?'':(s.culto||''),...(()=>{const f=s.funcoes||{},P=Array.isArray(s.pessoas)?[...s.pessoas]:[];return {dir:f.dir||'',preg:f.preg||f.prof||'',pessoas:P.filter(x=>x!==f.dir&&x!==f.preg&&x!==f.prof)}})(),grupo:s.grupo||'',nh:/n[ãa]o haver/i.test(s.culto||''),_p:s.status==='pendente'}))}
+function meRowsEbd(l){return (meRestr()&&l.some(x=>x._p))?l.filter(x=>x._p):l.filter(x=>!x._p)}
 function meAbrirMes(){const key=ME.cong+'|'+ME.mes,r=ME.row.dados.rasc[key];
   if(r&&Array.isArray(r.itens)){ME.itens=r.itens.map(x=>({...x,k:x.k||meK(),pessoas:Array.isArray(x.pessoas)?x.pessoas:[]}));ME.msg=r.msg||'';ME.origem='rascunho';return}
   const pub=meRowsEbd(mePublicadas(ME.cong,ME.mes)).map(({_p,...x})=>x);const mm=(S.meses||[]).find(x=>x.cong===ME.cong&&x.mes===ME.mes);ME.msg=(mm&&mm.texto)||'';
   if(pub.length){ME.itens=meOrd(pub);ME.origem='publicada';return}
   ME.itens=meGerar(ME.cong,ME.mes);ME.origem='novo'}
 async function rMont(){const box=$('#meA');if(!box)return;
-  const meChefe=papel==='admin'||papel==='pastor';const ebd=!meChefe&&typeof ebdDono==='function'&&ebdDono();if(ebd!==ME.ebd){ME.ebd=ebd;ME.row=null;ME.ld=false;ME.cong='';ME.itens=[]}
-  if(!meChefe&&!ebd){box.innerHTML='<div class="card"><p class="note" style="margin:0">Em breve.</p></div>';return}
-  if(ebd)ME.cong='Sede';
+  const meChefe=papel==='admin'||papel==='pastor';const ebd=!meChefe&&typeof ebdDono==='function'&&ebdDono();const dir=!meChefe&&!ebd&&!!(eu&&eu.dirige);if(ebd!==ME.ebd||dir!==ME.dir){ME.ebd=ebd;ME.dir=dir;ME.row=null;ME.ld=false;ME.cong='';ME.itens=[]}
+  if(!meChefe&&!ebd&&!dir){box.innerHTML='<div class="card"><p class="note" style="margin:0">Em breve.</p></div>';return}
+  if(ebd)ME.cong='Sede';if(dir)ME.cong=eu.dirige;
   if(!ME.row){box.innerHTML='<div class="lim" style="text-align:center">Carregando a lista de nomes…</div>';
     try{await meCarregar()}catch(_){box.innerHTML='<div class="perr">Não deu para abrir o montador agora. Verifique a internet e tente de novo.</div>';return}}
   const congs=cfg().congs||[];if(!ME.cong)ME.cong=congs[0]||'Sede';if(!ME.mes)ME.mes=meProxMes();if(!ME.ld){meAbrirMes();ME.ld=true}
   const [y,m]=ME.mes.split('-').map(Number);const nOk=ME.itens.filter(mePronto).length;const nCx=ME.itens.filter(x=>meChoquesItem(x).length).length;
   const card=i=>{const cx=meChoquesItem(i);return `<button type="button" class="mec${mePronto(i)?' ok':''}${i.nh?' nh':''}${cx.length?' cx':''}" data-mek="${esc(i.k)}"><span class="med"><small>${meDia(i.data)}</small><b>${esc(i.data.slice(8,10))}</b></span><span class="mei"><span class="met"><span>${esc(i.nh?'Não haverá':(i.culto||'Culto'))}</span><small>${esc(i.hora||'')}</small></span>${i.nh?'':`<span class="mep">${i.dir?`<i class="fd"><u>Dirige</u> ${esc(i.dir)}</i>`:''}${i.preg?`<i class="fp"><u>${ME.ebd?'Professor':'Prega'}</u> ${esc(i.preg)}</i>`:''}${(i.pessoas||[]).map(p=>`<i>${esc(p)}</i>`).join('')}${i.grupo?`<i class="g">🎵 ${esc(i.grupo)}</i>`:''}${!mePs(i).length&&!i.grupo?'<i class="add">＋ Escalar</i>':''}</span>${cx.map(t=>`<span class="mecx">⚠ ${esc(t)}</span>`).join('')}`}</span></button>`};
-  const pendE=ME.ebd&&(ALL.escalas||[]).some(x=>x.status==='pendente'&&x.origem==='ebd'&&String(x.data||'').startsWith(ME.mes));
-  box.innerHTML=`<div class="prec" style="padding-bottom:14px"><p style="margin:0">${ME.ebd?'Escolha o mês e toque em cada domingo para escolher os professores. Quando terminar, envie para o pastor aprovar.':'Escolha a congregação e o mês. Toque em cada culto para escolher os escalados e o louvor. Tudo fica salvo como rascunho até você publicar.'}</p></div>
+  const pendE=meRestr()&&(ALL.escalas||[]).some(x=>x.status==='pendente'&&x.origem===(ME.dir?'dir':'ebd')&&String(x.data||'').startsWith(ME.mes));
+  box.innerHTML=`<div class="prec" style="padding-bottom:14px"><p style="margin:0">${ME.ebd?'Escolha o mês e toque em cada domingo para escolher os professores. Quando terminar, envie para o pastor aprovar.':ME.dir?'Escolha o mês e toque em cada culto da '+esc(ME.cong)+' para escolher os escalados e o louvor. Quando terminar, envie para o pastor aprovar. Só depois de aprovada ela aparece para a igreja.':'Escolha a congregação e o mês. Toque em cada culto para escolher os escalados e o louvor. Tudo fica salvo como rascunho até você publicar.'}</p></div>
   ${pendE?'<div class="mecxw" style="background:#fff4d6;color:#8a5a00">⏳ A escala deste mês já foi enviada e está esperando o pastor aprovar. Se enviar de novo, ela substitui o envio anterior.</div>':''}
-  <div class="mechips"${ME.ebd?' hidden':''}>${congs.map(c=>`<button type="button" data-mecong="${esc(c)}" class="${c===ME.cong?'on':''}">${esc(c)}</button>`).join('')}</div>
+  <div class="mechips"${meRestr()?' hidden':''}>${congs.map(c=>`<button type="button" data-mecong="${esc(c)}" class="${c===ME.cong?'on':''}">${esc(c)}</button>`).join('')}</div>
   <div class="memes"><button type="button" data-memes="-1" aria-label="Mês anterior">‹</button><b>${MES[m-1].replace(/^./,c=>c.toUpperCase())} de ${y}</b><button type="button" data-memes="1" aria-label="Próximo mês">›</button></div>
   <div class="meprog"><div><i style="width:${ME.itens.length?Math.round(nOk/ME.itens.length*100):0}%"></i></div>${nOk} de ${ME.itens.length} prontos</div>${nCx?`<div class="mecxw">⚠ ${nCx} culto${nCx>1?'s têm':' tem'} irmão ou grupo que também está escalado em outra congregação no mesmo horário.</div>`:''}
-  ${ME.origem==='publicada'?'<p class="note" style="text-align:left;margin:0 0 10px">Esta é a escala que já está publicada. Pode ajustar e publicar de novo.</p>':''}
+  ${ME.origem==='publicada'?'<p class="note" style="text-align:left;margin:0 0 10px">Esta é a escala que já está publicada. Pode ajustar e '+(meRestr()?'enviar para o pastor aprovar':'publicar de novo')+'.</p>':''}
   ${ME.itens.length?ME.itens.map(card).join(''):'<div class="card"><p class="note" style="margin:0">Nenhum culto fixo cadastrado para esta congregação. Use “Culto extra”.</p></div>'}
   <div class="merow"><button type="button" class="btn gh" data-meadd="1">＋ Culto extra</button><button type="button" class="btn gh" data-mereset="1">Começar de novo</button></div>
-  <label style="margin-top:10px"${ME.ebd?' hidden':''}>Versículo ou mensagem do mês (vai no topo)<textarea id="meMsg" rows="3" maxlength="800" placeholder="Ex.: Tudo que te vier à mão para fazer, faze-o conforme as tuas forças… Eclesiastes 9:10">${esc(ME.msg)}</textarea></label>
-  <label class="ck" style="margin-top:6px"${ME.ebd?' hidden':''}><input type="checkbox" id="meAv" checked> Avisar os irmãos da ${esc(ME.cong)} com notificação ao publicar</label>
-  <div class="mebar"><button type="button" class="btn gh" data-mepdf="1">📄 Gerar PDF</button><button type="button" class="btn" data-mepub="1">${ME.ebd?'Enviar para o pastor aprovar':'Publicar no app'}</button></div>
+  <label style="margin-top:10px"${meRestr()?' hidden':''}>Versículo ou mensagem do mês (vai no topo)<textarea id="meMsg" rows="3" maxlength="800" placeholder="Ex.: Tudo que te vier à mão para fazer, faze-o conforme as tuas forças… Eclesiastes 9:10">${esc(ME.msg)}</textarea></label>
+  ${meRestr()?'':`<label class="ck" style="margin-top:6px"><input type="checkbox" id="meAv" checked> Avisar os irmãos da ${esc(ME.cong)} com notificação ao publicar</label>`}
+  <div class="mebar"><button type="button" class="btn gh" data-mepdf="1">📄 Gerar PDF</button><button type="button" class="btn" data-mepub="1">${meRestr()?'Enviar para o pastor aprovar':'Publicar no app'}</button></div>
   <div class="msg" id="meM"></div><p class="note" id="meSv" style="margin:6px 0 0"></p>`}
 
 /* v208: choque entre congregações — mesmo irmão ou grupo, no mesmo dia e horário, em outra congregação */
@@ -3181,13 +3183,18 @@ function meFecharS(){const d=$('#meS');if(!d)return;const i=meItem(ME.edit);if(i
   d.remove();document.body.style.overflow='';ME.edit=null;meSalvar();rMont()}
 function meX(){if(history.state&&history.state.mes)history.back();else meFecharS()}
 addEventListener('popstate',()=>{if($('#meS'))meFecharS()});
-async function meAddNome(n){n=n.replace(/\s+/g,' ').trim().slice(0,60);if(!n)return;const L=ME.row.dados.lista;if(!L.some(x=>x.n.toLowerCase()===n.toLowerCase()))L.push(ME.ebd?{n,c:ME.cong,extra:1}:{n,c:ME.cong});meSalvar();return n}
+async function meAddNome(n){n=n.replace(/\s+/g,' ').trim().slice(0,60);if(!n)return;const L=ME.row.dados.lista;if(!L.some(x=>x.n.toLowerCase()===n.toLowerCase()))L.push(meRestr()?{n,c:ME.cong,extra:1}:{n,c:ME.cong});meSalvar();return n}
 async function meEnviarEbd(btn){const m=$('#meM');const [y,mo]=ME.mes.split('-').map(Number);const it=ME.itens.filter(i=>i.nh||(i.culto&&/^\d{4}-\d{2}-\d{2}$/.test(i.data)));if(!it.length){m.textContent='Não tem nenhum domingo para enviar.';return}
   const falta=it.filter(i=>!mePronto(i)).length;if(!confirm(`Enviar a escala da EBD de ${MES[mo-1]} (${it.length} domingos) para o pastor aprovar?${falta?`\n\nAtenção: ${falta} domingo${falta>1?'s ainda estão':' ainda está'} sem professor.`:''}`))return;
   btn.disabled=true;m.textContent='Enviando…';try{const r=await SB.rpc('ebd_enviar_escala',{p_mes:ME.mes,p_itens:it.map(i=>({data:i.data,hora:i.hora||'09:00',culto:i.culto||'EBD',pessoas:mePs(i),funcoes:{dir:i.dir||'',prof:i.preg||''},nh:!!i.nh}))});if(r.error)throw r.error;
     m.textContent=`Enviado! ${r.data&&r.data.n||it.length} domingos esperando o pastor aprovar. Ele já foi avisado.`;try{refresh('escalas')}catch(_){}}
   catch(_){m.textContent='Não deu certo. Tente de novo.'}btn.disabled=false}
-async function mePublicar(btn){if(ME.ebd)return meEnviarEbd(btn);const m=$('#meM');const cn=ME.cong,mes=ME.mes;const [y,mo]=mes.split('-').map(Number);
+async function meEnviarDir(btn){const m=$('#meM');const [y,mo]=ME.mes.split('-').map(Number);const cn=ME.cong;const it=ME.itens.filter(i=>i.nh||(i.culto&&/^\d{4}-\d{2}-\d{2}$/.test(i.data)));if(!it.length){m.textContent='Não tem nenhum culto para enviar.';return}
+  const falta=it.filter(i=>!mePronto(i)).length;if(!confirm(`Enviar a escala de ${MES[mo-1]} da ${cn} (${it.length} cultos) para o pastor aprovar?${falta?`\n\nAtenção: ${falta} culto${falta>1?'s ainda estão':' ainda está'} sem escalados.`:''}\n\nQuando o pastor aprovar, ela substitui a escala da ${cn} desse mês.`))return;
+  btn.disabled=true;m.textContent='Enviando…';try{const r=await SB.rpc('dir_enviar_escala',{p_mes:ME.mes,p_itens:it.map(i=>({data:i.data,hora:i.hora||'',culto:i.culto||'Culto',pessoas:mePs(i),grupo:i.grupo||'',funcoes:{dir:i.dir||'',preg:i.preg||''},nh:!!i.nh}))});if(r.error)throw r.error;
+    m.textContent=`Enviado! ${r.data&&r.data.n||it.length} cultos esperando o pastor aprovar. Ele já foi avisado.`;try{refresh('escalas')}catch(_){}}
+  catch(_){m.textContent='Não deu certo. Tente de novo.'}btn.disabled=false}
+async function mePublicar(btn){if(ME.ebd)return meEnviarEbd(btn);if(ME.dir)return meEnviarDir(btn);const m=$('#meM');const cn=ME.cong,mes=ME.mes;const [y,mo]=mes.split('-').map(Number);
   const it=ME.itens.filter(i=>i.nh||(i.culto&&/^\d{4}-\d{2}-\d{2}$/.test(i.data)));if(!it.length){m.textContent='Não tem nenhum culto para publicar.';return}
   const falta=it.filter(i=>!mePronto(i)).length;
   if(!confirm(`Publicar a escala de ${MES[mo-1]} da ${cn} (${it.length} cultos)?${falta?`\n\nAtenção: ${falta} culto${falta>1?'s ainda estão':' ainda está'} sem escalados.`:''}\n\nSe já existir escala da ${cn} nesse mês, ela será substituída por esta.`))return;
@@ -3672,7 +3679,7 @@ document.addEventListener('change',async e=>{const i=e.target.closest('input[dat
 
 function depLogoSrc(dep){try{const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const c=cfg(),D=Array.isArray(c.deps)?c.deps:[],F=c.fotos||{};const d=D.find(x=>nz(x.nome)===nz(dep));if(!d)return '';const lg=fotoK(F,'dep:'+d.nome+':logo');return lg?fotoSrc(lg):''}catch(_){return ''}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nlgo]');if(!b)return;const t=document.getElementById(b.dataset.nlgo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-function rLiderHome(){pcMaybe();try{TABS.lider=((eu&&eu.dirige)?['ba','rc']:['ba']).concat(ebdDono()?['me']:[])}catch(_){}const nm=(eu&&eu.nome)||'Líder',dep=(eu&&eu.dep)||'';
+function rLiderHome(){pcMaybe();try{TABS.lider=((eu&&eu.dirige)?['ba','rc']:['ba']).concat((ebdDono()||(eu&&eu.dirige))?['me']:[])}catch(_){}const nm=(eu&&eu.nome)||'Líder',dep=(eu&&eu.dep)||'';
   const meus=ALL.banners.filter(x=>x.autor_email===eu.email&&!x.evento).sort((a,b)=>String(b.criado||b.id).localeCompare(String(a.criado||a.id)));
   const vivo=x=>!x.ate||x.ate>=TODAY;
   const fut=x=>!!(x.inicio&&x.inicio>TODAY);const est=x=>x.status==='pendente'?['am','Esperando o pastor']:x.status==='recusado'?['rd','Recusado']:fut(x)?['pg','Programado']:vivo(x)?['gr','No ar']:['cz','Encerrado'];
@@ -3689,6 +3696,7 @@ function rLiderHome(){pcMaybe();try{TABS.lider=((eu&&eu.dirige)?['ba','rc']:['ba
   $('#admHome').innerHTML=`<div class="nlh${ebdDono()?' ebdh':''}"><div class="r"><div class="ic${lgD?' lg':''}">${lgD?`<img src="${lgD}" alt="">`:ebdDono()?'📖':depIc(dep)}</div><div><small>${eu&&eu.dirige?'DIRIGENTE · '+esc(eu.dirige.toUpperCase()):ebdDono()?'LIDERANÇA · ENSINO':'LIDERANÇA'}</small><b>${ebdDono()?'Escola Bíblica Dominical':esc(dep||'Meu departamento')}</b><span>Líder: ${esc(nm)}</span></div></div>${meus.length?`<div class="st"><i><b>${nP}</b>esperando o pastor</i><i><b>${nA}</b>no ar</i><i><b>${nR}</b>${nR===1?'recusado':'recusados'}</i></div>`:''}</div>
   ${atn}
   ${ebdDono()?ebdCard()+`<div class="lcard"><div class="lrow"><div class="lbig">📋</div><div><b>Escala da EBD</b><span>Monte os professores do mês e envie para o pastor aprovar</span></div></div><button type="button" class="lgo" data-ad="me" style="width:100%;margin-top:10px">Montar escala da EBD</button></div>`:''}
+  ${(!ebdDono()&&eu&&eu.dirige)?`<div class="lcard"><div class="lrow"><div class="lbig">📋</div><div><b>Escala da ${esc(eu.dirige)}</b><span>Monte a escala do mês e envie para o pastor aprovar</span></div></div><button type="button" class="lgo" data-ad="me" style="width:100%;margin-top:10px">Montar escala da ${esc(eu.dirige)}</button></div>`:''}
   <div class="nla"><button type="button" data-pcn="1"><span class="e" style="background:#fff4d6">🎨</span><b>Pedir cartaz</b><small>A Mídia faz para você</small></button><button type="button" data-ad="ba"><span class="e" style="background:#e8efff">🖼️</span><b>Enviar cartaz</b><small>Já tenho o cartaz pronto</small></button></div>
   ${dirOr}
   ${/^Mídia/.test(dep)?(()=>{const cong=dep.replace(/^Mídia\s+/,'');const pend=(typeof PC!=='undefined'?PC:[]).filter(x=>String((x.dados||{}).cong||'')===cong&&((['novo','ajuste'].includes(x.status)&&!pcSol(x))||(x.status==='fazendo'&&pcSol(x))||x.status==='ajuste'));return `<div class="lcard"><div class="lrow"><div class="lbig">🎨</div><div><b>Pedidos de cartaz para você</b><span>${pend.length?pend.length+' pendente(s) · '+esc(dep):'Nenhum pendente'}</span></div>${pcAjudaBtn('pedidos')}</div>${pend.map(x=>`<div class="lit"><div><b>${esc((x.dados||{}).titulo||'Cartaz')}</b><span>Pedido por ${esc(x.autor_nome||'')} · prazo ${esc(pcDM((x.dados||{}).prazo))}</span></div><button class="lgo" data-pcenv="${esc(x.id)}">Enviar cartaz</button><input type="file" accept="image/*" data-pcf="${esc(x.id)}" hidden></div>`).join('')}</div>`})():''}
@@ -3769,7 +3777,7 @@ function rAdmin(){
   if(adTab!=='home'&&!TABS[papel].includes(adTab))adTab='home';
   {const home=adTab==='home';$('#admHome').hidden=!home;$('#admBack').hidden=home;$('#admT').hidden=home;$('.seg').hidden=true;
    if(home){pcCar=0;$$('#adm form.adm').forEach(f=>f.hidden=true);['#orsep','#rcL','#apL','#eqL','#dvL','#paL','#viL','#ytA','#meA'].forEach(q=>{const el=$(q);if(el)el.hidden=true});$('#admL').innerHTML='';$('#admL').previousElementSibling.hidden=true;rAdmHome();return}
-   $('#admT').textContent=(papel==='lider'&&adTab==='ba')?'Novo cartaz':(papel==='lider'&&adTab==='me')?'Escala da EBD':(ADT[adTab]||'')}
+   $('#admT').textContent=(papel==='lider'&&adTab==='ba')?'Novo cartaz':(papel==='lider'&&adTab==='me')?((eu&&eu.dirige&&!ebdDono())?'Escala da '+eu.dirige:'Escala da EBD'):(ADT[adTab]||'')}
   $$('.seg [data-ad]').forEach(b=>b.hidden=!TABS[papel].includes(b.dataset.ad));
   const np=pend().length;$('#apN').textContent=np?String(np):'';
   $('#apL').hidden=adTab!=='ap';$('#eqL').hidden=adTab!=='eq';$('#dvL').hidden=adTab!=='dv';$('#paL').hidden=adTab!=='pa';$('#viL').hidden=adTab!=='vi';$('#ytA').hidden=adTab!=='yt';$('#ppA').hidden=adTab!=='pp';$('#meA').hidden=adTab!=='me';
