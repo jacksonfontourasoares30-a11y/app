@@ -1593,7 +1593,7 @@ async function carregarSessao(){eu={email:null,nome:'',papel:null};
   try{const {data:{session}}=await SB.auth.getSession();
     if(session&&session.user){eu.email=String(session.user.email||'').toLowerCase();eu.nome=(session.user.user_metadata&&(session.user.user_metadata.full_name||session.user.user_metadata.name))||eu.email;
       const r=await SB.from('equipe').select('*').eq('email',eu.email).maybeSingle();if(r.data){eu.papel=r.data.papel;eu.nome=r.data.nome||eu.nome;eu.dep=r.data.departamento||'';eu.dirige=String(r.data.dirige||'').trim()}try{const tk=localStorage.getItem('fcmToken');if(tk)SB.rpc('fcm_email',{p_token:tk}).then(()=>{},()=>{})}catch(_){}}}catch(_){}
-  canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=(eu.dirige?['ba','rc']:['ba']).concat((ebdDono()||eu.dirige)?['me']:[]);sessPronta=true;if(typeof onbLidChk==='function')onbLidChk()}
+  canEdit=!!eu.papel;papel=eu.papel||'lider';TABS.lider=(eu.dirige?['ba','rc']:['ba']).concat((ebdDono()||eu.dirige)?['me']:[]);sessPronta=true;if(typeof onbLidChk==='function')onbLidChk();try{amSync()}catch(_){}}
 async function entrarGoogle(){try{localStorage.setItem('voltar','admin')}catch(_){}
   await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}
 
@@ -2223,7 +2223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='226';
+const APPV='227';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2307,6 +2307,12 @@ const amStack=k=>{const my=amMy(k);const l=AMR.filter(([r])=>amN(amKey(k,r))>0).
 const amIn=k=>`<span class="rqs">${amStack(k).map(r=>`<i>${amEmo(r)}</i>`).join('')}</span><b>${amTot(k)||''}</b> Amém`;
 const amBtn=k=>`<button class="amb${amMy(k)?' on':''}" data-amem="${esc(k)}">${amIn(k)}</button>`;
 async function amLoad(){if(typeof SB==='undefined')return;try{const r=await SB.from('amens').select('item,n');if(r.data){amCount={};r.data.forEach(x=>amCount[x.item]=x.n);if(cur()==='inicio'){rFeed();try{rPal()}catch(_){}try{if(!VID.play)rVid()}catch(_){}}if(cur()==='admin'&&adTab==='pa'){try{rPalAdm()}catch(_){}}if(cur()==='admin'&&adTab==='vi'){try{const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#viL')&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)))rVidAdm()}catch(_){}}}}catch(_){}}
+async function amSync(){if(!(eu&&eu.email&&eu.papel)||typeof SB==='undefined')return;try{const r=await SB.rpc('minhas_reacoes');if(r.error||!r.data)return;const nv=r.data||{};
+  const sobe={};Object.keys(amR).forEach(k=>{if(!(k in nv))sobe[k]=amR[k]});amMine.forEach(k=>{if(!(k in nv)&&!(k in sobe))sobe[k]='a'});
+  Object.keys(nv).forEach(k=>{if(nv[k]){amR[k]=nv[k];amMine.add(k)}});
+  try{localStorage.setItem('amens',JSON.stringify([...amMine].slice(-500)));localStorage.setItem('amensR',JSON.stringify(amR))}catch(_){}
+  $$('[data-amem]').forEach(x=>{try{amPaint(x.dataset.amem)}catch(_){}});
+  if(Object.keys(sobe).length)SB.rpc('subir_reacoes',{p_mapa:sobe}).then(()=>{},()=>{})}catch(_){}}
 function amPaint(k){$$(`[data-amem="${CSS.escape(k)}"]`).forEach(x=>{const my=amMy(k);x.classList.toggle('on',!!my);
     if(x.id==='stvA')x.innerHTML=stvAm(k);else if(x.classList.contains('phc'))x.innerHTML=`<span class="rqs"><i>${amEmo(my||amStack(k)[0])}</i></span><b>${amTot(k)||''}</b>`;else x.innerHTML=amIn(k);
     if(my){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}})}
@@ -2314,6 +2320,7 @@ function amSet(k,r){const old=amMy(k);if(old===r)r='';
   const env=(kk,d)=>{amCount[kk]=Math.max(0,amN(kk)+d);if(typeof SB!=='undefined')SB.rpc('amem',{p_item:kk,p_delta:d}).then(x=>{if(x&&typeof x.data==='number'){amCount[kk]=x.data;amPaint(k)}}).catch(()=>{})};
   if(old)env(amKey(k,old),-1);if(r)env(amKey(k,r),1);
   if(r){amR[k]=r;amMine.add(k)}else{delete amR[k];amMine.delete(k)}
+  if(eu&&eu.email&&eu.papel&&typeof SB!=='undefined')SB.rpc('salvar_reacao',{p_item:k,p_r:r||''}).then(()=>{},()=>{});
   try{localStorage.setItem('amens',JSON.stringify([...amMine].slice(-500)));const ks=Object.keys(amR);if(ks.length>500)ks.slice(0,ks.length-500).forEach(z=>delete amR[z]);localStorage.setItem('amensR',JSON.stringify(amR))}catch(_){}
   amPaint(k)}
 function amFechar(){const p=document.getElementById('amPick');if(p){p.hidden=true;p.dataset.k=''}}
