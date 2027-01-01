@@ -2223,7 +2223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='225';
+const APPV='226';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -4001,16 +4001,17 @@ function lidNavUpd(){const a=document.getElementById('navLid');if(!a)return;cons
  if(on){try{if(!localStorage.getItem('lidTip')&&cur()!=='admin'&&!document.getElementById('lidTip')){localStorage.setItem('lidTip','1');const r=a.getBoundingClientRect();const t=document.createElement('div');t.id='lidTip';t.textContent='A Área da liderança agora tem botão próprio 👇';t.style.left=Math.max(125,Math.min(innerWidth-125,r.left+r.width/2))+'px';document.body.appendChild(t);const x=()=>t.remove();t.onclick=x;setTimeout(x,6000);addEventListener('hashchange',x,{once:true})}}catch(_){}}}
 
 /* v224: voltar do Android — abas não empilham histórico; no Início pede confirmação para sair */
-const NAVTABS=['inicio','agenda','escalas','admin','mais'];
+const NAVTABS=['inicio','agenda','escalas','admin','mais'];let navAt=0;
 function navTab(v){const st=history.state||{};const atual=cur();
  if(v===atual){scrollTo({top:0,behavior:'smooth'});return}
- if(v==='inicio'){if(st.tab){history.back();return}location.replace('#inicio');return}
+ if(v==='inicio'){if(st.tab){history.back();return}navAt=Date.now();location.replace('#inicio');return}
  if(st.tab&&NAVTABS.includes(atual))history.replaceState({tab:1},'','#'+v);else history.pushState({tab:1},'','#'+v);
  dispatchEvent(new HashChangeEvent('hashchange'))}
 document.addEventListener('click',e=>{const a=e.target.closest('nav a[data-v]');if(!a||e.ctrlKey||e.metaKey)return;const v=a.dataset.v;if(!NAVTABS.includes(v))return;e.preventDefault();navTab(v)},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"]'))navAt=Date.now()},true);
 function guardIni(){try{if(cur()==='inicio'&&!history.state&&!document.querySelector('#meS,#ytP'))history.pushState({guard:1},'',location.href)}catch(_){}}
 let sairT=0;
-addEventListener('popstate',e=>{if(e.state||cur()!=='inicio')return;if(document.querySelector('#meS,#ytP,#modal.on'))return;
+addEventListener('popstate',e=>{if(e.state||cur()!=='inicio')return;if(Date.now()-navAt<600)return;if(document.querySelector('#meS,#ytP,#modal.on'))return;
  const ag=Date.now();if(ag-sairT<2200){sairT=0;history.back();return}sairT=ag;
  try{let t=document.getElementById('sairT');if(!t){t=document.createElement('div');t.id='sairT';document.body.appendChild(t)}t.textContent='Toque em voltar de novo para sair';t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2100)}catch(_){}
  history.pushState({guard:1},'',location.href)});
