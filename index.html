@@ -2223,7 +2223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='228';
+const APPV='229';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2572,7 +2572,11 @@ function rFeed(){const box=$('#feed');if(!box)return;
   for(const e of futuros()){const id=e.base||e.id;if(seen.has(id))continue;seen.add(id);
     if(e.semanal){if(!semBanner.has(String(id)))sem.push({t:'evento',k:e.data+(e.hora||''),e,id,sem:true})}
     else nov.push({t:'evento',k:String(S.eventos.find(x=>x.id===id)?.criado||''),e,id})}
-  nov.sort((p,q)=>(q.a&&urgVivo(q.a)?1:0)-(p.a&&urgVivo(p.a)?1:0)||q.k.localeCompare(p.k));
+  /* v229: 1) urgente  2) aviso novo (menos de 2 dias)  3) o que tem data, do mais perto  4) avisos mais antigos */
+  const novD=x=>x.t==='evento'?String(x.e.data||''):x.t==='cartaz'?String(x.b.ate||''):'';
+  const h48=new Date(Date.now()-2*864e5).toISOString();
+  const novR=x=>x.a&&urgVivo(x.a)?0:(x.t==='aviso'&&x.k>=h48)?1:novD(x)?2:3;
+  nov.sort((p,q)=>{const rp=novR(p),rq=novR(q);if(rp!==rq)return rp-rq;if(rp===2)return novD(p).localeCompare(novD(q))||q.k.localeCompare(p.k);return q.k.localeCompare(p.k)});
   sem.sort((p,q)=>p.k.localeCompare(q.k));
   const vI=(()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%VERS.length})();
   const card=x=>{let o='';
