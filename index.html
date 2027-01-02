@@ -345,8 +345,8 @@ form.adm label{font-size:13.5px;font-weight:700;display:grid;gap:6px;color:var(-
 .stb .rg i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:var(--c) center/cover;color:#fff;font:800 15px Archivo,system-ui;font-style:normal}
 .stb.seen .rg{background:light-dark(#d3d8e3,#2a3350)}
 .stb.live .rg{background:conic-gradient(#e11d48,#fb7185,#e11d48)}.stb.live .rg i{background:#111;font-size:9.5px;letter-spacing:.04em;animation:pul 1.6s infinite}
-.ftabs{display:flex;gap:20px;margin:8px -16px 0;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;background:var(--bg)}
-.ftabs button{border:0;background:none;font:800 14.5px Manrope,system-ui;color:var(--mut);padding:12px 0 10px;cursor:pointer}.ftabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 #1546b8}
+.ftabs{display:flex;gap:6px;margin:12px 0 6px;padding:6px;border-radius:999px;position:sticky;top:6px;z-index:4;background:var(--card);box-shadow:var(--sh)}
+.ftabs button{flex:1;border:0;background:none;font:800 15.5px Manrope,system-ui;color:var(--mut);padding:11px 0;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}.ftabs button.on{background:var(--navc,#1546b8);color:#fff;box-shadow:0 6px 14px -6px var(--navc,#1546b8)}
 .cdw{display:flex;align-items:center;gap:16px;width:100%;margin:14px 0;padding:16px 18px;border:0;border-radius:var(--r);text-align:left;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7a1020,#b3261e 55%,#d97706);box-shadow:0 14px 30px -16px #7a1020}
 .cdw .cdn{flex:none;width:78px;height:78px;border-radius:20px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center}.cdw .cdn b{font:800 34px/1 Archivo,system-ui}.cdw .cdn small{font:800 11px Manrope,system-ui;letter-spacing:.06em;margin-top:3px;opacity:.9}
 .cdw .cdt small{display:block;font:800 11px Manrope,system-ui;letter-spacing:.1em;color:#fde68a}.cdw .cdt b{display:block;font:800 19px/1.2 Archivo,system-ui;margin:3px 0}.cdw .cdt span{font:600 13.5px Manrope,system-ui;opacity:.92}
@@ -2223,7 +2223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='230';
+const APPV='231';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
