@@ -2223,7 +2223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-appbx]');i
 setTimeout(appBar,1400);
 if(FCM)setTimeout(()=>{fcmSalvar();fcmLimparWeb()},2500);
 /* ===== versão nova do app ===== */
-const APPV='227';
+const APPV='228';
 let verTag=null,verUlt=0,verAviso=false;
 async function verChecar(){if(verAviso)return;try{if(navigator.onLine===false)return}catch(_){}
   const ag=Date.now();if(ag-verUlt<60000)return;verUlt=ag;
@@ -2342,7 +2342,12 @@ document.addEventListener('contextmenu',e=>{const t=e.target;if(!t||!t.closest)r
 document.addEventListener('dragstart',e=>{if(e.target&&e.target.closest&&e.target.closest('img,a,video'))e.preventDefault()},true);
 /* stories */
 let stGroups=[];let stSeen=new Set();try{stSeen=new Set(JSON.parse(localStorage.getItem('stVistos')||'[]'))}catch(_){}
-function rStories(){const box=$('#sto');if(!box)return;const vis=S.banners.filter(x=>!x.ate||x.ate>=TODAY).sort((p,q)=>(p.ordem??99)-(q.ordem??99)||String(p.id).localeCompare(q.id));
+/* v228: cartazes em ordem de data (o mais perto primeiro) */
+function bnData(x){let d='';const ev=x.evento&&(S.eventos||[]).find(e=>String(e.id)===String(x.evento));
+  if(ev&&ev.data){if(ev.semanal){const b=toD(ev.data>TODAY?ev.data:TODAY),w=toD(ev.data).getDay();while(b.getDay()!==w)b.setDate(b.getDate()+1);d=iso(b)}else d=ev.data}
+  if(!d)d=x.ate||'';return d&&d>=TODAY?d:'9999'}
+function bnOrd(p,q){return bnData(p).localeCompare(bnData(q))||String(q.criado||'').localeCompare(String(p.criado||''))}
+function rStories(){const box=$('#sto');if(!box)return;const vis=S.banners.filter(x=>!x.ate||x.ate>=TODAY).sort(bnOrd);
   const gOf=x=>{const ev=x.evento&&S.eventos.find(e=>e.id===x.evento);return ev&&ev.cong&&ev.cong!=='Todas'?ev.cong:'Todas'};
   const keys=['Todas',...(cfg().congs||[])];const gs={};for(const x of vis){const g=gOf(x);if(cong&&g!=='Todas'&&g!==cong)continue;(gs[g]=gs[g]||[]).push(x)}
   stGroups=keys.filter(k=>gs[k]).map(k=>({k,nome:k==='Todas'?'Igreja':k,itens:gs[k]}));
@@ -2690,7 +2695,7 @@ function rInicio(){
     const pd=prox?toD(prox.data):null;
     $('#hero').innerHTML=`<div class="cxd"><div class="top"><b><i>✕</i>CULTO CANCELADO</b><span>${quando(nx.data)}${nx.hora?' · '+esc(nx.hora):''}</span></div><div class="mid"><span class="th"></span><div class="tx"><h3>${esc(nx.titulo)}</h3><p>Não haverá culto neste dia.</p>${mot?`<p class="mt">Motivo: ${esc(mot)}</p>`:''}</div></div>${prox?`<button class="nx" data-ev="${esc(prox.base||prox.id)}" data-dt="${esc(prox.data)}"><span class="dt"><small>${DN[pd.getDay()].slice(0,3).toUpperCase()}</small><b>${pd.getDate()}</b></span><span class="in"><small>PRÓXIMO CULTO</small><b>${esc(prox.titulo)}</b><span>${quando(prox.data)}${prox.hora?' · '+esc(prox.hora):''}</span></span><span class="ch">›</span></button>`:`<button class="nx" data-ev="${esc(nx.base||nx.id)}" data-dt="${esc(nx.data)}"><span class="in"><b>Ver detalhes</b></span><span class="ch">›</span></button>`}</div>`}else
   $('#hero').innerHTML=nx?`<div class="lbr"><span class="lb${ehVivo?' live':''}"><i></i>${ehVivo?'Ao vivo agora':nx.data===TODAY?(nx.hora&&nx.hora<=nowT?'Acontecendo agora':'Hoje'):'Próximo culto'}</span>${amBtn('e:'+String(nx.base||nx.id))}</div>${ehCxl(nx)?'<span class="cxlbar">✕ Culto cancelado<small>Não haverá culto neste dia</small></span>':''}<h3>${esc(nx.titulo)}</h3>${ebdLin(nx)}${cdTxt(nx)}<div class="meta"><div>${IC('cal')}${nx.data===TODAY?'Hoje':fmt(nx.data,{weekday:'long',day:'numeric',month:'long'})}${nx.hora?' · '+esc(nx.hora):''}</div>${nx.local?`<div>${IC('pin')}${esc(nx.local)}${!cong&&nx.cong&&nx.cong!=='Todas'?' · '+esc(nx.cong):''}</div>`:(!cong&&nx.cong&&nx.cong!=='Todas'?`<div>${IC('pin')}${esc(nx.cong)}</div>`:'')}</div>${maisHoje.length?`<div class="hmais"><small>TAMBÉM HOJE</small>${maisHoje.map(e=>`<button class="hl" style="--c:${cCor(e.cong)||'#d9a52b'}" data-ev="${esc(e.base||e.id)}" data-dt="${esc(e.data)}"><i></i><b>${esc(e.hora||'—')}</b><span>${esc(e.titulo)}${e.cong&&e.cong!=='Todas'?' · '+esc(e.cong):''}</span></button>`).join('')}</div>`:''}<div class="acts">${ehVivo?`<a class="btn live" href="${esc(aoV)}" target="_blank" rel="noopener">${IC('play')}Assistir ao vivo</a>`:''}${nx.local?`<a class="btn${ehVivo?' gh':''}" href="${maps(nx.local)}" target="_blank" rel="noopener">${IC('pin')}Como chegar</a>`:''}<button class="btn gh" data-ev="${esc(nx.base||nx.id)}" data-dt="${esc(nx.data)}">Detalhes</button></div>${$('#hero').dataset.ag==='1'?'<span class="agbadge">Em breve · <b>Novo cartaz</b></span>':''}`:`<span class="lb"><i></i>Agenda</span><h3>Nenhum culto marcado</h3><div class="meta"><div>A programação aparece aqui assim que for publicada.</div></div>`;}
-  const vis=S.banners.filter(x=>!x.ate||x.ate>=TODAY);const b=vis.length?[...vis].sort((p,q)=>(p.ordem??99)-(q.ordem??99)||String(p.id).localeCompare(q.id)):[{titulo:'Bem-vindo!',sub:'Os avisos da igreja aparecem aqui.',cor:'#1546b8'}];
+  const vis=S.banners.filter(x=>!x.ate||x.ate>=TODAY);const b=vis.length?[...vis].sort(bnOrd):[{titulo:'Bem-vindo!',sub:'Os avisos da igreja aparecem aqui.',cor:'#1546b8'}];
   $('#carr').innerHTML=b.map(x=>hasMedia(x)?`<div class="ban pic">${media(x,x.titulo||'Banner')}</div>`:`<div class="ban" style="background:linear-gradient(140deg,${okCol(x.cor)},#1a0a12)"><h3>${esc(x.titulo)}</h3>${x.sub?`<p>${esc(x.sub)}</p>`:''}</div>`).join('');
   $('#dots').innerHTML=b.length>1?b.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
   rMinha();rVers();carCur();rUrg();rFeed();
